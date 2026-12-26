@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});await p.waitForTimeout(500);
+console.log(JSON.stringify(await p.evaluate(()=>{SKILL.push({r:.45,d:0,n:0,w:.25,sp:1,arm:1});const o={start:G.lvl};
+for(const l of[0,1,2]){const eq=[];let all=0,n=0,pq=0;for(const a in U)for(const d in U){let w=0;for(let i=0;i<40;i++)w+=autoFight({t:a,c:'w',h:1},{t:d,c:'b',h:1},i%2,4,l,{c:'w',l}).win==0;all+=w;n+=40;if(a==d)eq.push(w/40);if(a=='p'&&d=='q')pq=w/40}o['lvl'+l]={avg:+(all/n).toFixed(2),equal:eq,pawnVsQueen:pq}}
+G.b=start();const t=performance.now();for(let i=0;i<50;i++)sim(G.b[63],G.b[0],27);o.cardMs=Math.round(performance.now()-t);return o})));await b.close()})()
