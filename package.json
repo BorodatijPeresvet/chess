@@ -1,0 +1,6 @@
+{
+  "name": "chess",
+  "private": true,
+  "scripts": { "test": "node tools/test.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}

@@ -1,5 +1,5 @@
 // Доход за партию и польза прокачки. Аргумент: сложность 0, 1 или 2
-const {chromium}=require('playwright');(async()=>{const l=+process.argv[2]||0,b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});
+const {chromium}=require('playwright');(async()=>{const l=+process.argv[2]||0,b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('FAIL',e.message);process.exitCode=1});await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});
 console.log(JSON.stringify(await p.evaluate(l=>{SKILL.push({r:.3,d:.15,n:.7,s:.4,w:.1,sp:1,arm:1});const t0=performance.now(),mk=k=>({c:'w',l,up:Object.fromEntries(Object.keys(U).map(t=>[t,[k,k,k]]))}),o={lvl:l};
 const run=(a,d,q,z)=>autoFight(a,d,q,a.c=='w'?4:l,d.c=='w'?4:l,z);
 for(const k of[0,2,5]){let w=0,n=0;for(const a in U)for(const d in U)for(let i=0;i<20;i++){n++;w+=run({t:a,c:'w',h:1},{t:d,c:'b',h:1},i%2,mk(k)).win==0}o['fightWinUp'+k]=+(w/n).toFixed(2)}
