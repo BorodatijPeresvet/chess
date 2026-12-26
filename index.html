@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бой за клетку</title>
-<meta name="claude:search" content="Играбельный черновик боевых шахмат на русском: ходы как в шахматах, но при взятии фигуры дерутся на арене в реальном времени, и защитник может отбиться. У каждой фигуры есть свой приём: щит, прыжок, лёд, залп, скачок или гнев. Игра против компьютера или вдвоём на одной клавиатуре. Красный плакатный фон, бирюзовая доска, фигуры с глазами. Жанр: battle chess, похоже на Archon, Checkmate Showdown и FPS Chess.">
+<meta name="claude:search" content="Играбельный черновик боевых шахмат на русском: ходы как в шахматах, но при взятии фигуры дерутся на арене в реальном времени, и защитник может отбиться. У каждой фигуры есть свой приём: щит, прыжок, лёд, залп, скачок или гнев. Игра против компьютера или вдвоём на одной клавиатуре. Красный плакатный фон, бирюзовая доска, фигуры с глазами. За бои дают игровые монеты, в личном кабинете на них прокачивают фигуры. Жанр: battle chess, похоже на Archon, Checkmate Showdown и FPS Chess.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#ab2a18;--deep:#7d1a10;--ink:#fff4df;--dark:#24131c;--light:#f3e0bb;--teal:#3d918a;--sun:#ffc933}
@@ -28,7 +28,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px;display:grid;grid-template-c
 #card h2{font-size:clamp(24px,4vw,38px)}
 #duel{display:flex;gap:20px;align-items:center;font-weight:700}#duel img{width:clamp(80px,14vw,130px);background:var(--teal);border-radius:14px}
 #duel span:last-child img{transform:scaleX(-1)}#duel span{display:grid;justify-items:center}
-@media(max-width:480px){#card{gap:7px;padding:8px;font-size:13px;line-height:1.3}#card h2{font-size:20px}#duel img{width:58px}}
+@media(max-width:480px){#card{gap:5px;padding:6px;font-size:13px;line-height:1.25}#card .btn{font-size:14px;padding:6px 10px}#duel{font-size:13px}#card .row{gap:6px}#card h2{font-size:20px}#duel img{width:58px}}
 [hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn,select{font:500 16px Rubik,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--dark);background:var(--light);color:var(--dark);cursor:pointer}
@@ -47,17 +47,35 @@ aside{display:grid;gap:20px}
 #pad .row{gap:8px;flex-wrap:nowrap}#pad button{width:clamp(56px,17vw,84px);height:clamp(56px,17vw,84px);border-radius:50%;padding:0;font-size:13px;touch-action:none}#pad button.off{opacity:.45}
 @media(pointer:coarse){#pad.on{display:flex}}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding-top:16px}h1{font-size:32px}}
+#wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);border-radius:14px;padding:10px 10px 10px 16px}
+.coin{display:inline-block;width:1em;height:1em;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 .14em #d98a12;vertical-align:-.13em;margin-right:.35em}
+.btn .coin{background:#e8941a;box-shadow:inset 0 0 0 .14em var(--dark)}
+@media(max-width:480px){#shop article{grid-template-columns:76px minmax(0,1fr)!important}#shop li .btn{min-width:72px}}
+#wallet b{font-size:22px}#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--sun);color:var(--dark);font-weight:700;padding:8px 16px;border-radius:10px;border:2px solid var(--dark);z-index:5;pointer-events:none;max-width:92%;text-align:center}
+#cab{display:block}#cab header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+#cab input{font:400 clamp(24px,4vw,40px) "Dela Gothic One",Rubik,sans-serif;background:none;border:0;border-bottom:3px solid var(--deep);color:var(--ink);width:100%;padding:4px 0}#cab input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cab header>div{flex:1 1 260px}#purse{font:400 clamp(34px,6vw,56px)/1 "Dela Gothic One",Rubik,sans-serif}
+.bar{display:block;height:10px;background:var(--deep);border-radius:5px;overflow:hidden;margin-top:8px}.bar b{display:block;height:100%;background:var(--sun)}
+#cab h2{margin:32px 0 12px}#shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#shop article{background:var(--dark);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:104px minmax(0,1fr)}
+#shop .pic{background:var(--teal);display:grid;align-content:center;padding:8px;text-align:center;font-weight:700}#shop .pic img{width:100%}
+#shop ul,#ach,#earn,#stats{list-style:none;margin:0;padding:0}#shop ul{padding:8px 12px}#shop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:5px 0;font-size:14px;line-height:1.3}
+#shop li .btn{font-size:15px;padding:4px 10px;min-width:84px}#shop .btn:disabled{background:none;border-color:#6d5160;color:#d9c3b4;cursor:default}
+.pips{display:flex;gap:4px;margin-top:4px}.pips i{width:16px;height:7px;border-radius:3px;background:#5a3f4d}.pips .on{background:var(--sun)}
+#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}#ach li,#earn li,#stats li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--deep)}#ach .done{color:var(--sun)}#ach b,#earn b,#stats b{white-space:nowrap}
+#foot{margin-top:24px;justify-content:start;align-items:center;font-size:14px}
 </style></head><body>
-<main>
+<main id="game">
 <section>
 <div id="stage"><div id="board" aria-label="Шахматная доска"></div>
 <canvas id="arena" width="1200" height="1200" hidden></canvas>
-<div id="card" hidden><h2 id="ct"></h2><div id="duel"></div><p id="cp"></p><div class="row" id="cb"></div></div></div>
+<div id="toast" role="status" hidden></div><div id="card" hidden><h2 id="ct"></h2><div id="duel"></div><p id="cp"></p><div class="row" id="cb"></div></div></div>
 <div id="pad"><div id="stick"><div id="knob"></div></div><div class="row"><button class="btn" id="bs">Приём</button><button class="btn" id="bd">Рывок</button><button class="btn main" id="ba">Удар</button></div></div>
 </section>
 <aside>
 <h1>Бой за клетку</h1>
 <p id="status" role="status"></p>
+<div id="wallet"><b id="coins"></b><button class="btn main" id="opencab">Личный кабинет</button></div>
 <div class="row" id="tools">
 <label>Соперник<select id="mode"><option value="ai">Компьютер</option><option value="two">Вдвоём</option></select></label>
 <label>Сложность<select id="lvl"><option value="0">Лёгкая</option><option value="1">Обычная</option><option value="2">Высокая</option></select></label>
@@ -67,6 +85,11 @@ aside{display:grid;gap:20px}
 <section><h2>Бойцы</h2><div id="roster"></div></section>
 <section><h2>Ход партии</h2><ul id="log"></ul></section>
 </aside></main>
+<main id="cab" hidden><header><div><label for="nick">Имя игрока</label><input id="nick" maxlength="20" autocomplete="off"><p id="rank"></p><span class="bar"><b id="rankbar"></b></span></div>
+<div><p id="purse"></p><p>Монеты зарабатываются только игрой</p></div><button class="btn main" id="back">К доске</button></header>
+<h2>Прокачка фигур</h2><p>Действует на все ваши фигуры этого вида в игре против компьютера. В игре вдвоём все равны.</p><div id="shop" style="margin-top:12px"></div>
+<div id="two"><section><h2>Как заработать</h2><ul id="earn"></ul></section><section><h2>Достижения</h2><ul id="ach"></ul></section><section><h2>Статистика</h2><ul id="stats"></ul></section></div>
+<div class="row" id="foot"><button class="btn" id="refund">Сбросить прокачку</button><span id="where"></span></div></main>
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- Баланс: всё, что стоит крутить, лежит здесь ----------
@@ -129,16 +152,16 @@ function think(b,c,lvl){let best=null,bs=-1e9;const ek=b.findIndex(p=>p&&p.t=='k
   s+=-(.9-few*.5)*w+Math.random()*(.1+SKILL[lvl].n);if(s>bs){bs=s;best=[f,t]}}return best}
 // ---------- Бой: чистая симуляция, без рисования ----------
 const W=600,RAD=25;
-function newFight(a,d,sq,easy){const mk=(p,x)=>{const u=U[p.t];return{t:p.t,c:p.c,max:u.hp,hp:u.hp*p.h,x,y:300,cd:.5,dash:0,dcd:0,lun:0,scd:2,guard:0,rage:0,slow:0,air:0,vx:0,vy:0,hitT:0,swing:0,did:0,home:sqCol(sq)==p.c,arm:easy&&p.c==easy.c?SKILL[easy.l].arm:1,ai:{t:0,mx:0,my:0,s:1,w:0}}};
+function newFight(a,d,sq,easy){const mine=p=>easy&&p.c==easy.c,up=(p,k)=>mine(p)&&easy.up?.[p.t]?.[k]||0,mk=(p,x)=>{const u=U[p.t],H=u.hp*(1+up(p,0)*.06);return{t:p.t,c:p.c,max:H,hp:H*p.h,x,y:300,cd:.5,dash:0,dcd:0,lun:0,scd:2,guard:0,rage:0,slow:0,air:0,vx:0,vy:0,hitT:0,swing:0,did:0,home:sqCol(sq)==p.c,arm:mine(p)?SKILL[easy.l].arm:1,pow:1+up(p,1)*.05,cdm:1-up(p,2)*.07,ai:{t:0,mx:0,my:0,s:1,w:0}}};
  const k=Math.random()<.5?[[300,190],[300,410]]:[[210,180],[390,420],[390,180],[210,420]];
  return{f:[mk(a,90),mk(d,510)],sh:[],pil:k.map(([x,y])=>({x,y,r:30})),t:0,ev:[],win:-1}}
-function hurt(F,i,d){const e=F.f[i];if(e.dash>0||e.air>0||F.win>=0)return;if(e.guard>0){F.ev.push({k:'block',x:e.x,y:e.y});return}if(F.f[1-i].rage>0)d*=1.35;d*=.6+Math.random()*.8;d*=(e.home?.8:1)*e.arm;e.hp-=d;e.hitT=.18;F.ev.push({k:'hit',x:e.x,y:e.y,d})}
+function hurt(F,i,d){const e=F.f[i];if(e.dash>0||e.air>0||F.win>=0)return;if(e.guard>0){F.ev.push({k:'block',x:e.x,y:e.y});return}d*=F.f[1-i].pow;if(F.f[1-i].rage>0)d*=1.35;d*=.6+Math.random()*.8;d*=(e.home?.8:1)*e.arm;e.hp-=d;e.hitT=.18;F.ev.push({k:'hit',x:e.x,y:e.y,d})}
 function step(F,ins,dt){F.t+=dt;
  F.f.forEach((e,i)=>{const n=ins[i],u=U[e.t],o=F.f[1-i],was=e.air;for(const k of['cd','dash','dcd','lun','hitT','swing','scd','guard','rage','slow','air'])e[k]=Math.max(0,e[k]-dt);
   let l=Math.hypot(n.mx,n.my),mx=l>1?n.mx/l:n.mx,my=l>1?n.my/l:n.my;const dx=o.x-e.x,dy=o.y-e.y,D=Math.hypot(dx,dy)||1,ux=dx/D,uy=dy/D;
   const sh=(a,s,r,h,x={})=>F.sh.push({x:e.x+Math.cos(a)*30,y:e.y+Math.sin(a)*30,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r,o:i,h,d:u.dmg,l:2.2,...x}),A=Math.atan2(uy,ux);
   if(was&&!e.air){F.ev.push({k:'land',x:e.x,y:e.y});if(D<95)hurt(F,1-i,18)}
-  if(n.skill&&!e.scd&&!e.dash&&!e.lun&&!e.air){e.scd=SK[e.t][1];F.ev.push({k:'skill',t:e.t,x:e.x,y:e.y});
+  if(n.skill&&!e.scd&&!e.dash&&!e.lun&&!e.air){e.scd=SK[e.t][1]*e.cdm;F.ev.push({k:'skill',t:e.t,x:e.x,y:e.y});
    if(e.t=='p')e.guard=1.3;if(e.t=='k')e.rage=3;if(e.t=='b')sh(A,430,15,.5,{ice:1,d:8});
    if(e.t=='r')for(let k=0;k<10;k++)sh(A+k*Math.PI/5,300,9,0,{d:12});
    if(e.t=='n'){e.air=.55;e.tx=o.x;e.ty=o.y;e.vx=dx/.55;e.vy=dy/.55}
@@ -170,10 +193,53 @@ function bot(F,i,lvl,dt){const e=F.f[i],o=F.f[1-i],m=e.ai,k=SKILL[lvl],u=U[e.t],
   else if(!far&&D>130&&Math.random()<k.d*.35)dash=!e.dcd}
  m.w=e.cd?k.w+k.r*Math.random():m.w-dt;const L=Math.max(1,Math.hypot(m.mx,m.my))/k.sp;return{mx:m.mx/L,my:m.my/L,atk:m.w<=0&&D<u.rg*.95&&!(block&&far),dash,skill:m.sk&&!(m.sk=0)}}
 function autoFight(a,d,sq,la=3,ld=3,easy){const F=newFight(a,d,sq,easy);while(F.win<0)step(F,[bot(F,0,la,1/60),bot(F,1,ld,1/60)],1/60);return F}
+// ---------- Экономика: награды и цены ----------
+const E={mult:[1,1.5,2.2],foe:{p:1,n:3,b:3,r:5,q:9,k:12},win:60,lose:15,minFights:3,day:50,
+ base:{p:40,n:35,b:35,r:40,q:60,k:45},step:[1,1.5,2.2,3.2,4.5],track:[['Здоровье','+6% за уровень'],['Сила','+5% за уровень'],['Приём','перезарядка −7%']]};
+const cost=(t,l)=>Math.round(E.base[t]*E.step[l]/5)*5;
+// foe: побеждённая фигура, pr: шансы игрока до боя в процентах
+const prize=(foe,pr,lvl,win,auto)=>win?Math.max(1,Math.round((4+2*E.foe[foe])*E.mult[lvl]*(1+Math.max(0,50-pr)/50)*(auto?.4:1))):auto?0:2;
+const RANK=[[0,'Новобранец'],[300,'Оруженосец'],[1200,'Рыцарь'],[3500,'Полководец'],[9000,'Гроссмейстер']];
+const ACH={first:['Выиграть первую партию',50],david:['Пешкой победить ферзя',80],king:['Королём лично выиграть 5 боёв',80],fifty:['Выиграть 50 боёв',120],mid:['Победить на обычной сложности',120],top:['Победить на высокой сложности',300],max:['Прокачать любую фигуру полностью',150]};
+const zero=()=>({name:'Игрок',coins:0,earned:0,ts:0,day:'',up:Object.fromEntries(Object.keys(U).map(t=>[t,[0,0,0]])),ach:{},st:{g:0,w:0,fw:0,fl:0,kw:0}});
+// Данные из хранилища приводим к известному виду
+function norm(d){const z=zero(),n=(v,m=1e9)=>Math.max(0,Math.min(m,Math.floor(+v)||0));if(!d||typeof d!='object')return z;z.name=String(d.name||'Игрок').slice(0,20);z.coins=n(d.coins);z.earned=n(d.earned);z.ts=n(d.ts,1e15);z.day=String(d.day||'');
+ for(const t in U)for(let k=0;k<3;k++)z.up[t][k]=n(d.up?.[t]?.[k],5);for(const k in ACH)if(d.ach?.[k])z.ach[k]=1;for(const k in z.st)z.st[k]=n(d.st?.[k]);return z}
+let P=zero(),cloud=null,cloudBusy=false,cloudDirty=false,toastT=0,pr0=50;try{P=norm(JSON.parse(localStorage.getItem('kletka-profile')))}catch{}
+async function push(){if(!cloud||cloudBusy)return;cloudBusy=true;while(cloudDirty){cloudDirty=false;try{await cloud.set(JSON.parse(JSON.stringify(P)));where('Профиль сохранён в вашем аккаунте Claude.')}catch{where('Сейчас сохраняется только в этом браузере.');break}}cloudBusy=false}
+function keep(){P.ts=Date.now();try{localStorage.setItem('kletka-profile',JSON.stringify(P))}catch{}cloudDirty=true;push();showP()}
+const where=t=>$('where').textContent=t;
+async function link(){where('Профиль хранится в этом браузере.');try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const doc=db.doc('data/users/'+id+'/profile'),sn=await doc.get();
+ if(sn.metadata?.fromCache&&!sn.exists)return;const c=sn.exists?norm(sn.data()):null;cloud=doc;where('Профиль сохранён в вашем аккаунте Claude.');
+ if(c&&(c.earned>P.earned||c.earned==P.earned&&c.ts>P.ts)){P=c;try{localStorage.setItem('kletka-profile',JSON.stringify(P))}catch{}showP()}else if(P.ts){cloudDirty=true;push()}}catch{}}
+function toast(t){$('toast').innerHTML=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2600)}
+const coin='<span class="coin"></span>';
+function give(n,why){P.coins+=n;P.earned+=n;if(n)toast(`${coin}+${n}${why?': '+why:''}`)}
+function award(k){if(P.ach[k])return 0;P.ach[k]=1;P.coins+=ACH[k][1];P.earned+=ACH[k][1];return ACH[k][1]}
+function payFight(me,foe,win,auto){const n=prize(foe,pr0,G.lvl,win,auto),S=P.st;S[win?'fw':'fl']++;if(!auto)G.fights=(G.fights||0)+1;let x=0,w=win?'победа в бою':'за смелость';
+ if(win&&me=='k'){S.kw++;if(S.kw>=5)x+=award('king')}if(win&&!auto&&me=='p'&&foe=='q')x+=award('david');if(S.fw>=50)x+=award('fifty');give(n,w);if(x)toast(`${coin}+${n+x}: победа и достижение!`);keep()}
+function payGame(win){const S=P.st,d=new Date,day=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),out=[];S.g++;if(win)S.w++;
+ if((G.fights||0)<E.minFights){keep();return`Награда за партию начисляется, если вы сами провели хотя бы ${E.minFights} боя.`}
+ let n=Math.round((win?E.win:E.lose)*E.mult[G.lvl]);out.push(`${win?'победа':'партия'} +${n}`);if(win&&P.day!=day){P.day=day;n+=E.day;out.push(`первая победа за день +${E.day}`)}
+ if(win)for(const k of['first',...(G.lvl==1?['mid']:[]),...(G.lvl==2?['top']:[])]){const a=award(k);if(a)out.push(`достижение +${a}`)}give(n,'за партию');keep();return'Монеты: '+out.join(', ')+'.'}
+function showP(){$('coins').innerHTML=$('purse').innerHTML=coin+P.coins;if(document.activeElement!=$('nick'))$('nick').value=P.name;
+ const i=RANK.findLastIndex(x=>P.earned>=x[0]),nx=RANK[i+1];$('rank').textContent=RANK[i][1]+(nx?`. До звания «${nx[1]}» осталось заработать ${nx[0]-P.earned}`:'. Высшее звание');$('rankbar').style.width=nx?(P.earned-RANK[i][0])/(nx[0]-RANK[i][0])*100+'%':'100%';
+ const f=document.activeElement?.dataset?.u;$('shop').innerHTML=Object.keys(U).map(t=>`<article><div class="pic"><img alt="" src="${PIC[t+'w']}">${U[t].n}</div><ul>${E.track.map(([n,h],k)=>{const l=P.up[t][k],c=cost(t,l);return`<li><span><b>${k==2?`${n} «${SK[t][0]}»`:n}</b>, ${h}<span class="pips" role="img" aria-label="Уровень ${l} из 5">${[0,1,2,3,4].map(q=>`<i class="${q<l?'on':''}"></i>`).join('')}</span></span>${l>4?'<button class="btn" disabled>Готово</button>':`<button class="btn main" data-u="${t}${k}" ${P.coins<c?'disabled':''} aria-label="Улучшить: ${U[t].n}, ${n}, цена ${c}">${coin}${c}</button>`}</li>`}).join('')}</ul></article>`).join('');
+ if(f)$('shop').querySelector(`[data-u="${f}"]`)?.focus({preventScroll:true});
+ const li=(a,b,c='')=>`<li class="${c}"><span>${a}</span><b>${b}</b></li>`,S=P.st;
+ $('earn').innerHTML=li('Победа в бою: пешка … король',`${prize('p',50,0,1)} … ${prize('k',50,0,1)}`)+li('Бой при шансах ниже 50%','до ×2')+li('Бой «Решить без меня»','×0,4')+li('Проигранный бой','2')+li('Победа в партии',E.win)+li('Поражение в партии',E.lose)+li('Первая победа за день','+'+E.day)+li('Обычная сложность, бои и партии','×1,5')+li('Высокая сложность, бои и партии','×2,2');
+ $('ach').innerHTML=Object.entries(ACH).map(([k,[n,c]])=>li(n,P.ach[k]?'Получено':coin+c,P.ach[k]?'done':'')).join('');
+ $('stats').innerHTML=li('Партий сыграно',S.g)+li('Партий выиграно',S.w)+li('Боёв выиграно',S.fw)+li('Боёв проиграно',S.fl)+li('Всего заработано',coin+P.earned)}
+$('shop').onclick=e=>{const u=e.target.closest('[data-u]')?.dataset.u;if(!u)return;const t=u[0],k=+u[1],l=P.up[t][k],c=cost(t,l);if(l>4||P.coins<c)return;P.coins-=c;P.up[t][k]++;if(P.up[t].every(x=>x==5))award('max');keep()};
+let sure=0;$('refund').onclick=()=>{if(!sure){$('refund').textContent='Точно сбросить? Монеты вернутся';sure=setTimeout(()=>{sure=0;$('refund').textContent='Сбросить прокачку'},4000);return}clearTimeout(sure);sure=0;$('refund').textContent='Сбросить прокачку';
+ for(const t in P.up)P.up[t].forEach((l,k)=>{for(let i=0;i<l;i++)P.coins+=cost(t,i);P.up[t][k]=0});keep()};
+$('nick').onchange=()=>{P.name=$('nick').value.trim().slice(0,20)||'Игрок';$('nick').value=P.name;keep()};
+const route=()=>{const c=location.hash=='#cabinet';$('cab').hidden=!c;$('game').hidden=c;if(c&&F)paused=true;scrollTo(0,0)};addEventListener('hashchange',route);
+$('opencab').onclick=()=>{location.hash='cabinet';route()};$('back').onclick=()=>{location.hash='game';route()};
 // ---------- Состояние партии ----------
 let G,sel=-1,F=null,busy=false,paused=false,sound=true,timer=0,ac,parts=[];
 const fresh=()=>({b:start(),turn:'w',log:[],last:[],over:'',v:2,mode:$('mode').value,lvl:+$('lvl').value});
-const easy=()=>G.mode=='ai'?{c:'w',l:G.lvl}:null,sim=(a,d,t)=>autoFight(a,d,t,human(a.c)?3:G.lvl,human(d.c)?3:G.lvl,easy());
+const easy=()=>G.mode=='ai'?{c:'w',l:G.lvl,up:P.up}:null,sim=(a,d,t)=>autoFight(a,d,t,human(a.c)?3:G.lvl,human(d.c)?3:G.lvl,easy());
 const human=c=>G.mode=='two'||c=='w',side=c=>c=='w'?'Белые':'Чёрные';
 const note=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,8)};
 function save(){try{localStorage.setItem('kletka1',JSON.stringify(G))}catch{}}
@@ -189,20 +255,22 @@ function draw(){const ok=sel<0?[]:moves(G.b,sel);
 function next(){G.pend=null;busy=false;const heal=other(G.turn);G.turn=heal;
  G.b=G.b.map((p,i)=>p&&p.c==heal&&p.h<1&&!G.last.includes(i)?{...p,h:Math.min(1,p.h+.1)}:p);
  for(const c of'wb')if(!G.b.some(p=>p&&p.t=='k'&&p.c==c))G.over=`${side(other(c))} победили: король пал`;
+ let pay='';if(G.over&&G.mode=='ai')pay=payGame(G.b.some(p=>p&&p.t=='k'&&p.c=='w'));
  if(!G.over&&!all(G.b,G.turn).length)G.over='Ничья: ходов нет';
- save();draw();if(G.over)card(G.over,'','',[['Новая партия',reset,1],['Посмотреть доску',()=>$('card').hidden=true]]);else cpu()}
+ save();draw();if(G.over)card(G.over,'',pay,[['Новая партия',reset,1],['Посмотреть доску',()=>$('card').hidden=true]]);else cpu()}
 function cpu(){clearTimeout(timer);if(G.over||human(G.turn))return;timer=setTimeout(()=>{const m=think(G.b,G.turn,G.lvl);if(m)play(...m)},350)}
 function play(f,t){const a=G.b[f],d=G.b[t];sel=-1;G.last=[f,t];if(!d){note(`${U[a.t].n} ${sqName(f)} → ${sqName(t)}`);G.b=apply(G.b,f,t);next();return slide(f,t)}
- busy=true;G.pend=[f,t];draw();let pr=0;for(let i=0;i<50;i++)pr+=sim(a,d,t).win==0?2:0;if(G.mode=='ai'&&!human(a.c))pr=100-pr;pr=Math.min(95,Math.max(5,pr));
+ busy=true;G.pend=[f,t];draw();let pr=0;for(let i=0;i<50;i++)pr+=sim(a,d,t).win==0?2:0;if(G.mode=='ai'&&!human(a.c))pr=100-pr;pr=Math.min(95,Math.max(5,pr));pr0=pr;
  const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${U[p.t].n}</span>`;
  card(human(a.c)&&G.mode=='ai'?'Вы нападаете':G.mode=='ai'?'На вас напали':'Бой за '+sqName(t),pic(a)+'<span>против</span>'+pic(d),
   `${G.mode=='ai'?'Ваши шансы, если играть уверенно':'Шансы нападающего при равных игроках'}: около ${pr}%. Клетка ${sqName(t)} помогает ${sqCol(t)=='w'?'белым':'чёрным'}.${G.mode=='ai'?(m=>` Ваш приём «${SK[m.t][0]}»: ${SK[m.t][2]}.`)(human(a.c)?a:d):''}`,
-  [['В бой',()=>fight(a,d,t),1],['Решить без меня',()=>settle(sim(a,d,t))]])}
+  [['В бой',()=>fight(a,d,t),1],['Решить без меня',()=>settle(sim(a,d,t),true)]])}
 function card(t,duel,p,bs){$('ct').textContent=t;$('duel').innerHTML=duel;$('cp').textContent=p;$('cb').innerHTML='';
  bs.forEach(([n,fn,m])=>{const b=document.createElement('button');b.className='btn'+(m?' main':'');b.textContent=n;b.onclick=()=>{$('card').hidden=true;fn()};$('cb').append(b)});$('card').hidden=false;$('cb').firstChild.focus({preventScroll:true})}
-function settle(R){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],h=Math.max(.08,Math.min(1,w.hp/w.max));
+function settle(R,auto){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],mi=a.c=='w'?0:1,h=Math.max(.08,Math.min(1,w.hp/w.max));
  if(R.win==0){G.b=apply(G.b,f,t);G.b[t].h=h;note(`${U[a.t].n} ${sqName(f)} берёт ${sqName(t)}: ${U[d.t].n.toLowerCase()} повержен${'pr'.includes(d.t)?'а':''}`)}
  else{G.b=G.b.slice();G.b[f]=null;G.b[t]={...d,h};note(`${U[d.t].n} ${sqName(t)} отбивает атаку: ${U[a.t].n.toLowerCase()} повержен${'pr'.includes(a.t)?'а':''}`)}
+ if(G.mode=='ai')payFight((mi?d:a).t,(mi?a:d).t,R.win==mi,auto);
  F=null;$('arena').hidden=true;$('pad').classList.remove('on');next()}
 $('board').onclick=e=>{const b=e.target.closest('button');if(!b||busy||G.over||!human(G.turn))return;const i=+b.dataset.i,p=G.b[i];
  if(sel>=0&&moves(G.b,sel).includes(i))return play(sel,i);sel=p&&p.c==G.turn&&i!=sel?i:-1;draw();$('board').children[i].focus({preventScroll:true})};
@@ -211,7 +279,7 @@ $('new').onclick=reset;$('mode').onchange=reset;$('lvl').onchange=()=>{G.lvl=+$(
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Звук включён':'Звук выключен';$('snd').setAttribute('aria-pressed',sound)};
 // ---------- Ввод ----------
 const K={},tap={mx:0,my:0,atk:0,dash:0,skill:0};
-addEventListener('keydown',e=>{if(!F)return;if(e.code=='KeyP'&&!e.repeat){paused=!paused;return}K[e.code]=1;if(/Arrow|Space|Enter|Shift|Slash|Key[WASDFGEHQ]/.test(e.code)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
+addEventListener('keydown',e=>{if(!F||$('game').hidden)return;if(e.code=='KeyP'&&!e.repeat){paused=!paused;return}K[e.code]=1;if(/Arrow|Space|Enter|Shift|Slash|Key[WASDFGEHQ]/.test(e.code)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
 addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0;if(F)paused=true});
 const ax=(a,b)=>(K[b]?1:0)-(K[a]?1:0);
 function input(c){const wasd={mx:ax('KeyA','KeyD'),my:ax('KeyW','KeyS'),atk:K.KeyF,dash:K.KeyG,skill:K.KeyH},arr={mx:ax('ArrowLeft','ArrowRight'),my:ax('ArrowUp','ArrowDown'),atk:K.Enter,dash:K.ShiftRight,skill:K.Slash};
@@ -268,12 +336,13 @@ function paint(now){const x=$('arena').getContext('2d');const q=F.shake>.3?F.sha
   if(e.guard){x.fillStyle='#a9e6ff55';x.beginPath();x.arc(X,Y-6,44,0,7);x.fill();x.strokeStyle='#fff8e8';x.lineWidth=5;x.stroke()}x.globalAlpha=1}
  for(const p of parts){if(p.g)continue;if(p.R){const k=p.l/p.L;x.globalAlpha=k;ell(p.x,p.y,p.R*(1.05-k*.8),p.R*(1.05-k*.8),p.c,4+8*k);x.globalAlpha=1}else if(p.s){x.font='700 24px Rubik,sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='#fff8e8';x.strokeText(p.s,p.x,p.y);x.fillStyle='#ab2a18';x.fillText(p.s,p.x,p.y)}else disc(p.x,p.y,3+p.l*10,p.c)}
  x.setTransform(2,0,0,2,0,0);x.fillStyle='#24131c';x.fillRect(0,0,W,52);F.f.forEach((e,i)=>{const w=225,X=i?W-12-w:12,h=Math.max(0,e.hp/e.max);x.fillStyle='#7d1a10';x.fillRect(X,30,w,13);x.fillStyle=h<.3?'#ff6a45':'#ffc933';x.fillRect(i?X+w*(1-h):X,30,w*h,13);x.fillStyle='#fff4df';x.font='500 17px Rubik,sans-serif';x.textAlign=i?'right':'left';x.fillText(U[e.t].n+(e.home?', своя клетка':''),i?X+w:X,22);
-  x.fillStyle=e.dcd?'#7d1a10':'#6fd0c6';x.fillRect(X,45,w*(1-e.dcd/1.3)*.48,5);x.fillStyle=e.scd?'#8d6a78':'#fff8e8';x.fillRect(X+w*.52,45,w*(1-e.scd/SK[e.t][1])*.48,5);if(G.mode=='ai'&&human(e.c))$('bs').classList.toggle('off',e.scd>0)});
+  x.fillStyle=e.dcd?'#7d1a10':'#6fd0c6';x.fillRect(X,45,w*(1-e.dcd/1.3)*.48,5);x.fillStyle=e.scd?'#8d6a78':'#fff8e8';x.fillRect(X+w*.52,45,w*(1-e.scd/(SK[e.t][1]*e.cdm))*.48,5);if(G.mode=='ai'&&human(e.c))$('bs').classList.toggle('off',e.scd>0)});
  x.textAlign='center';x.fillStyle=F.t>30?'#ff6a45':'#fff4df';x.font='700 24px Rubik,sans-serif';x.fillText(Math.max(0,30-R(F.t)),300,35);
  const big=paused?'Пауза':F.wait>0?'К бою!':F.win>=0?U[F.f[F.win].t].n+' побеждает':'';if(big){x.font='44px "Dela Gothic One",Rubik,sans-serif';x.lineWidth=12;x.lineJoin='round';const by=F.win>=0&&!paused?125:310;x.strokeStyle='#24131c';x.strokeText(big,300,by);x.fillStyle='#fff4df';x.fillText(big,300,by);if(paused){x.font='500 20px Rubik,sans-serif';x.lineWidth=8;x.strokeText('Нажмите P или на арену',300,350);x.fillText('Нажмите P или на арену',300,350)}}}
 // ---------- Запуск ----------
 $('roster').innerHTML=Object.entries(U).map(([t,u])=>`<div><img alt="" src="${PIC[t+'w']}"><span><b>${u.n}</b>: ${u.w}. <b>${SK[t][0]}</b>: ${SK[t][2]}</span><u title="Здоровье: ${u.hp}"><b style="width:${u.hp/1.2}%"></b></u></div>`).join('');
 function boot(d){let s=d&&d.b?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kletka1'))}catch{}
  $('lvl').value='0';if(s&&Array.isArray(s.b)&&s.b.length==64){G=s;if(G.v!=2){G.v=2;G.lvl=0}if(G.pend){G.pend=null;G.last=[]}$('mode').value=G.mode;$('lvl').value=G.lvl}else G=fresh();draw();cpu()}
+showP();route();link();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>G);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
