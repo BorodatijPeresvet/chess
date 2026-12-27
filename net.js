@@ -20,7 +20,7 @@ Net.create=async()=>{say('Создаём комнату…');try{const c=await n
 Net.join=async(raw,again=0)=>{const c=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z2-9]{6}$/.test(c))return say('Код состоит из 6 букв и цифр.');say('Входим…');
  try{const u=await login(),q=await db('rooms/'+c),r=q.data;if(!q.ok)throw Error('read '+q.status);if(!r){if(store('kletka-room')==c)store('kletka-room',null);return say('Такой комнаты нет. Проверьте код.')}if(r.w==u.uid)return open(c,'w');if(r.b==u.uid)return open(c,'b');if(r.b)return say('В этой комнате уже играют двое.');
   if(!(await db(`rooms/${c}/b`,'PUT',u.uid)).ok)return say('Комнату только что заняли.');open(c,'b')}catch(e){if(again>0&&!Net.code){say('Нет связи, пробуем ещё раз…');return setTimeout(()=>Net.code||Net.join(raw,again-1),2000)}say(/^auth/.test(e.message)?'Сервер не пускает игроков: включите анонимный вход в Firebase.':'Нет связи с сервером. Попробуйте ещё раз.')}};
-function open(c,me){Net.close();Net.fresh();T=empty();Object.assign(Net,{code:c,me,room:null,on:false,msg:''});store('kletka-room',c);lobby();listen();pull();Net.awake()}
+function open(c,me){Net.close();Net.fresh();T=empty();Gear.foe='';Object.assign(Net,{code:c,me,room:null,on:false,msg:''});store('kletka-room',c);lobby();listen();pull();Net.awake()}
 function listen(){clearInterval(Net.poll);Net.poll=setInterval(()=>{if(document.hidden)return;pull();if(!Net.es||Net.es.readyState==2||performance.now()-heard>50000)stream()},6000);stream()}
 // Поток событий. Сервер подаёт голос каждые 30 секунд; молчит дольше, значит соединение умерло
 let heard=0,streams=0;async function stream(){const c=Net.code,k=++streams;heard=performance.now();
@@ -33,7 +33,7 @@ async function pull(){const c=Net.code;if(!c)return;let r;try{r=await db('rooms/
 let healed=-1e9;Net.heal=e=>{setTimeout(()=>{throw e});if(!Net.room?.b||performance.now()-healed<4000)return;healed=performance.now();Net.drop();Net.out=null;begin()};
 Net.pull=pull;
 function begin(){Net.on=true;train=null;reset(true);Object.assign(G,{b:start(),fmt:'full',mode:'net',me:Net.me,lvl:1,log:[]});Net.quiet=true;try{for(let a;!G.over&&(a=Net.act(G.ply));)if(!perform(a))break}finally{Net.quiet=false}
- location.hash='game';route();draw();if(!G.over)setTimeout(tick);if(!G.over)toast(Net.me=='w'?'Соперник здесь. Вы белые, ваш ход!':'Вы играете чёрными')}
+ location.hash='game';route();draw();tell({hi:1}).catch(()=>{});if(!G.over)setTimeout(tick);if(!G.over)toast(Net.me=='w'?'Соперник здесь. Вы белые, ваш ход!':'Вы играете чёрными')}
 const fake=a=>({win:a.w,f:[{hp:a.h,max:1},{hp:a.h,max:1}]});
 // Чужие данные проверяем так же строго, как свой ход
 function legal(a){if(!a||typeof a!='object')return false;if(a.k){if(!MAG[a.k]||!G.mag[G.turn][a.k])return false;from=-1;if(!targets(a.k,G.turn).includes(a.i))return false;if(a.k=='t'){from=a.i;const ok=targets('t',G.turn).includes(a.t);from=-1;return ok}return true}
@@ -56,10 +56,12 @@ Net.resume=()=>{const h=location.hash.match(/^#room-([A-Za-z0-9]{6})$/)?.[1],c=h
 // Реакции и реванш идут строкой в live/w и live/b, туда же, где кадры боя: {c:{z,e,re,next,bye}}
 const EMO=['👍','😂','😮','😡','👏'],empty=()=>({mine:{},re:false,want:false,bye:false,seen:0,first:true,scored:false,busy:false});let T=empty(),lastEmo=0;
 Net.score={me:0,foe:0};
-const tell=o=>{Object.assign(T.mine,o,{z:Date.now()});const m=JSON.stringify({c:T.mine});delete T.mine.e;delete T.mine.back;return Net.put('live/'+Net.me,m).then(r=>{if(!r.ok)throw Error('live')})};
+const tell=o=>{Object.assign(T.mine,o,{z:Math.max(Date.now(),(T.mine.z||0)+1),g:P.wear});const m=JSON.stringify({c:T.mine});delete T.mine.e;delete T.mine.back;delete T.mine.hi;return Net.put('live/'+Net.me,m).then(r=>{if(!r.ok)throw Error('live')})};
+// Наряды: свои уходят при входе в партию и при переодевании, на чужое «hi» отвечаем своими
+let dressT=0;Net.dress=(ms=400)=>{clearTimeout(dressT);if(Net.on&&net())dressT=setTimeout(()=>{if(!Net.on||!net())return;if(F||busy)return Net.dress(1500);tell({}).catch(()=>Net.dress(3000))},ms)};
 const pop=e=>{const n=document.createElement('span');n.className='emo';n.textContent=EMO[e];$('stage').append(n);setTimeout(()=>n.remove(),2200)};
 Net.react=e=>{if(!Net.on||F||Date.now()-lastEmo<1200)return;lastEmo=Date.now();pop(e);tell({e}).catch(()=>toast('Не отправилось: нет связи'))};
-Net.hear=raw=>{if(typeof raw!='string'||raw.length>300)return;let c;try{c=JSON.parse(raw)?.c}catch{return}if(!c||!Number.isFinite(c.z)||c.z<=T.seen)return;const old=T.first;T.first=false;T.seen=c.z;
+Net.hear=raw=>{if(typeof raw!='string'||raw.length>300)return;let c;try{c=JSON.parse(raw)?.c}catch{return}if(!c||!Number.isFinite(c.z)||c.z<=T.seen)return;const old=T.first;T.first=false;T.seen=c.z;const g=Gear.clean(c.g);if(g!=Gear.foe){Gear.foe=g;if(Net.on)draw()}if(c.hi)Net.dress();
  if(!old&&Number.isInteger(c.e)&&EMO[c.e]&&!F){pop(c.e);beep(660,.12,'triangle',.06,1.3)}if(c.back&&!old)Net.release();if(!G.over)return;
  if(c.bye&&!T.bye){T.bye=true;netOver()}if(c.re&&!T.want){T.want=true;if(T.re)deal();else netOver()}
  if(T.re&&!T.busy&&typeof c.next=='string'&&/^[A-Z2-9]{6}$/.test(c.next)){T.busy=true;Net.join(c.next,30)}};
