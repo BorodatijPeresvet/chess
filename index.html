@@ -397,7 +397,7 @@ function cpu(){clearTimeout(timer);if(net())return Net.tick();if(G.over||human(G
  if(G.lvl&&g.h){const i=targets('h',c).find(i=>U[G.b[i].t].v>4&&G.b[i].h<.45);if(i!=null)return cast('h',i)}
  if(G.lvl>1&&g.i&&G.ply>10&&Math.random()<.12){const i=best('i');if(i!=null&&U[G.b[i].t].v>4)return cast('i',i)}
  const m=think(G.b,c,G.lvl);if(m)play(...m)},350)}
-function play(f,t){const a=G.b[f],d=G.b[t];sel=-1;G.last=[f,t];if(!d){note(`${U[a.t].n} ${sqName(f)} → ${sqName(t)}`);G.b=apply(G.b,f,t);if(solo()&&human(a.c)&&PT.includes(t))prog('point');if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t});next();return slide(f,t)}
+function play(f,t){if(net()&&!Net.quiet&&human(G.turn)&&Live.ok){const u=Net.room?.duel?.[G.ply];if(u&&(u.f!=f||u.t!=t)&&moves(G.b,u.f).includes(u.t))return Net.tick()}const a=G.b[f],d=G.b[t];sel=-1;G.last=[f,t];if(!d){note(`${U[a.t].n} ${sqName(f)} → ${sqName(t)}`);G.b=apply(G.b,f,t);if(solo()&&human(a.c)&&PT.includes(t))prog('point');if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t});next();return slide(f,t)}
  busy=true;G.pend=[f,t];draw();if(net())Live.challenge(f,t);let pr=winPct(a,d,t);if(solo()&&!human(a.c))pr=100-pr;pr0=pr;
  const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${p.boss?'Босс: ':''}${U[p.t].n}</span>`;
  card(human(a.c)&&one()?'Вы нападаете':solo()?'На вас напали':'Бой за '+sqName(t),pic(a)+'<span>против</span>'+pic(d),
@@ -445,7 +445,8 @@ const unpack=k=>{const[x,y,b]=k.split(',').map(Number);return{mx:x/4||0,my:y/4||
 const replay=F=>{const p=F.play;while(p[0]&&!p[0].n)p.shift();if(!p[0])return unpack('0,0,0');p[0].n--;return unpack(p[0].k)};
 function fight(a,d,sq,rep){const seed=rep?rep.s:Math.random()*2**31|0;if(net())rnd=seeded(seed);F=newFight(a,d,sq,easy());F.seed=seed;F.rec=[];if(rep?.view)F.view=true;else if(rep)F.play=rep.r.split(';').filter(Boolean).slice(0,4000).map(x=>{const m=x.match(/^(\d+),(.*)$/);return{n:+m?.[1]||0,k:m?.[2]||'0,0,0'}});F.sq=sq;F.wait=.8;F.end=0;parts=[];paused=false;for(const k in K)K[k]=0;Object.assign(tap,{mx:0,my:0,atk:0,dash:0,skill:0});
  document.activeElement?.blur();$('arena').hidden=false;if(one()&&(!rep||rep.view))$('pad').classList.add('on');($('pad').offsetParent?$('stage'):$('play')).scrollIntoView({block:$('pad').offsetParent?'start':'nearest'});let old=performance.now(),acc=0;const me=F;for(const e of F.f)e.v={x:e.x,y:e.y,px:e.x,py:e.y,face:0,walk:0,lean:0,sq:0,rx:0,ry:0};F.stop=F.shake=0;document.body.classList.add('fight');if(one())$('bs').textContent=skOf(F.f.find(e=>human(e.c)))[0];music(true);
- requestAnimationFrame(function loop(now){if(F!==me)return;let dt=Math.min(.05,Math.max(0,(now-old)/1000));old=now;if(!paused){
+ const loop=now=>{try{frame(now)}catch(e){broken(e)}};requestAnimationFrame(loop);
+ function frame(now){if(F!==me)return;let dt=Math.min(.05,Math.max(0,(now-old)/1000));old=now;if(!paused){
   if(F.view){Live.view(F,dt);if(F.win>=0)F.end+=dt;if(Live.done(F))return}
   else if(F.wait>0)F.wait-=dt;else if(F.win<0){if(F.stop>0)F.stop-=dt;else acc+=dt;while(acc>=1/60&&F.win<0){for(const e of F.f){e.v.px=e.x;e.v.py=e.y}step(F,F.f.map((e,i)=>rep&&!i?replay(F):F.mine?i?input(e.c):bot(F,0,0,1/60):net()&&!i?(q=>F.live?Live.mine(q):q)(pack(F,input(e.c))):i&&F.live?Live.remote(F,1/60):!net()&&human(e.c)?input(e.c):bot(F,i,F.weak?0:G.lvl,1/60)),1/60);acc-=1/60}}
   else if((F.end+=dt)>1.15){rnd=Math.random;if(F.live||F.took)F.rec=null;return train?endPractice(F.win==0):rep?rep.end():settle(F)}
@@ -462,7 +463,9 @@ function fight(a,d,sq,rep){const seed=rep?rep.s:Math.random()*2**31|0;if(net())r
    if(v.k=='atk'){const i=F.f.findIndex(e=>e.t==v.t&&Math.hypot(e.x-v.x,e.y-v.y)<60),e=F.f[Math.max(0,i)],o=F.f[i==1?0:1];FX.play(v.t+'a',one()&&!human(e.c)?.65:.9);FX.swing(v.t,v,Math.atan2(o.y-e.y,o.x-e.x),calm)}if(v.k=='dash')FX.play('dash');if(v.k=='puff'){FX.play('puff');parts.push({x:v.x,y:v.y-24,vx:0,vy:0,l:.25,L:.25,fx:'smoke',r:9,c:'#8d7d86'})}}F.ev=[];
   if(F.win>=0&&!F.ko){F.ko=1;const e=F.f[1-F.win];FX.play('ko');FX.ko(e.x,e.y,calm);if(!calm)F.shake=10}
   parts=parts.filter(p=>{if(p.g2)p.vy+=p.g2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.l-=dt)>0})}
-  paint(now);requestAnimationFrame(loop)})}
+  paint(now);requestAnimationFrame(loop)}}
+// Ошибка в бою не должна оставлять застывший экран: по сети партия собирается заново, иначе исход считает компьютер
+function broken(e){if(net())return Net.heal(e);setTimeout(()=>{throw e});const p=G.pend,tr=train;F=null;rnd=Math.random;busy=false;$('arena').hidden=true;$('pad').classList.remove('on');if(tr||!p)return draw();settle(sim(G.b[p[0]],G.b[p[1]],p[1]),true)}
 const ring=(v,R,c)=>parts.push({x:v.x,y:v.y,vx:0,vy:0,l:.35,L:.35,R,c});
 // Ладонь на картинке: центр и размер кусочка с пальцами, в долях
 const HAND={p:[.70,.655,.09,.075],k:[.705,.675,.07,.08]};

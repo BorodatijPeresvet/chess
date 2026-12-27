@@ -10,7 +10,7 @@ Net.fresh=()=>{Net.take=Net.taken=null;Net.late=false;Net.own={};key='';busyTake
 // После перезагрузки ждущий продолжает вести бота
 Net.load=r=>{if(!Net.take)Net.take=read(r.sig?.[Net.me]);const was=Net.taken?.on;Net.taken=read(r.sig?.[foe()]);if(Net.taken?.on)Net.late=false;if(was&&!Net.taken?.on)key='';if(dirty)push()};
 const push=async()=>{dirty=true;if(await Live.resend())dirty=false};
-const drop=()=>{F=null;rnd=Math.random;busy=false;Live.clear();sel=from=-1;spell='';G.pend=null;$('arena').hidden=$('card').hidden=true;$('pad').classList.remove('on')};
+const drop=()=>{F=null;rnd=Math.random;busy=false;Live.clear();sel=from=-1;spell='';G.pend=null;$('arena').hidden=$('card').hidden=true;$('pad').classList.remove('on')};Net.drop=drop;
 Net.log=a=>{Net.take.a[G.ply]=a;push()};
 const same=(a,b)=>['f','t','w','k','i'].every(k=>a[k]===b[k]);
 // true: дальше обрабатывать не надо

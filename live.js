@@ -50,8 +50,9 @@ Live.tick=r=>{const n=G.ply,a=Net.act(n),du=r.duel?.[n],A=Live.atk,D=Live.def;if
  if(F||busy||a||!du)return false;const p=G.b[du.f],q=G.b[du.t];if(p?.c!=G.turn||!q||!moves(G.b,du.f).includes(du.t))return false;
  if(G.turn==Net.me)play(du.f,du.t);else Live.defend(du);return true};
 // --- Связь
-function pump(make){const t=now(),d=Live.dc?.readyState=='open'&&!Live.relay;if(t-last<(d?30:80)||!d&&inflight>3)return;last=t;const m=JSON.stringify(make());
- if(d){if(Live.dc.bufferedAmount<20000)Live.dc.send(m);return}inflight++;Net.put('live/'+Net.me,m).catch(()=>{}).finally(()=>inflight--)}
+// Прямой канал может числиться открытым и молчать: тогда шлём сразу двумя путями
+let last2=0;function pump(make){const t=now(),d=Live.dc?.readyState=='open'&&!Live.relay,mute=d&&t-Math.max(lastIn,lastState)>1200;if(t-last<(d?30:80)||!d&&inflight>3)return;last=t;const m=JSON.stringify(make());
+ if(d){if(Live.dc.bufferedAmount<20000)Live.dc.send(m);if(!mute||t-last2<80||inflight>3)return;last2=t}inflight++;Net.put('live/'+Net.me,m,3000).catch(()=>{}).finally(()=>inflight--)}
 Live.get=raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.n!==G?.ply||G.mode!='net')return;const num=(...v)=>v.every(Number.isFinite);
  if(Live.def?.y&&Array.isArray(m.f)){if(m.f.length!=2||!m.f.every(a=>Array.isArray(a)&&a.length==6+T.length&&num(...a))||!Array.isArray(m.s)||m.s.length>80||!m.s.every(a=>Array.isArray(a)&&num(...a))||!Array.isArray(m.e)||!num(m.t,m.w,m.z,m.win,m.p))return;
   if(!num(m.wy)||Math.abs(m.wy)>200)m.wy=0;if(!(Array.isArray(m.it)&&num(m.it[0],m.it[1])&&'hsgd'.includes(m.it[2])&&m.it[2]?.length==1))m.it=0;if(!(Array.isArray(m.bf)&&m.bf.length==2&&m.bf.every(b=>Array.isArray(b)&&num(b[0],b[1]))))m.bf=null;
