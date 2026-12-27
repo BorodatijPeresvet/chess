@@ -3,7 +3,7 @@ const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 const go=async(o)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>{console.log('FAIL',e.stack);process.exitCode=1});await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});await p.waitForTimeout(500);return p};
 const sq=(p,n)=>p.click(`#board button[data-i="${(8-n[1])*8+'abcdefgh'.indexOf(n[0])}"]`);
 let p=await go({viewport:{width:1200,height:800}});
-await sq(p,'e2');await p.screenshot({path:S+'1.png'});await sq(p,'e4');await p.waitForTimeout(1500);
+ok('все 12 фигур загрузились',await p.evaluate(()=>Object.values(IMG).filter(i=>i.naturalWidth).length==12));await sq(p,'e2');await p.screenshot({path:S+'1.png'});await sq(p,'e4');await p.waitForTimeout(1500);
 ok('компьютер отвечает на ход',await p.evaluate(()=>G.log.length>=2&&(G.turn=='w'||busy)));await p.evaluate(()=>reset());
 // real capture through UI, with live keyboard input
 await p.selectOption('#mode','two');await sq(p,'e2');await sq(p,'e4');await sq(p,'d7');await sq(p,'d5');await sq(p,'e4');await sq(p,'d5');
