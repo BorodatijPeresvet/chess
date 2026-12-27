@@ -1,7 +1,7 @@
 // Сетевая игра на эмуляторе Firebase: npx firebase-tools@13 emulators:exec --project demo-chess --only auth,database "node tools/net.js"
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html');
+const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url=process.env.SITE||'file://'+require('path').resolve(__dirname,'../index.html');
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
-// LIVE=1: проверка на настоящей базе из net-config.js, создаёт одну комнату
+// LIVE=1: проверка на настоящей базе из net-config.js, создаёт одну комнату; SITE: адрес сайта вместо файла
 const live=!!process.env.LIVE,cfg=live?(()=>{global.window={};require('../net-config.js');return window.KLETKA_FIREBASE})():{apiKey:'demo',databaseURL:'http://127.0.0.1:9000',ns:'demo-chess-default-rtdb',auth:'http://127.0.0.1:9099/identitytoolkit.googleapis.com',token:'http://127.0.0.1:9099/securetoken.googleapis.com'};
 (async()=>{const b=await chromium.launch(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{}),mk=async(hash,o={})=>{const c=await b.newContext(o),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(c=>{window.KLETKA_FIREBASE=c;localStorage.setItem('kletka-seen','1')},cfg);await p.goto(url+hash,{waitUntil:'domcontentloaded'});return p};
 const sq=(p,i)=>p.click(`#board button[data-i="${i}"]`),same=async(A,B)=>{const f=()=>JSON.stringify([G.b,G.ply,G.turn,G.mag]);return await A.evaluate(f)==await B.evaluate(f)};
