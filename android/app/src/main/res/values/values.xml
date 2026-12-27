@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Бой за клетку</string>
+    <string name="url" translatable="false">https://borodatijperesvet.github.io/chess/</string>
+    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://borodatijperesvet.github.io\" } }]</string>
+    <color name="brand">#AB2A18</color>
+    <style name="Launch" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

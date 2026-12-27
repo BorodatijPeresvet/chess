@@ -1,2 +1,10 @@
 node_modules/
 *-debug.log
+/build/
+/out/
+/shots/
+android/**/build/
+android/.gradle/
+android/local.properties
+*.jks
+*.keystore

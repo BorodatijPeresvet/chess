@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+// Номер сборки растёт сам: Google Play принимает только больший
+def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+// Ключ подписи хранится только в секретах GitHub, в репозитории его нет
+def key = System.getenv('ANDROID_KEYSTORE_FILE')
+android {
+    namespace 'io.github.borodatijperesvet.chess'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.borodatijperesvet.chess'
+        minSdk 23
+        targetSdk 36
+        versionCode build
+        versionName "1.0.$build"
+    }
+    signingConfigs {
+        if (key) upload {
+            storeFile file(key)
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'upload'
+            keyPassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            if (key) signingConfig signingConfigs.upload
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

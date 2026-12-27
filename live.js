@@ -1,13 +1,14 @@
 // Живые бои. Телефон нападающего считает бой, защитник шлёт нажатия и получает снимки состояния.
 // Вызов и согласие идут через базу: duel[n] {f, t, r: 'y'|'n' ответ защитника, g: 'live'|'bot' решение нападающего}.
-// Сами кадры идут напрямую между телефонами (WebRTC), а если не вышло, через базу: live/w и live/b.
-const Live={atk:null,def:null,rin:null,auth:null,relay:false,dc:null,pc:null,ok:true};
+// Кадры идут только через сервер, live/w и live/b: по постоянному соединению (wire.js), а если оно молчит, обычными запросами.
+// Телефоны друг с другом не соединяются и адресов друг друга не знают.
+const Live={atk:null,def:null,rin:null,auth:null,ok:true};
 {const now=()=>performance.now(),r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100,T=['cd','dash','dcd','lun','scd','guard','rage','slow','air','swing','hitT','burn'];
 let last=0,inflight=0,evs=[],evId=0,seen=0,seq=0,hist=[],cnt={d:0,s:0,pd:0,ps:0},used={d:0,s:0},pend={d:0,s:0},queue=[],lastIn=0,lastState=0,sentAt=new Map,rtt=0,asked=0;
 const node=p=>`duel/${G.ply}${p?'/'+p:''}`;
 Live.clear=()=>{Live.atk=Live.def=Live.rin=Live.auth=null};
-Live.close=()=>{Live.clear();Live.dc=null;Live.pc?.close();Live.pc=null;peer=null;tries=0;Live.ok=true};
-const fresh0=()=>{last=0;evs=[];seen=0;hist=[];queue=[];cnt={d:0,s:0,pd:0,ps:0};used={d:0,s:0};pend={d:0,s:0};lastIn=lastState=lastDc=now();deaf=-1e9;rtt=0;sentAt.clear();Live.rin=Live.auth=null};
+Live.close=()=>{Live.clear();Live.ok=true};
+const fresh0=()=>{last=0;evs=[];seen=0;hist=[];queue=[];cnt={d:0,s:0,pd:0,ps:0};used={d:0,s:0};pend={d:0,s:0};lastIn=lastState=now();rtt=0;sentAt.clear();Live.rin=Live.auth=null};
 // --- Нападающий
 Live.challenge=async(f,t)=>{if(Net.take?.on)return;const n=G.ply;Live.atk={n,f,t,wait:false};if(!Live.ok||Net.room.duel?.[n])return;try{const r=await Net.put(node(),{f,t});if(!r.ok&&r.status!=0&&!(await Net.get(node())).data)Live.ok=false}catch{}if(Live.atk?.n==n){if(!Live.ok&&Live.atk.wait&&!F)return startBot();Net.tick()}};
 Live.attack=()=>{const A=Live.atk;if(!A||!Live.ok||Net.take?.on)return startBot();A.wait=true;A.at=now();card('Ждём соперника','','Он управляет защитником. Если не хотите ждать, вместо него сыграет компьютер.',[['Не ждать',()=>startBot(),1]]);Net.tick()};
@@ -50,25 +51,15 @@ Live.tick=r=>{const n=G.ply,a=Net.act(n),du=r.duel?.[n],A=Live.atk,D=Live.def;if
  if(F||busy||a||!du)return false;const p=G.b[du.f],q=G.b[du.t];if(p?.c!=G.turn||!q||!moves(G.b,du.f).includes(du.t))return false;
  if(G.turn==Net.me)play(du.f,du.t);else Live.defend(du);return true};
 // --- Связь
-// Прямой канал может числиться открытым и молчать: тогда шлём сразу двумя путями
-// Считаем только то, что пришло по самому каналу; mu: «я тебя напрямую не слышу», тогда и второй шлёт через базу
-let last2=0,lastDc=0,deaf=-1e9;function pump(make){const t=now(),d=Live.dc?.readyState=='open'&&!Live.relay,still=t-lastDc>1200,mute=d&&(still||t-deaf<2500);if(t-last<(d?30:80)||!d&&inflight>3)return;last=t;const m=JSON.stringify(d&&still?{...make(),mu:1}:make());
- if(d){if(Live.dc.bufferedAmount<20000)Live.dc.send(m);if(!mute||t-last2<80||inflight>3)return;last2=t}inflight++;Net.put('live/'+Net.me,m,3000).catch(()=>{}).finally(()=>inflight--)}
-Live.get=raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.n!==G?.ply||G.mode!='net')return;if(m.mu)deaf=now();const num=(...v)=>v.every(Number.isFinite);
+// Соединение может числиться открытым и молчать: тогда шлём сразу двумя путями
+let last2=0;function pump(make){const t=now(),d=Wire.ready();if(t-last<(d?45:80)||!d&&inflight>3)return;last=t;const m=JSON.stringify(make());
+ if(d&&Wire.put('live/'+Net.me,m)&&!Wire.slow()||d&&(t-last2<80||inflight>3))return;last2=t;inflight++;Net.put('live/'+Net.me,m,3000).catch(()=>{}).finally(()=>inflight--)}
+Live.get=raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.n!==G?.ply||G.mode!='net')return;const num=(...v)=>v.every(Number.isFinite);
  if(Live.def?.y&&Array.isArray(m.f)){if(m.f.length!=2||!m.f.every(a=>Array.isArray(a)&&a.length==6+T.length&&num(...a))||!Array.isArray(m.s)||m.s.length>80||!m.s.every(a=>Array.isArray(a)&&num(...a))||!Array.isArray(m.e)||!num(m.t,m.w,m.z,m.win,m.p))return;
   if(!num(m.wy)||Math.abs(m.wy)>200)m.wy=0;if(!(Array.isArray(m.it)&&num(m.it[0],m.it[1])&&'hsgd'.includes(m.it[2])&&m.it[2]?.length==1))m.it=0;if(!(Array.isArray(m.bf)&&m.bf.length==2&&m.bf.every(b=>Array.isArray(b)&&num(b[0],b[1]))))m.bf=null;
   if(Live.auth&&m.i!=Live.auth.i)seen=0;else if(Live.auth&&m.z<=Live.auth.z)return;m.e=m.e.filter(x=>Array.isArray(x)&&num(x[0],x[1]?.x,x[1]?.y)&&['hit','atk','skill','land','warp','block','dash','puff','drop','item'].includes(x[1].k)&&(x[1].i==null||x[1].i===0||x[1].i===1)&&(!x[1].t||U[x[1].t])&&(x[1].k!='hit'||num(x[1].d,x[1].i))&&(x[1].k!='skill'||num(x[1].i))&&(x[1].k!='item'||['h','s','g','d'].includes(x[1].w)));
   Live.auth=m;lastState=now();if(!F){$('card').hidden=true;fight(...pair(),{view:1,s:0,r:''})}}
  else if(F?.live&&num(m.q,m.x,m.y,m.b,m.d,m.s,m.l)&&!(Live.rin&&m.i==Live.rin.i&&m.q<=Live.rin.q)){if(Live.rin&&m.i!=Live.rin.i)used={d:0,s:0};m.x=Math.max(-4,Math.min(4,m.x));m.y=Math.max(-4,Math.min(4,m.y));Live.rin=m;lastIn=now()}};
-// Прямое соединение: чёрные объявляют себя, белые шлют предложение, чёрные отвечают
-const pid=Math.random().toString(36).slice(2,10);let peer=null,tries=0,total=0;
-// Связь могла пропасть именно сейчас, поэтому последнее сообщение повторяем, пока не дойдёт
-let lastSig=0;let lastO={};const sig=async o=>{lastO=o;const k=++lastSig,c=Net.code;for(let i=0;i<8&&k==lastSig&&c==Net.code;i++){try{if((await Net.put('sig/'+Net.me,JSON.stringify({p:pid,...o,...(Net.take?{take:Net.take}:{})}))).ok)return true}catch{}await new Promise(d=>setTimeout(d,1500))}return false};Live.resend=()=>sig(lastO);const parse=s=>{try{return JSON.parse(s)}catch{return null}};
-const gathered=pc=>new Promise(d=>{if(pc.iceGatheringState=='complete')return d();const t=setTimeout(d,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);d()}})});
-function make(){Live.pc?.close();Live.dc=null;const pc=Live.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
- pc.onconnectionstatechange=()=>{if(pc==Live.pc&&['failed','disconnected'].includes(pc.connectionState)){Live.dc=null;if(Net.me=='w'&&tries<8)setTimeout(()=>{if(pc==Live.pc&&pc.connectionState!='connected'){peer=null;Live.link(Net.room)}},2500)}};return pc}
-const wire=c=>{c.onopen=()=>{Live.dc=c;tries=0};c.onmessage=e=>{if(typeof e.data=='string'){lastDc=now();Live.get(e.data)}}};
-Live.link=async r=>{if(!window.RTCPeerConnection||Live.relay||!Live.ok||!r?.b)return;const his=parse(r.sig?.[Net.me=='w'?'b':'w']);try{
- if(Net.me=='b'){if(!peer){peer='hello';return sig({hi:1})}if(his?.offer&&his.to==pid&&his.id!=peer){peer=his.id;const pc=make();pc.ondatachannel=e=>wire(e.channel);await pc.setRemoteDescription({type:'offer',sdp:his.offer});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);if(pc==Live.pc)sig({to:his.p,id:his.id,answer:pc.localDescription.sdp})}return}
- if(!his)return;if(peer&&tries<8&&now()-peer.at>9000&&Live.dc?.readyState!='open'&&Live.pc?.connectionState!='connected')peer.p='';if(!peer||peer.p!=his.p){if(peer?.p)tries=0;tries++;total++;const id=pid+total;peer={p:his.p,id,at:now()};const pc=make();wire(pc.createDataChannel('g',{ordered:false,maxRetransmits:0}));await pc.setLocalDescription(await pc.createOffer());await gathered(pc);if(pc==Live.pc)sig({to:his.p,id,offer:pc.localDescription.sdp});return}
- if(his.answer&&his.id==peer.id&&Live.pc.signalingState=='have-local-offer')await Live.pc.setRemoteDescription({type:'answer',sdp:his.answer})}catch(e){Live.dc=null}}}
+// Служебная строка sig/<цвет>: в ней ходы, сделанные за опоздавшего. Связь могла пропасть именно сейчас, поэтому повторяем, пока не дойдёт
+const pid=Math.random().toString(36).slice(2,10);let lastSig=0;
+Live.rtt=()=>Math.round(rtt);Live.resend=async()=>{const k=++lastSig,c=Net.code;for(let i=0;i<8&&k==lastSig&&c==Net.code;i++){try{if((await Net.put('sig/'+Net.me,JSON.stringify({p:pid,...(Net.take?{take:Net.take}:{})}))).ok)return true}catch{}await new Promise(d=>setTimeout(d,1500))}return false}}
