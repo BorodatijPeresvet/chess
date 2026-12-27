@@ -29,7 +29,7 @@ for i in (1, 3):
 PY
 adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | tee shots/top.txt
 adb logcat -d -v brief > shots/all.txt
-grep -E -A25 'FATAL EXCEPTION|ActivityTaskManager.*(chess|chrome)|TWA|TrustedWeb|Force finish|has died' shots/all.txt | cut -c1-260 | tail -90 | tee shots/log.txt
+grep -A25 'FATAL EXCEPTION' shots/all.txt | cut -c1-300 | head -60 | tee shots/log.txt
 adb shell dumpsys package com.android.chrome | grep versionName || true
 if grep -q 'FATAL EXCEPTION' shots/all.txt; then echo 'приложение упало'; exit 1; fi
 grep -qE 'borodatijperesvet|chrome' shots/top.txt
