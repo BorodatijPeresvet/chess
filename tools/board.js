@@ -9,6 +9,8 @@ await p.click('[data-k=t]');await sq(57);await sq(40);ok('перенос кон�
 await p.click('[data-k=i]');await sq(59);ok('оковы: ферзь белых не ходит',await p.evaluate(()=>G.b[59].fz==2&&!moves(G.b,59).length&&G.turn=='w'));
 await p.screenshot({path:out+'board.png'});
 await sq(52);await sq(36);await sq(8);await sq(16);await sq(55);await sq(47);ok('оковы спали через 2 хода',await p.evaluate(()=>!G.b[59].fz&&moves(G.b,59).length>0));
+ok('новая партия просит подтверждения',await p.evaluate(()=>{const x=G;$('new').click();const kept=G===x;$('new').click();return kept&&G!==x&&G.ply==0}));
+ok('шансы видны до хода и совпадают с карточкой',await p.evaluate(()=>{$('mode').value='ai';reset();G.b[36]={t:'q',c:'w',h:1,m:1};G.b[27]={t:'b',c:'b',h:1,m:1};sel=36;draw();const x=$('board').children[27].querySelector('em').textContent;play(36,27);const same=$('cp').textContent.includes(x);$('mode').value='two';reset();return same}));
 ok('ночь меняет цвет точек',await p.evaluate(()=>{const a=sqCol(26);G.ply=7;next();const c=sqCol(26);return a=='w'&&c=='b'&&night}));
 ok('победа по точкам',await p.evaluate(()=>{reset();for(const i of PT)G.b[i]={t:'n',c:'w',h:1,m:1};next();const early=G.over;next();return!early&&G.over.includes('точки силы')&&G.over.startsWith('Белые')}));
 await p.evaluate(()=>{$('card').hidden=true;$('mode').value='ai';reset()});
