@@ -22,4 +22,4 @@
 
 Новые фигуры с зелёного фона вырезает `tools/cut.py`, облики перекрашивает `tools/skins.py`.
 Уровни кампании лежат в `CAMP`, арены в `arenaOf`, вторые приёмы в `SK2`.
-Проект игры по сети: `docs/online.md`.
+Игра по сети: `net.js`, правила базы `firebase/database.rules.json`, подключение `docs/firebase.md`.

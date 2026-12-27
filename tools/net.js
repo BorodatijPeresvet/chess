@@ -1,0 +1,21 @@
+// Сетевая игра на эмуляторе Firebase: npx firebase-tools@13 emulators:exec --project demo-chess --only auth,database "node tools/net.js"
+const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html');
+const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const cfg={apiKey:'demo',databaseURL:'http://127.0.0.1:9000',ns:'demo-chess-default-rtdb',auth:'http://127.0.0.1:9099/identitytoolkit.googleapis.com',token:'http://127.0.0.1:9099/securetoken.googleapis.com'};
+(async()=>{const b=await chromium.launch(),mk=async(hash,o={})=>{const c=await b.newContext(o),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(c=>{window.KLETKA_FIREBASE=c;localStorage.setItem('kletka-seen','1')},cfg);await p.goto(url+hash,{waitUntil:'domcontentloaded'});return p};
+const sq=(p,i)=>p.click(`#board button[data-i="${i}"]`),same=async(A,B)=>{const f=()=>JSON.stringify([G.b,G.ply,G.turn,G.mag]);return await A.evaluate(f)==await B.evaluate(f)};
+const A=await mk('#net');await A.click('#nnew');const code=await A.textContent('#code');ok('комната создана: '+code,/^[A-Z2-9]{6}$/.test(code));await A.screenshot({path:out+'lobby.png'});
+const B=await mk('#room-'+code,devices['iPhone SE']);await Promise.all([A,B].map(p=>p.waitForFunction(()=>G.mode=='net')));ok('оба в партии: белые и чёрные',await A.evaluate(()=>G.me)=='w'&&await B.evaluate(()=>G.me)=='b');
+const C=await mk('#net');await C.fill('#ncode',code);await C.click('#njoin button');await C.waitForFunction(()=>$('nmsg')?.textContent.includes('уже играют'));ok('третий не войдёт',true);
+const denied=await C.evaluate(async([code,cfg])=>{const put=async(p,v)=>(await fetch(`${cfg.databaseURL}/${p}.json?ns=${cfg.ns}&auth=${Net.tok.id}`,{method:'PUT',body:JSON.stringify(v)})).status;const read=(await fetch(`${cfg.databaseURL}/rooms.json?ns=${cfg.ns}&auth=${Net.tok.id}`)).status,anon=(await fetch(`${cfg.databaseURL}/rooms/${code}.json?ns=${cfg.ns}`)).status;return[await put(`rooms/${code}/acts/0`,{f:52,t:36}),await put(`rooms/${code}/quit`,'w'),await put(`rooms/${code}`,{w:Net.tok.uid,created:1}),read,anon]},[code,cfg]);ok('правила: чужой не ходит, не сдаётся за других, не видит список комнат: '+denied,denied.every(s=>s==401||s==403));
+await sq(A,52);await sq(A,36);await B.waitForFunction(()=>G.ply==1);ok('ход дошёл',await same(A,B));
+await sq(B,11);await sq(B,27);await A.waitForFunction(()=>G.ply==2);
+await sq(A,36);await sq(A,27);await A.click('#cb button');await A.waitForFunction(()=>F&&F.wait<=0);await A.keyboard.down('d');await A.keyboard.down('Space');const res=await A.waitForFunction(()=>F?.win>=0&&({win:F.win,hp:F.f[F.win].hp,t:F.t}),null,{timeout:45000}).then(h=>h.jsonValue());await A.keyboard.up('d');await A.keyboard.up('Space');await A.waitForFunction(()=>G.ply==3);
+await B.waitForFunction(()=>!$('card').hidden);await B.screenshot({path:out+'netb.png'});await B.click('#cb button');await B.waitForFunction(()=>F);const rep=await B.waitForFunction(()=>F?.win>=0&&({win:F.win,hp:F.f[F.win].hp,t:F.t}),null,{timeout:45000}).then(h=>h.jsonValue());
+ok('запись боя совпала с настоящим боем',res.win==rep.win&&Math.abs(res.hp-rep.hp)<1e-6&&Math.abs(res.t-rep.t)<1e-6);await B.waitForFunction(()=>G.ply==3);ok('после боя доски одинаковы',await same(A,B));
+await B.click('[data-k=i]');await sq(B,59);await A.waitForFunction(()=>G.ply==4);ok('заклинание дошло',await same(A,B)&&await A.evaluate(()=>G.b[59].fz>0));
+await B.reload();await B.waitForFunction(()=>G.mode=='net'&&G.ply==4);ok('после перезагрузки партия продолжается',await same(A,B));
+await A.context().setOffline(true);await sq(A,57);await sq(A,42);await A.waitForTimeout(600);await A.context().setOffline(false);await B.waitForFunction(()=>G.ply==5,null,{timeout:15000});ok('ход дошёл после обрыва связи',await same(A,B));
+ok('сетевая партия не тратит сохранённую',await A.evaluate(()=>!localStorage['kletka1']||JSON.parse(localStorage['kletka1']).mode!='net'));
+await B.evaluate(()=>{$('new').click();$('new').click()});await A.waitForFunction(()=>G.over.includes('соперник сдался'),null,{timeout:12000});ok('сдача дошла',true);
+await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,600));process.exit(1)})
