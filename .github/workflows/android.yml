@@ -31,8 +31,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: kletka-android, path: out }
       - name: Запуск на эмуляторе
-        id: emu
-        continue-on-error: true
         timeout-minutes: 9
         run: bash android/try.sh
       - uses: actions/upload-artifact@v4
