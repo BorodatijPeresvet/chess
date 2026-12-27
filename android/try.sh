@@ -5,7 +5,7 @@ export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
 IMG='system-images;android-34;google_apis;x86_64'; mkdir -p shots
 # avdmanager и emulator по умолчанию ищут телефон в разных папках
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-trap 'c=$?; [ $c = 0 ] || { echo "--- emulator"; tail -40 emu.log; adb devices; }' EXIT
+trap 'c=$?; [ $c = 0 ] || { echo "--- emulator"; grep -v SwiftShader emu.log | tail -8; adb devices; }' EXIT
 sudo chmod 666 /dev/kvm
 (yes || true) 2>/dev/null | sdkmanager "$IMG" emulator platform-tools | tail -3
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
@@ -28,7 +28,9 @@ for i in (1, 3):
     print(f'SHOT{i}:' + base64.b64encode(b.getvalue()).decode())
 PY
 adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | tee shots/top.txt
-adb logcat -d | grep -E 'FATAL EXCEPTION|io.github.borodatijperesvet' | tail -40 > shots/log.txt || true
-! grep -q 'FATAL EXCEPTION' shots/log.txt
+adb logcat -d -v brief > shots/all.txt
+grep -E -A25 'FATAL EXCEPTION|ActivityTaskManager.*(chess|chrome)|TWA|TrustedWeb|Force finish|has died' shots/all.txt | cut -c1-260 | tail -90 | tee shots/log.txt
+adb shell dumpsys package com.android.chrome | grep versionName || true
+if grep -q 'FATAL EXCEPTION' shots/all.txt; then echo 'приложение упало'; exit 1; fi
 grep -qE 'borodatijperesvet|chrome' shots/top.txt
 adb emu kill || true
