@@ -13,6 +13,10 @@ ok('покупка силы пешки',await p.evaluate(()=>P.coins==130&&P.up.
 ok('прокачка действует только на игрока',await p.evaluate(()=>{const F=newFight({t:'p',c:'w',h:1},{t:'p',c:'b',h:1},0,easy());return F.f[0].pow==1.05&&F.f[1].pow==1}));
 ok('вдвоём прокачки нет',await p.evaluate(()=>{G.mode='two';const e=easy();G.mode='ai';return e===null}));
 await p.waitForTimeout(100);ok('облако получило профиль',await p.evaluate(()=>store.coins==130));await p.screenshot({path:out+'cab.png',fullPage:true});
+ok('второй приём: покупка и бой',await p.evaluate(()=>{P.coins=1000;showP();document.querySelector('[data-s=n]').click();const F=newFight({t:'n',c:'w',h:1},{t:'n',c:'b',h:1},0,easy());return P.coins==800&&skOf(F.f[0])[0]=='Ураган'&&skOf(F.f[1])[0]=='Прыжок'}));
+ok('облик: покупка',await p.evaluate(()=>{document.querySelector('[data-skin=g]').click();return P.coins==200&&P.skin=='g'&&PIC.pw=='pieces/gp.webp'&&norm(JSON.parse(localStorage['kletka-profile'])).skin=='g'}));
+ok('кампания: звёзды и открытие уровня',await p.evaluate(()=>{const n=()=>document.querySelectorAll('#levels [data-l]:not(:disabled)').length,a=n();startLevel(0);G.b=G.b.map(q=>q?.c=='b'&&q.t=='k'?null:q);const c=P.coins;next();const w=P.coins-c;startLevel(0);G.b=G.b.map(q=>q?.c=='b'&&q.t=='k'?null:q);next();const again=P.coins-c-w;reset();return a==1&&n()==2&&P.camp[0]==3&&w==90&&!again}));
+await p.evaluate(()=>{P.coins=130;keep();location.hash='cabinet'});
 await p.click('#refund');await p.click('#refund');ok('сброс вернул монеты',await p.evaluate(()=>P.coins==170&&P.up.p[1]==0));
 await p.fill('#nick','<b>Тест</b>');await p.click('#back');await p.reload();ok('профиль пережил перезагрузку',await p.evaluate(()=>P.coins==170&&P.name=='<b>Тест</b>'));
 p=await open({},{coins:500,earned:900,name:'Облако',up:{q:[2,9,'x']}});ok('облачный профиль загружен и проверен',await p.evaluate(()=>P.coins==500&&P.up.q.join()=='2,5,0'&&sets==0));
