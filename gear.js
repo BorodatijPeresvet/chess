@@ -51,7 +51,8 @@ Gear.html=(p,img,r=Gear.of(p))=>{if(!r)return img;const c=r.some(id=>id[1]=='3')
 // --- Арена
 const IM={},pic=(k,g,box='-60 -60 440 440',z=440,ink=INK)=>IM[k]||=Object.assign(new Image,{src:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${z}" height="${z}" viewBox="${box}"><g ${ink}>${g}</g></svg>`)});
 const bit=k=>pic('*'+k,SH[k],'-14 -14 28 28',84,INK.replace('"6"','"2"'));
-Gear.draw=(x,e,S,front)=>{const r=e.gr;if(!r||!(front?r[0]||r[2]:r[1]))return;const hand=!HAND[e.t],I=pic([e.t,front,r[front?0:1],front?r[2]:''].join(),layer(e.t,r,front,0,hand));if(I.naturalWidth)x.drawImage(I,-S/2-S*.1875,-S*.97-S*.1875,S*1.375,S*1.375)};
+// Возвращает false, пока картинка вещи ещё не готова
+Gear.draw=(x,e,S,front)=>{const r=e.gr,hand0=!HAND[e.t];if(!r||!(front?r[0]||r[2]&&hand0:r[1]))return true;const hand=!HAND[e.t],I=pic([e.t,front,r[front?0:1],front?r[2]:''].join(),layer(e.t,r,front,0,hand));if(I.naturalWidth)x.drawImage(I,-S/2-S*.1875,-S*.97-S*.1875,S*1.375,S*1.375);return I.naturalWidth>0};
 Gear.bit=(x,p)=>{const I=bit(p.gs);if(!I.naturalWidth)return;const z=p.z||18;x.save();x.globalAlpha=Math.min(1,p.l*2.5);x.translate(p.x,p.y);x.rotate(p.r||0);x.drawImage(I,-z/2,-z/2,z,z);x.restore()};
 // Легендарные вещи: частицы кружат вокруг бойца
 Gear.aura=(x,e,X,Y,now,calm)=>{if(!e.gr)return;e.gr.filter(id=>id[1]=='3'&&M[id[0]][1]<3).forEach((id,n)=>{for(let i=0;i<4;i++){const a=(calm?0:now/620*(n%2?-1:1))+i*1.571+n*.6;Gear.bit(x,{gs:M[id[0]][4],x:X+Math.cos(a)*(46+n*7),y:Y-32-n*22+Math.sin(a)*15,l:1,z:15,r:calm?0:a})}})};

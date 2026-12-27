@@ -27,6 +27,7 @@
 Уровни кампании лежат в `CAMP`, арены в `arenaOf`, вторые приёмы в `SK2`.
 Задания, коллекции, доски и обои: `QS`, `QW`, `QM`, `COL`, `BRD`, `WALL`; проверка `node tools/quests.js`. Идеи на будущее: `docs/ideas.md`, промпты для картинок: `docs/gemini.md`.
 Наряды и коробки: `gear.js` (вещи `M`, шансы `BOX`, крепление к картинкам `FIT`); проверка `node tools/gear.js`. После замены картинок фигур поправьте `FIT` и `HAND`.
+Движения фигур: `pose.js` (на бой не влияют); проверка `node tools/pose.js`.
 Игра по сети: `net.js`, правила базы `firebase/database.rules.json`, подключение `docs/firebase.md`.
 
 ## Обучение
