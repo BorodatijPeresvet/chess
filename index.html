@@ -120,7 +120,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 .btn .coin{background:#e8941a;box-shadow:inset 0 0 0 .14em var(--dark)}
 @media(max-width:480px){#shop article{grid-template-columns:76px minmax(0,1fr)!important}#shop li .btn{min-width:72px}}
 #wallet b{font-size:22px}#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--sun);color:var(--dark);font-weight:700;padding:8px 16px;border-radius:10px;border:2px solid var(--dark);z-index:5;pointer-events:none;width:max-content;max-width:92%;text-align:center}@media(max-width:400px){#top{gap:8px}#status{font-size:16px!important}#sky{font-size:12px;padding:5px 9px}}
-#cab,#camp,#net{display:block}#lobby{margin-top:24px;display:grid;gap:12px;justify-items:start}#lobby a{color:var(--sun);overflow-wrap:anywhere}#two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;width:100%}#two2 section,#two2 form{display:grid;gap:12px;align-content:start;justify-items:start}#ncode{font:700 28px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;width:100%;max-width:260px;padding:8px 12px;border-radius:10px;border:2px solid var(--dark);background:var(--light);color:var(--dark)}#code{font:400 clamp(44px,13vw,84px)/1 "Dela Gothic One",Rubik,sans-serif;letter-spacing:.06em;color:var(--sun)}#nmsg{font-weight:700;min-height:1.5em;overflow-wrap:anywhere}
+#carrybox{display:grid;gap:10px;justify-items:start}#carrybox .row{justify-content:flex-start}#carrybox form{display:grid;gap:8px;justify-items:start;width:100%}#mycode{font:700 26px Rubik,sans-serif;letter-spacing:.08em;user-select:all}#scode{font:700 20px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;width:100%;max-width:270px;padding:8px 12px;border-radius:10px;border:3px solid var(--ink,#24131c)}#scode::placeholder{font-weight:400;letter-spacing:0;text-transform:none}#cab,#camp,#net{display:block}#lobby{margin-top:24px;display:grid;gap:12px;justify-items:start}#lobby a{color:var(--sun);overflow-wrap:anywhere}#two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;width:100%}#two2 section,#two2 form{display:grid;gap:12px;align-content:start;justify-items:start}#ncode{font:700 28px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;width:100%;max-width:260px;padding:8px 12px;border-radius:10px;border:2px solid var(--dark);background:var(--light);color:var(--dark)}#code{font:400 clamp(44px,13vw,84px)/1 "Dela Gothic One",Rubik,sans-serif;letter-spacing:.06em;color:var(--sun)}#nmsg{font-weight:700;min-height:1.5em;overflow-wrap:anywhere}
 #camp header,#net header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
 #levels{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
 #levels li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--dark);border-radius:14px;padding-right:12px;overflow:hidden}#levels img{width:72px;background:var(--teal);align-self:stretch;object-fit:contain}
@@ -166,6 +166,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 <label>Сложность<select id="lvl" autocomplete="off"><option value="0">Лёгкая</option><option value="1">Обычная</option><option value="2">Высокая</option></select></label>
 <label>Партия<select id="fmt" autocomplete="off"><option value="full">Полная</option><option value="short">Короткая</option></select></label>
 <button class="btn" id="learn">Обучение</button><button class="btn main" id="new">Новая партия</button><button class="btn" id="snd">Звук включён</button><button class="btn" id="marks">Значки фигур: есть</button><button class="btn" id="inst" hidden>Установить на телефон</button></div><p><a href="privacy.html" style="color:inherit">Конфиденциальность</a></p>
+<details id="carry"><summary>Сохранить и перенести прогресс</summary><div id="carrybox"></div></details>
 <details><summary>Правила</summary><p>Фигуры ходят как в шахматах, но взятие решает бой. Проиграл атакующий — он снят с доски, а защитник остаётся. Шаха и мата нет: победа за тем, кто убьёт короля или удержит все четыре точки силы (c4, f4, c5, f5) до своего следующего хода. Каждое из трёх заклинаний даётся один раз за партию и занимает ход. На точках раны заживают быстрее, а заклинания не действуют. Точки меняют цвет: днём помогают белым, ночью чёрным. На клетке своего цвета боец получает на 20% меньше урона. На лёгкой сложности вы получаете вдвое меньше урона, на обычной на четверть меньше. У каждой фигуры есть свой приём с перезарядкой. Арена зависит от клетки: 1 и 8 ряд замок, 2 и 7 лес, 3 и 6 лёд, клетки d4, e4, d5, e5 лава. На краях доски (вертикали a, b, g, h) 3 и 6 ряд болото, где в трясине идёшь вдвое медленнее, а 4 и 5 ряд ветер: он сносит снаряды и меняет сторону. Раны остаются и заживают понемногу каждый ход.</p></details>
 <details><summary>Управление в бою</summary><p id="keys"></p></details>
 <details><summary>Предметы на арене</summary><p>Через 4 секунды боя появляется предмет, примерно посередине между бойцами. Чтобы взять его, нужно подойти. Аптечка возвращает четверть здоровья, молния на 5 секунд ускоряет, щит 3 секунды закрывает от ударов, меч 5 секунд усиливает урон в полтора раза. Следующий появится через 6 секунд после подбора.</p></details>
@@ -197,6 +198,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 <script src="clock.js"></script>
 <script src="fx.js"></script>
 <script src="learn.js"></script>
+<script src="save.js"></script>
 <script src="gear.js"></script>
 <script src="pose.js"></script>
 <script>
@@ -395,7 +397,7 @@ function norm(d){const z=zero(),n=(v,m=1e9)=>Math.max(0,Math.min(m,Math.floor(+v
  for(const p in PER){const[f,pool,id]=PER[p];if(d[f]?.day==id()){z[f]=dayQuests(id(),pool);for(const k in z[f].n)z[f].n[k]=n(d[f].n?.[k],pool[k][1])}}for(const k in BRD)if(d.boards?.[k])z.boards[k]=1;for(const k in WALL)if(d.walls?.[k])z.walls[k]=1;if(z.walls[d.wall])z.wall=d.wall;if(z.boards[d.board])z.board=d.board;for(const k in COL)for(const t in U)if(d.col?.[k]?.[t])z.col[k][t]=1;return z}
 let P=zero(),cloud=null,cloudBusy=false,cloudDirty=false,toastT=0,pr0=50;try{P=norm(JSON.parse(localStorage.getItem('kletka-profile')))}catch{}
 async function push(){if(!cloud||cloudBusy)return;cloudBusy=true;while(cloudDirty){cloudDirty=false;try{await cloud.set(JSON.parse(JSON.stringify(P)));where('Профиль сохранён в вашем аккаунте Claude.')}catch{where('Сейчас сохраняется только в этом браузере.');break}}cloudBusy=false}
-function keep(){P.ts=Date.now();try{localStorage.setItem('kletka-profile',JSON.stringify(P))}catch{}cloudDirty=true;push();showP()}
+function keep(){P.ts=Date.now();Save.soon();try{localStorage.setItem('kletka-profile',JSON.stringify(P))}catch{}cloudDirty=true;push();showP()}
 const where=t=>$('where').textContent=t;
 async function link(){where('Профиль хранится в этом браузере.');try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const doc=db.doc('data/users/'+id+'/profile'),sn=await doc.get();
  if(sn.metadata?.fromCache&&!sn.exists)return;const c=sn.exists?norm(sn.data()):null;cloud=doc;where('Профиль сохранён в вашем аккаунте Claude.');
@@ -601,7 +603,7 @@ function paint(now){const x=$('arena').getContext('2d');const q=F.shake>.3?F.sha
   const ps=Pose.get(e,v,i,now,win,dead,calm),ky=e.t+e.c;if(dead&&calm)ps.r=Math.min(1,F.end/.45)**2*1.5*(i?1:-1);
   x.save();if(dead)x.globalAlpha=Math.max(0,1-Math.max(0,F.end-.7)*2.6);x.translate(X+(ps.dx||0)+ps.px,Y+25-ps.h-up*95);x.rotate((dead||win?0:v.lean*(e.t=='q'?0:.6))+ps.r);x.translate(-ps.px,0);
   const B=e.boss?1.35:1;x.scale(v.face*ps.sx*B,B);if(ready(ky))Pose.draw(x,e,ky,S,ps,e.hitT>.09?.8:0);
-  if(!dead&&HAND[e.t]&&ready(ky)){const[hx,hy,hw,hh]=HAND[e.t],o=F.f[1-i],k=e.swing/.16,on=e.swing>0,king=e.t=='k',f=v.face<0?-1:1,m=x.getTransform(),[lx,ly]=Pose.hand(ps,hx,hy,S),arm=Gear.arm(e);
+  if(!dead&&HAND[e.t]&&ready(ky)){const[hx,hy,hw,hh]=HAND[e.t],o=F.f[1-i],k=e.swing/.16,on=e.swing>0,king=e.t=='k',f=v.face<0?-1:1,m=x.getTransform(),[lx,ly]=Pose.hand(ps,hx,hy,S,e.t),arm=Gear.arm(e);
    // Оружие держится за ладонь: место берём из картинки, угол считаем от арены
    const a=king?(on?e.ang+(.5-k)*4.6:-Math.PI/2+f*.55):on?e.ang:Math.atan2(o.y-e.y,o.x-e.x),out=on&&!king?Math.sin(k*Math.PI)*34:0;
    if(on&&king){x.save();x.setTransform(2,0,0,2,m.e,m.f-70);x.strokeStyle='#fff8e8b0';x.lineWidth=16;x.beginPath();x.arc(0,0,66,e.ang-2.3,Math.max(e.ang-2.29,a));x.stroke();x.restore()}
@@ -609,7 +611,7 @@ function paint(now){const x=$('arena').getContext('2d');const q=F.shake>.3?F.sha
    for(const[c,w]of[['#24131c',king?11:9],[king?arm?.[0]||'#fff8e8':arm?.[1]||'#c98a4b',king?6:4.5]]){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(b0+out,0);x.lineTo(L+out,0);x.stroke()}
    if(king)for(const[c,w]of[['#24131c',10],[arm?.[1]||'#ffc933',5]]){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(8,-9);x.lineTo(8,9);x.stroke()}
    else{x.fillStyle=arm?.[0]||'#fff8e8';x.strokeStyle='#24131c';x.lineWidth=3;x.beginPath();x.moveTo(L+out,-7);x.lineTo(L+17+out,0);x.lineTo(L+out,7);x.closePath();x.fill();x.stroke()}x.restore();
-   const I=IMG[ky],n=I.naturalWidth,q=I.naturalHeight;if(!on)x.drawImage(I,(hx-hw/2)*n,(hy-hh/2)*q,hw*n,hh*q,lx-hw/2*S,ly-hh/2*S,hw*S,hh*S)}
+   const I=IMG[ky],n=I.naturalWidth,q=I.naturalHeight;if(!on){x.save();x.translate(lx,ly);x.rotate(ps.arm||0);x.drawImage(I,(hx-hw/2)*n,(hy-hh/2)*q,hw*n,hh*q,-hw/2*S,-hh/2*S,hw*S,hh*S);x.restore()}}
   if(e.slow&&!dead){x.globalAlpha=.55;x.fillStyle='#a9e6ff';x.beginPath();x.moveTo(-30,4);x.lineTo(-24,-20);x.lineTo(-12,-6);x.lineTo(0,-26);x.lineTo(12,-6);x.lineTo(24,-20);x.lineTo(30,4);x.fill()}x.restore();
   if(e.guard){x.fillStyle='#a9e6ff55';x.beginPath();x.arc(X,Y-28,66,0,7);x.fill();x.strokeStyle='#fff8e8';x.lineWidth=5;x.stroke()}x.globalAlpha=1;if(!dead)Gear.aura(x,e,X,Y,now,calm)}
  for(const s of F.sh){x.fillStyle='#24131c40';x.beginPath();x.ellipse(s.x,s.y+10,s.r,s.r*.45,0,0,7);x.fill();Gear.shot(x,s,F.f[s.o],now);FX.shot(x,s,F.f[s.o].t,F.f[s.o].c=='w',now,calm)}
@@ -626,7 +628,7 @@ function boot(d){let s=d&&d.b?d:null;if(!s)try{s=JSON.parse(localStorage.getItem
  $('lvl').value='0';if(s&&Array.isArray(s.b)&&s.b.length==64){G=s;Gear.adopt(G.b);if(G.v!=2){G.v=2;G.lvl=0}G.ply??=0;G.mag??=fresh().mag;$('fmt').value=G.fmt||'full';if(G.pend){G.pend=null;G.last=[]}$('mode').value=G.mode;$('lvl').value=G.lvl}else G=fresh();sync();draw();cpu();
  let seen=P.ts||s;try{seen=seen||localStorage.getItem('kletka-seen');localStorage.setItem('kletka-seen','1')}catch{}
  if(!seen&&location.hash!='#cabinet')card('Фигуры дерутся за клетку',Object.keys(U).slice(0,3).map(t=>`<span><img alt="" src="${PIC[t+'w']}"></span>`).join(''),'Ходите как в шахматах. Когда одна фигура берёт другую, начинается бой, и защитник может отбиться.',[['Обучение, 2 минуты',()=>Learn.start(),1],['Сразу играть',()=>{}]])}
-try{const v=localStorage.getItem('kletka-sound');if(v!=null)sound=Math.min(2,+v||0)}catch{}showSnd();showP();route();link();Net.ui();Learn.ui();Gear.ui();setTimeout(()=>Net.resume());
+try{const v=localStorage.getItem('kletka-sound');if(v!=null)sound=Math.min(2,+v||0)}catch{}showSnd();showP();route();link();Net.ui();Save.ui();Learn.ui();Gear.ui();setTimeout(()=>Net.resume());
 // Установка: Chrome сам сообщает, что игру можно поставить; на iPhone это делается вручную
 {let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);$('inst').hidden=app||!ios;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{ask=null;$('inst').hidden=true;toast('Игра установлена')});

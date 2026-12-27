@@ -15,4 +15,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Игра по сети на эмуляторе Firebase
-        run: npx -y firebase-tools@13 emulators:exec --project demo-chess --only auth,database "node tools/net.js && node tools/timer.js && node tools/freeze.js"
+        run: npx -y firebase-tools@13 emulators:exec --project demo-chess --only auth,database "node tools/net.js && node tools/timer.js && node tools/freeze.js && node tools/save.js"

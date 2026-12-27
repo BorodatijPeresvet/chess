@@ -25,7 +25,7 @@ function listen(){clearInterval(Net.poll);Net.poll=setInterval(()=>{if(document.
 // Поток событий. Сервер подаёт голос каждые 30 секунд; молчит дольше, значит соединение умерло
 let heard=0,streams=0;async function stream(){if(Wire.ready()){Net.es?.close();Net.es=null;return}const c=Net.code,k=++streams;heard=performance.now();
  try{const u=await url('rooms/'+c);if(Net.code!=c||k!=streams||Wire.ready())return;Net.es?.close();const e=Net.es=new EventSource(u);e.addEventListener('keep-alive',()=>heard=performance.now());for(const k of['put','patch'])e.addEventListener(k,x=>{heard=performance.now();let m;try{m=JSON.parse(x.data)}catch{}if(m?.path?.startsWith('/live')){if(m.path=='/live/'+(Net.me=='w'?'b':'w')&&typeof m.data=='string'){Live.get(m.data);Net.hear(m.data)}return}pull()});e.addEventListener('auth_revoked',()=>{e.close();if(Net.code==c&&Net.es==e)stream()})}catch{}}
-Net.login=login;Net.stream=()=>{if(Net.code)stream()};
+Net.login=login;Net.newRoom=newRoom;Net.db=db;Net.stream=()=>{if(Net.code)stream()};
 Net.put=(p,v,ms)=>db(`rooms/${Net.code}/${p}`,'PUT',v,ms);Net.get=p=>db(`rooms/${Net.code}/${p}`);
 Net.close=()=>{Live.close();Wire.close();Net.es?.close();clearInterval(Net.poll);Net.es=null;Net.code='';Net.on=false;Net.out=null;Net.lost=false;Net.awake?.()};
 async function pull(){const c=Net.code;if(!c)return;let r;try{r=await db('rooms/'+c)}catch{if(c==Net.code&&!Net.lost){Net.lost=true;if(Net.on)draw()}return}if(c!=Net.code||!r.ok||!r.data)return;
