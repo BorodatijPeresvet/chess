@@ -46,7 +46,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px}#game{padding-block:14px}#ga
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn,select{font:500 16px Rubik,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--dark);background:var(--light);color:var(--dark);cursor:pointer}
 .btn.main{background:var(--sun)}.btn:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#status{flex:1;font-size:20px;font-weight:700;line-height:1.2}
+#now{flex:1;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}#clock{font-variant-numeric:tabular-nums}#clock.hot{color:var(--sun);font-size:1.25em}#status{font-size:20px;font-weight:700;line-height:1.2}
 #top{gap:10px!important;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:10px}
 #top,#under{max-width:calc(100vh - var(--cut,215px));min-width:min(100%,320px);margin-inline:auto}
 #under{margin-top:22px;display:grid;gap:8px}#hint{min-height:2.7em;line-height:1.35;font-size:15px}
@@ -69,7 +69,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 /* Телефон на боку: доска слева, всё нужное справа; в бою арена по центру, джойстик и кнопки по краям */
 @media(orientation:landscape) and (max-height:540px){#game{padding:8px 12px}
  #play{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 16px;align-items:start}#stage{grid-column:1;grid-row:1/3;width:calc(100vh - 24px);width:calc(100dvh - 24px);max-width:none!important;min-width:0;margin:0;border-width:6px;box-shadow:none}
- #top,#under{grid-column:2;max-width:none!important;min-width:0;margin:0}#top{flex-wrap:wrap}@media(max-width:700px){#top #status{flex:1 1 100%}#top{min-height:0}#hint{min-height:0!important}}
+ #top,#under{grid-column:2;max-width:none!important;min-width:0;margin:0}#top{flex-wrap:wrap}@media(max-width:700px){#top #now{flex:1 1 100%}#top{min-height:0}#hint{min-height:0!important}}
  #card{position:fixed;z-index:6;gap:8px;padding:8px 16px;font-size:15px;line-height:1.3;overflow:auto}#card h2{font-size:24px}#card p{max-width:60ch}#duel img{width:72px}
  .fight #top{display:none}.fight #play{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr;align-items:center}.fight #stage{grid-column:2;grid-row:1}
  .fight #pad.on{display:contents}#pad #stick{grid-column:1;grid-row:1;justify-self:center;align-self:end;margin-bottom:24px}#pad .row{grid-column:3;grid-row:1;flex-direction:column-reverse;justify-self:center;align-self:end;margin-bottom:12px}#pad .row button{width:78px;height:78px}}
@@ -101,7 +101,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 </style></head><body>
 <main id="game">
 <section id="play">
-<div id="top"><p id="status" role="status"></p><p id="sky"></p><button class="btn main" id="mopen" aria-haspopup="dialog">Меню</button></div>
+<div id="top"><div id="now"><p id="status" role="status"></p><b id="clock"></b></div><p id="sky"></p><button class="btn main" id="mopen" aria-haspopup="dialog">Меню</button></div>
 <div id="stage"><div id="ranks" aria-hidden="true"></div><div id="files" aria-hidden="true"></div><div id="board" aria-label="Шахматная доска"></div>
 <canvas id="arena" width="1200" height="1200" hidden></canvas>
 <div id="toast" role="status" hidden></div><div id="card" hidden><h2 id="ct"></h2><div id="duel"></div><p id="cp"></p><div class="row" id="cb"></div></div></div>
@@ -123,7 +123,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 <details><summary>Бойцы и приёмы</summary><div id="roster"></div></details>
 <details><summary>Ход партии</summary><ul id="log"></ul></details>
 </div></dialog>
-<main id="net" hidden><header><h1>Игра по сети</h1><button class="btn main" id="back3">К доске</button></header><p>Вдвоём на разных телефонах. В бою каждый управляет своей фигурой. Если соперник не пришёл на бой, за него защищается компьютер. Прокачка не действует, силы равны.</p><div id="lobby"></div></main>
+<main id="net" hidden><header><h1>Игра по сети</h1><button class="btn main" id="back3">К доске</button></header><p>Вдвоём на разных телефонах. В бою каждый управляет своей фигурой. Если соперник не пришёл на бой, за него защищается компьютер. На ход 60 секунд: если не успеть, за вас доиграет слабый компьютер, но вы сможете вернуться. Прокачка не действует, силы равны.</p><div id="lobby"></div></main>
 <main id="camp" hidden><header><h1>Кампания</h1><button class="btn main" id="back2">К доске</button></header><p>Десять битв, три босса. Победа открывает следующую. Текущая партия на доске при запуске уровня заменится.</p><ol id="levels"></ol></main>
 <main id="cab" hidden><header><div><label for="nick">Имя игрока</label><input id="nick" maxlength="20" autocomplete="off"><p id="rank"></p><span class="bar"><b id="rankbar"></b></span></div>
 <div><p id="purse"></p><p>Монеты зарабатываются только игрой</p></div><button class="btn main" id="back">К доске</button></header>
@@ -135,6 +135,7 @@ details{border-top:2px solid var(--deep)}summary{font:400 19px/1.1 "Dela Gothic 
 <script src="net-config.js"></script>
 <script src="net.js"></script>
 <script src="live.js"></script>
+<script src="clock.js"></script>
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- Баланс: всё, что стоит крутить, лежит здесь ----------
@@ -365,7 +366,7 @@ function cast(k,i,to){if(net()&&human(G.turn)&&!Net.quiet)Net.send(k=='t'?{k,i,t
  note(`${side(c)}: заклинание «${MAG[k][0]}», ${U[p.t].n.toLowerCase()} ${sqName(i)}${k=='t'?' → '+sqName(to):''}`);G.last=k=='t'?[i,to]:[i];if(solo()&&c=='w')prog('spell');spell='';from=sel=-1;beep(620,.35,'triangle',.08);next()}
 // Шансы нападающего по симуляции; одинаковые пары не пересчитываем
 const memo=new Map;function winPct(a,d,t){const k=[a.t,a.c,a.h.toFixed(2),d.t,d.h.toFixed(2),sqCol(t),arenaOf(t),a.boss,d.boss,solo(),G.lvl,JSON.stringify(solo()?[P.up,P.sk]:0)].join();if(!memo.has(k)){if(memo.size>400)memo.clear();let n=0;for(let i=0;i<30;i++)n+=sim(a,d,t).win==0;memo.set(k,Math.min(95,Math.max(5,Math.round(n/30*100))))}return memo.get(k)}
-const human=c=>net()?c==G.me:!solo()||c=='w',side=c=>c=='w'?'Белые':'Чёрные';
+const human=c=>net()?c==G.me&&!Net.idle():!solo()||c=='w',side=c=>c=='w'?'Белые':'Чёрные';
 const note=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,8)};
 function save(){if(G.mode=='net')return;try{localStorage.setItem('kletka1',JSON.stringify(G))}catch{}}
 const flip=()=>net()&&G.me=='b';
@@ -377,10 +378,10 @@ function draw(){const tg=spell?targets(spell,G.turn):[],ok=sel<0||spell?[]:moves
  const mv=G.ply+':'+G.last;if(mv!=lastMv){lastMv=mv;mvAt=performance.now()}const fr=performance.now()-mvAt;$('board').style.setProperty('--w',-Math.round(fr)+'ms');
  $('board').innerHTML=G.b.map((p,i)=>`<button data-i="${i}" ${flip()?`style="order:${63-i}"`:''} class="${sqCol(i)=='b'?'d':''} ${PT.includes(i)?'pt':''} ${p?.fz?'fz':''} ${p?.boss?'boss':''} ${tg.includes(i)?'tgt':''} ${i==sel||i==from?'sel':''} ${G.last.length>1&&i==G.last[0]?'from':G.last.includes(i)?'to'+(fr<900?' fresh':''):''} ${ok.includes(i)?(p?'hit':'go'):''}" aria-label="${sqName(i)}${PT.includes(i)?', точка силы':''}${p?.fz?', в оковах':''}${p?', '+U[p.t].n+(p.c=='w'?' белых':' чёрных'):''}${ok.includes(i)?', доступный ход':''}">${p?`<img alt="" src="${PIC[p.t+p.c]}">${p.h<.99?`<i><b style="width:${p.h*100}%"></b></i>`:''}`:''}${p&&ok.includes(i)?(w=>`<em class="${w>=50?'good':''}">${w}%</em>`)(winPct(G.b[sel],p,i)):''}</button>`).join('');
  const k=G.b.findIndex(p=>p&&p.t=='k'&&p.c==G.turn);
- $('status').textContent=G.over||(train?'Тренировка':spell?`${MAG[spell][0]}: ${from<0?'выберите фигуру':'выберите пустую клетку'}`:F||busy?'Бой за клетку '+sqName(G.pend?.[1]??0):!human(G.turn)?(net()?(Net.lost?'Нет связи, переподключаемся…':'Ход соперника'):'Компьютер думает…'):`Ход: ${side(G.turn).toLowerCase()}`+(k>=0&&hits(G.b,k,other(G.turn))?'. Король под ударом!':''));
+ $('status').textContent=G.over||(train?'Тренировка':spell?`${MAG[spell][0]}: ${from<0?'выберите фигуру':'выберите пустую клетку'}`:F||busy?'Бой за клетку '+sqName(G.pend?.[1]??0):!human(G.turn)?(net()?(Net.idle()?'За вас играет компьютер':Net.take?.on?'Ход компьютера':Net.lost?'Нет связи, переподключаемся…':'Ход соперника'):'Компьютер думает…'):`Ход: ${side(G.turn).toLowerCase()}`+(k>=0&&hits(G.b,k,other(G.turn))?'. Король под ударом!':''));
  const hc=net()?G.me:human(G.turn)?G.turn:'w';$('sky').innerHTML=`<b>${night?'Ночь':'День'}</b>, ещё ${8-G.ply%8}<br>Точки ${held(G.b,'w')} : ${held(G.b,'b')}`;$('sky').setAttribute('aria-label',`${night?'Ночь':'День'}, до смены ${8-G.ply%8}. Точки силы: белые ${held(G.b,'w')}, чёрные ${held(G.b,'b')}`);$('sky').className=night?'n':'';$('sky').title='Смена дня и ночи через столько ходов. Кто удержит все 4 точки силы, победит.';document.body.classList.toggle('fight',!!F||!!train);
  const fl=[...'abcdefgh'],rk=[...'87654321'],lab=a=>(flip()?a.reverse():a).map(c=>`<span>${c}</span>`).join('');$('files').innerHTML=lab(fl);$('ranks').innerHTML=lab(rk);$('emo').hidden=!net();$('mag').innerHTML=Object.entries(MAG).map(([k,[n,h]])=>`<button class="btn${spell==k?' main':''}" data-k="${k}" title="${h}" aria-label="${n}: ${h}" ${!G.mag[hc][k]||busy||F||G.over||!human(G.turn)?'disabled':''}>${n}</button>`).join('');
- const sp=G.b[sel];$('hint').textContent=spell?MAG[spell][1]+'.':sp?`${U[sp.t].n}, здоровье ${Math.round(sp.h*100)}%: ${U[sp.t].w}. Приём «${(solo()&&sp.c=='w'&&P.sk[sp.t]?SK2:SK)[sp.t][0]}».${ok.some(i=>G.b[i])?' Проценты на доске: шансы победить в бою.':''}`:G.ply<2&&!G.over?'Нажмите на свою фигуру, чтобы увидеть её ходы.':'';
+ const sp=G.b[sel];if(net()&&Net.idle()&&!G.over)$('mag').innerHTML='<button class="btn main" data-back="1">Играть самому</button>';$('hint').textContent=net()&&Net.idle()&&!G.over?'Время на ход вышло.':spell?MAG[spell][1]+'.':sp?`${U[sp.t].n}, здоровье ${Math.round(sp.h*100)}%: ${U[sp.t].w}. Приём «${(solo()&&sp.c=='w'&&P.sk[sp.t]?SK2:SK)[sp.t][0]}».${ok.some(i=>G.b[i])?' Проценты на доске: шансы победить в бою.':''}`:G.ply<2&&!G.over?'Нажмите на свою фигуру, чтобы увидеть её ходы.':'';
  $('log').innerHTML=G.log.map(s=>`<li>${s}</li>`).join('')||'<li>Белые начинают. Нажмите на фигуру, чтобы увидеть её ходы.</li>';
  $('keys').textContent=matchMedia('(pointer:coarse)').matches&&one()?'Джойстик под доской — движение, кнопки справа — приём, рывок и удар. Прицел наводится сам. Во время рывка боец неуязвим, а колонны закрывают от снарядов.':(G.mode=='two'?'Белые: WASD, удар F, рывок G, приём H. Чёрные: стрелки, удар Enter, рывок правый Shift, приём /.':'WASD или стрелки — движение, пробел — удар, Shift — рывок, E — приём.')+' Прицел наводится сам, P — пауза. Во время рывка боец неуязвим, а колонны закрывают от снарядов.'}
 function next(){G.pend=null;busy=false;const was=G.turn,heal=other(was);G.turn=heal;G.ply++;night=isNight(G.ply);
@@ -403,7 +404,7 @@ function play(f,t){const a=G.b[f],d=G.b[t];sel=-1;G.last=[f,t];if(!d){note(`${U[
   [['В бой',()=>net()?Live.attack():fight(a,d,t),1],['Решить без меня',()=>settle(sim(a,d,t),true)]])}
 function card(t,duel,p,bs){$('ct').textContent=t;$('duel').innerHTML=duel;$('cp').textContent=p;$('cb').innerHTML='';
  bs.forEach(([n,fn,m])=>{const b=document.createElement('button');b.className='btn'+(m?' main':'');b.textContent=n;b.onclick=()=>{$('card').hidden=true;fn()};$('cb').append(b)});$('card').hidden=false;$('cb').firstChild?.focus({preventScroll:true})}
-function settle(R,auto){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],mi=a.c=='w'?0:1,h=Math.round(Math.max(.08,Math.min(1,w.hp/w.max))*1000)/1000;if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t,w:R.win,h,s:R.seed??0,...(R.rec?{r:R.rec.map(x=>x.n+','+x.k).join(';')}:{})});
+function settle(R,auto){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],mi=a.c=='w'?0:1,h=Math.round(Math.max(.08,Math.min(1,w.hp/w.max))*1000)/1000;if(net()&&!Net.quiet&&a.c!=G.me&&Net.take&&!Net.act(G.ply))Net.log({f,t,w:R.win,h});if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t,w:R.win,h,s:R.seed??0,...(R.rec?{r:R.rec.map(x=>x.n+','+x.k).join(';')}:{})});
  if(R.win==0){G.b=apply(G.b,f,t);G.b[t].h=h;note(`${U[a.t].n} ${sqName(f)} берёт ${sqName(t)}: ${U[d.t].n.toLowerCase()} повержен${'pr'.includes(d.t)?'а':''}`)}
  else{G.b=G.b.slice();G.b[f]=null;G.b[t]={...d,h};note(`${U[d.t].n} ${sqName(t)} отбивает атаку: ${U[a.t].n.toLowerCase()} повержен${'pr'.includes(a.t)?'а':''}`)}
  if(solo())payFight((mi?d:a).t,(mi?a:d).t,R.win==mi,auto,h);
@@ -411,7 +412,7 @@ function settle(R,auto){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],mi=a.c=
 $('board').onclick=e=>{const b=e.target.closest('button');if(!b||busy||G.over||!human(G.turn))return;const i=+b.dataset.i,p=G.b[i];
  if(spell){if(!targets(spell,G.turn).includes(i)){spell='';from=-1;return draw()}if(spell!='t')return cast(spell,i);if(from<0){from=i;return draw()}return cast('t',from,i)}
  if(sel>=0&&moves(G.b,sel).includes(i))return play(sel,i);sel=p&&p.c==G.turn&&i!=sel?i:-1;draw();$('board').children[i].focus({preventScroll:true})};
-$('mag').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;spell=spell==k?'':k;from=sel=-1;if(spell&&!targets(spell,G.turn).length){spell='';draw();return toast('Сейчас нет подходящих фигур')}draw()};
+$('mag').onclick=e=>{if(e.target.dataset.back)return Net.back();const k=e.target.closest('button')?.dataset.k;if(!k)return;spell=spell==k?'':k;from=sel=-1;if(spell&&!targets(spell,G.turn).length){spell='';draw();return toast('Сейчас нет подходящих фигур')}draw()};
 // Тренировка: бой без наград, партия на доске не меняется
 function practice(t){if(F||busy&&!train)return toast('Сначала закончите бой');if(net())return toast('Во время сетевой партии тренировка закрыта');clearTimeout(timer);const f='pnbrqk'[Math.random()*6|0];train=t;busy=true;spell='';from=sel=-1;location.hash='game';route();draw();fight({t,c:'w',h:1},{t:f,c:'b',h:1},P.st.fw?[0,9,18,27,16,24][Math.random()*6|0]:0)}
 function endPractice(win){const t=train;F=null;$('arena').hidden=true;$('pad').classList.remove('on');card(win?'Победа в тренировке':'Соперник сильнее','','За тренировку монеты не начисляются.',[['Ещё бой',()=>practice(t),1],['Вернуться к партии',()=>{train=null;busy=false;draw();cpu()}]])}
@@ -445,7 +446,7 @@ function fight(a,d,sq,rep){const seed=rep?rep.s:Math.random()*2**31|0;if(net())r
  document.activeElement?.blur();$('arena').hidden=false;if(one()&&(!rep||rep.view))$('pad').classList.add('on');($('pad').offsetParent?$('stage'):$('play')).scrollIntoView({block:$('pad').offsetParent?'start':'nearest'});let old=performance.now(),acc=0;const me=F;for(const e of F.f)e.v={x:e.x,y:e.y,px:e.x,py:e.y,face:0,walk:0,lean:0,sq:0,rx:0,ry:0};F.stop=F.shake=0;document.body.classList.add('fight');if(one())$('bs').textContent=skOf(F.f.find(e=>human(e.c)))[0];music(true);
  requestAnimationFrame(function loop(now){if(F!==me)return;let dt=Math.min(.05,Math.max(0,(now-old)/1000));old=now;if(!paused){
   if(F.view){Live.view(F,dt);if(F.win>=0)F.end+=dt;if(Live.done(F))return}
-  else if(F.wait>0)F.wait-=dt;else if(F.win<0){if(F.stop>0)F.stop-=dt;else acc+=dt;while(acc>=1/60&&F.win<0){for(const e of F.f){e.v.px=e.x;e.v.py=e.y}step(F,F.f.map((e,i)=>rep&&!i?replay(F):net()&&!i?(q=>F.live?Live.mine(q):q)(pack(F,input(e.c))):i&&F.live?Live.remote(F,1/60):!net()&&human(e.c)?input(e.c):bot(F,i,G.lvl,1/60)),1/60);acc-=1/60}}
+  else if(F.wait>0)F.wait-=dt;else if(F.win<0){if(F.stop>0)F.stop-=dt;else acc+=dt;while(acc>=1/60&&F.win<0){for(const e of F.f){e.v.px=e.x;e.v.py=e.y}step(F,F.f.map((e,i)=>rep&&!i?replay(F):F.mine?i?input(e.c):bot(F,0,0,1/60):net()&&!i?(q=>F.live?Live.mine(q):q)(pack(F,input(e.c))):i&&F.live?Live.remote(F,1/60):!net()&&human(e.c)?input(e.c):bot(F,i,F.weak?0:G.lvl,1/60)),1/60);acc-=1/60}}
   else if((F.end+=dt)>1.15){rnd=Math.random;if(F.live||F.took)F.rec=null;return train?endPractice(F.win==0):rep?rep.end():settle(F)}
   if(F.live)Live.shot(F);
   animate(dt,!F.view&&F.win<0&&F.wait<=0?acc*60:1);

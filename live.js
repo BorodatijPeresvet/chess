@@ -9,10 +9,11 @@ Live.clear=()=>{Live.atk=Live.def=Live.rin=Live.auth=null};
 Live.close=()=>{Live.clear();Live.dc=null;Live.pc?.close();Live.pc=null;peer=null;tries=0;Live.ok=true};
 const fresh0=()=>{last=0;evs=[];seen=0;hist=[];queue=[];cnt={d:0,s:0,pd:0,ps:0};used={d:0,s:0};pend={d:0,s:0};lastIn=lastState=now();rtt=0;sentAt.clear();Live.rin=Live.auth=null};
 // --- Нападающий
-Live.challenge=async(f,t)=>{const n=G.ply;Live.atk={n,f,t,wait:false};if(!Live.ok||Net.room.duel?.[n])return;try{const r=await Net.put(node(),{f,t});if(!r.ok&&r.status!=0&&!(await Net.get(node())).data)Live.ok=false}catch{}if(Live.atk?.n==n){if(!Live.ok&&Live.atk.wait&&!F)return startBot();Net.tick()}};
-Live.attack=()=>{const A=Live.atk;if(!A||!Live.ok)return startBot();A.wait=true;card('Ждём соперника','','Он управляет защитником. Если не хотите ждать, вместо него сыграет компьютер.',[['Не ждать',()=>startBot(),1]]);Net.tick()};
+Live.challenge=async(f,t)=>{if(Net.take?.on)return;const n=G.ply;Live.atk={n,f,t,wait:false};if(!Live.ok||Net.room.duel?.[n])return;try{const r=await Net.put(node(),{f,t});if(!r.ok&&r.status!=0&&!(await Net.get(node())).data)Live.ok=false}catch{}if(Live.atk?.n==n){if(!Live.ok&&Live.atk.wait&&!F)return startBot();Net.tick()}};
+Live.attack=()=>{const A=Live.atk;if(!A||!Live.ok||Net.take?.on)return startBot();A.wait=true;A.at=now();card('Ждём соперника','','Он управляет защитником. Если не хотите ждать, вместо него сыграет компьютер.',[['Не ждать',()=>startBot(),1]]);Net.tick()};
 function pair(){const[f,t]=G.pend;return[G.b[f],G.b[t],t]}
-function startBot(){if(Live.atk)Live.atk.wait=false;if(Live.ok)Net.put(node('g'),'bot').catch(()=>{});$('card').hidden=true;fight(...pair())}
+function startBot(){if(Live.atk)Live.atk.wait=false;const weak=!!Net.take?.on;if(Live.ok&&!weak)Net.put(node('g'),'bot').catch(()=>{});$('card').hidden=true;fight(...pair());if(weak)F.weak=F.took=true}
+Live.nowait=startBot;
 function startLive(){Live.atk.wait=false;$('card').hidden=true;Net.put(node('g'),'live').catch(()=>{});fresh0();fight(...pair());F.live=true;F.wait=1.6}
 // Свой ввод слегка задерживаем на половину пути сигнала, чтобы силы были равны
 Live.mine=i=>{queue.push(i);const lag=Math.min(6,Math.round((Live.rin?.l||0)/2/16.7));while(queue.length>lag+1)queue.shift();return queue[0]};
@@ -41,9 +42,9 @@ Live.view=(F,dt)=>{const A=Live.auth,me=F.f[1],foe=F.f[0],i=input(G.me),x=Math.r
  pull(me,me.ax+hist.reduce((s,h)=>s+h.x,0),me.ay+hist.reduce((s,h)=>s+h.y,0),fixed?30:9);pull(foe,foe.ax,foe.ay,22);
  F.lagging=now()-lastState>1200&&F.win<0;for(const e of F.f){e.v.px=e.x;e.v.py=e.y}};
 // Бой у защитника кончается, когда пришёл итог
-Live.done=F=>{const stale=now()-lastState>1500,a=Net.room?.acts?.[G.ply];if(F.win>=0||stale){if(F.win>=0&&F.end<1.15)return false;if(a){Live.def=null;Net.finish(a);return true}if(now()-asked>1500){asked=now();Net.pull()}}return false};
+Live.done=F=>{const stale=now()-lastState>1500,a=Net.act(G.ply);if(F.win>=0||stale){if(F.win>=0&&F.end<1.15)return false;if(a){Live.def=null;Net.finish(a);return true}if(now()-asked>1500){asked=now();Net.pull()}}return false};
 // --- Сверка с комнатой; true: дальше обрабатывать не надо
-Live.tick=r=>{const n=G.ply,a=r.acts?.[n],du=r.duel?.[n],A=Live.atk,D=Live.def;if(A&&A.n!=n)Live.atk=null;if(D&&D.n!=n)Live.def=null;
+Live.tick=r=>{const n=G.ply,a=Net.act(n),du=r.duel?.[n],A=Live.atk,D=Live.def;if(A&&A.n!=n)Live.atk=null;if(D&&D.n!=n)Live.def=null;
  if(Live.atk?.wait&&!F){if(du?.r=='y')startLive();else if(du?.r=='n')startBot();return true}
  if(Live.def){if(F)return true;if(a){Live.def=null;busy=false;$('card').hidden=true;return false}if(du?.g=='bot'&&!Live.def.bot){Live.def.bot=1;card('Защищает компьютер','','Соперник начал бой без вас. Ждём итог.',[])}return true}
  if(F||busy||a||!du)return false;const p=G.b[du.f],q=G.b[du.t];if(p?.c!=G.turn||!q||!moves(G.b,du.f).includes(du.t))return false;
@@ -60,7 +61,7 @@ Live.get=raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.n!==G?.ply||G.m
 // Прямое соединение: чёрные объявляют себя, белые шлют предложение, чёрные отвечают
 const pid=Math.random().toString(36).slice(2,10);let peer=null,tries=0,total=0;
 // Связь могла пропасть именно сейчас, поэтому последнее сообщение повторяем, пока не дойдёт
-let lastSig=0;const sig=async o=>{const k=++lastSig,c=Net.code;for(let i=0;i<8&&k==lastSig&&c==Net.code;i++){try{if((await Net.put('sig/'+Net.me,JSON.stringify({p:pid,...o}))).ok)return}catch{}await new Promise(d=>setTimeout(d,1500))}},parse=s=>{try{return JSON.parse(s)}catch{return null}};
+let lastSig=0;let lastO={};const sig=async o=>{lastO=o;const k=++lastSig,c=Net.code;for(let i=0;i<8&&k==lastSig&&c==Net.code;i++){try{if((await Net.put('sig/'+Net.me,JSON.stringify({p:pid,...o,...(Net.take?{take:Net.take}:{})}))).ok)return true}catch{}await new Promise(d=>setTimeout(d,1500))}return false};Live.resend=()=>sig(lastO);const parse=s=>{try{return JSON.parse(s)}catch{return null}};
 const gathered=pc=>new Promise(d=>{if(pc.iceGatheringState=='complete')return d();const t=setTimeout(d,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);d()}})});
 function make(){Live.pc?.close();Live.dc=null;const pc=Live.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
  pc.onconnectionstatechange=()=>{if(pc==Live.pc&&['failed','disconnected'].includes(pc.connectionState)){Live.dc=null;if(Net.me=='w'&&tries<8)setTimeout(()=>{if(pc==Live.pc&&pc.connectionState!='connected'){peer=null;Live.link(Net.room)}},2500)}};return pc}
