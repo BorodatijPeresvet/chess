@@ -28,7 +28,7 @@ async function takeOver(){if(busyTake)return;busyTake=true;const k=key;try{await
 Net.release=()=>{if(!Net.take?.on)return;Net.take.on=false;key='';push();toast('Соперник вернулся в игру');draw()};
 Net.back=()=>{if(Net.late&&!Net.taken?.on){Net.late=false;key='';draw();return}Net.tellBack().then(()=>toast('Возвращаемся в игру…')).catch(()=>toast('Нет связи, попробуйте ещё раз'))};
 Net.sec=()=>{const c=$('clock');let s='';if(Net.on&&G.mode=='net'&&!G.over&&!F&&!Net.idle()&&!Net.take?.on){const n=Math.max(0,Math.ceil(Net.limit-(now()-t0)/1000));s=`${n/60|0}:${String(n%60).padStart(2,'0')}`;c.className=n<=10?'hot':''}if(s!=shown)c.textContent=shown=s};
-setInterval(()=>{if(!Net.on||G.mode!='net'||G.over||Net.quiet)return Net.sec();const du=Net.room?.duel?.[G.ply],mine=G.turn==Net.me,k=[Net.code,G.ply,!!du,du?.g].join();if(k!=key){key=k;t0=now();warned=false;if(Net.late&&!Net.taken?.on){Net.late=false;draw()}}
+setInterval(()=>{if(document.readyState=='loading')return;if(!Net.on||G.mode!='net'||G.over||Net.quiet)return Net.sec();const du=Net.room?.duel?.[G.ply],mine=G.turn==Net.me,k=[Net.code,G.ply,!!du,du?.g].join();if(k!=key){key=k;t0=now();warned=false;if(Net.late&&!Net.taken?.on){Net.late=false;draw()}}
  // Бой в счёт не идёт, пока он виден
  if(F&&!F.lagging)t0=now();const el=(now()-t0)/1000,L=Net.limit,A=Live.atk;
  if(A?.wait&&now()-A.at>20000){Live.nowait();return}
