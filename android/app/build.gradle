@@ -8,7 +8,7 @@ android {
     compileSdk 36
     defaultConfig {
         applicationId 'io.github.borodatijperesvet.chess'
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode build
         versionName "1.0.$build"
