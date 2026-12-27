@@ -34,4 +34,4 @@ setInterval(()=>{if(!Net.on||G.mode!='net'||G.over||Net.quiet)return Net.sec();c
  if(A?.wait&&now()-A.at>20000){Live.nowait();return}
  if(mine){if(Net.taken?.on||F||A?.wait)return Net.sec();if(el>L-10&&L>20&&!warned){warned=true;toast('Осталось 10 секунд');beep(700,.2,'triangle',.08,.8);try{navigator.vibrate?.(80)}catch{}}
   if(el>L&&!Net.late&&!Net.lost){Net.late=true;drop();draw();Net.pull()}else if(el>L+12&&Net.late){Net.late=false;key='';draw()}}
- else if(!Net.take?.on&&!Net.lost&&el>(F?.lagging?20:du?.g?L+30:L+2))takeOver();Net.sec()},300)}
+ else if(!Net.take?.on&&!Net.lost&&el>(F?.lagging?10:du?.g?L+30:L+2))takeOver();Net.sec()},300)}

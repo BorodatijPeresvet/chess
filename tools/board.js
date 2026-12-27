@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html');
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>ok(e.stack,false));await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);
-ok('новичку предлагают пробный бой',(await p.textContent('#cb')).includes('Пробный бой'));await p.click('#cb button');await p.waitForFunction(()=>F&&train=='p');ok('пробный бой запускается',true);await p.evaluate(()=>{$('mode').value='ai';reset()});
+ok('новичку предлагают обучение',(await p.textContent('#cb')).includes('Обучение'));await p.click('#cb button:last-child');await p.evaluate(()=>practice('p'));await p.waitForFunction(()=>F&&train=='p');ok('пробный бой запускается',true);await p.evaluate(()=>{$('mode').value='ai';reset()});
 const sq=i=>p.click(`#board button[data-i="${i}"]`);
 await p.click('#mopen');await p.selectOption('#mode','two');await p.click('#mclose');
 await p.click('[data-k=t]');await sq(57);await sq(40);ok('перенос коня b1 → a3',await p.evaluate(()=>G.b[40]?.t=='n'&&!G.b[57]&&G.turn=='b'&&!G.mag.w.t&&G.mag.b.t==1));
