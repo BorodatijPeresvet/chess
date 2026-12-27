@@ -8,7 +8,7 @@ await p.evaluate(()=>{P.q={day:today(),n:{}};G.b[36]={t:'q',c:'w',h:1,m:1};G.b[2
 ok('бой оплачен: 10 монет',await p.evaluate(()=>P.coins==10&&P.st.fw==1&&G.fights==1));
 await p.evaluate(()=>{clearTimeout(timer);G=fresh();G.fights=3;G.b=G.b.map((q,i)=>q&&q.t=='k'&&q.c=='b'?null:q);G.last=[];next()});await p.screenshot({path:out+'win.png'});
 ok('победа: 60+50+50',await p.evaluate(()=>P.coins==170&&P.day&&P.ach.first==1&&G.over));
-await p.evaluate(()=>$('card').hidden=true);await p.click('#opencab');await p.click('[data-u="p1"]');
+await p.evaluate(()=>$('card').hidden=true);await p.click('#mopen');await p.click('#opencab');await p.click('[data-u="p1"]');
 ok('покупка силы пешки',await p.evaluate(()=>P.coins==130&&P.up.p[1]==1));
 ok('прокачка действует только на игрока',await p.evaluate(()=>{const F=newFight({t:'p',c:'w',h:1},{t:'p',c:'b',h:1},0,easy());return F.f[0].pow==1.05&&F.f[1].pow==1}));
 ok('вдвоём прокачки нет',await p.evaluate(()=>{G.mode='two';const e=easy();G.mode='ai';return e===null}));
