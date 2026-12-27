@@ -61,7 +61,14 @@ details{border-top:2px solid var(--deep)}aside{gap:14px!important}summary{font:4
 #knob{position:absolute;left:28px;top:28px;width:56px;height:56px;border-radius:50%;background:var(--light)}
 #pad .row{gap:8px;flex-wrap:nowrap}#pad button{width:clamp(56px,17vw,84px);height:clamp(56px,17vw,84px);border-radius:50%;padding:0;font-size:13px;touch-action:none}#pad button.off{opacity:.45}
 @media(pointer:coarse){#pad.on{display:flex}}
-@media(max-width:760px){#stage,#top,#under{max-width:min(100%,calc(100vh - 215px))}#status{font-size:18px}#stage{border-width:6px}main{gap:20px;grid-template-columns:minmax(0,1fr);padding-top:16px}h1{font-size:32px}}
+/* Телефон на боку: доска слева, всё нужное справа; в бою арена по центру, джойстик и кнопки по краям */
+@media(orientation:landscape) and (max-height:540px){#game{grid-template-columns:minmax(0,1fr);padding:8px 12px;gap:16px}
+ #play{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 16px;align-items:start}#stage{grid-column:1;grid-row:1/3;width:calc(100vh - 24px);width:calc(100dvh - 24px);max-width:none!important;min-width:0;margin:0;border-width:6px;box-shadow:none}
+ #top,#under{grid-column:2;max-width:none!important;min-width:0;margin:0}#top{flex-wrap:wrap}
+ #card{position:fixed;z-index:6;gap:8px;padding:8px 16px;font-size:15px;line-height:1.3;overflow:auto}#card h2{font-size:24px}#card p{max-width:60ch}#duel img{width:72px}
+ .fight #game>aside,.fight #top{display:none}.fight #play{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr;align-items:center}.fight #stage{grid-column:2;grid-row:1}
+ .fight #pad.on{display:contents}#pad #stick{grid-column:1;grid-row:1;justify-self:center;align-self:end;margin-bottom:24px}#pad .row{grid-column:3;grid-row:1;flex-direction:column-reverse;justify-self:center;align-self:end;margin-bottom:12px}#pad .row button{width:78px;height:78px}}
+@media(max-width:760px) and (orientation:portrait){#stage,#top,#under{max-width:min(100%,calc(100vh - 215px))}#status{font-size:18px}#stage{border-width:6px}main{gap:20px;grid-template-columns:minmax(0,1fr);padding-top:16px}h1{font-size:32px}}
 #wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);border-radius:14px;padding:10px 10px 10px 16px}
 .coin{display:inline-block;width:1em;height:1em;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 .14em #d98a12;vertical-align:-.13em;margin-right:.35em}
 .btn .coin{background:#e8941a;box-shadow:inset 0 0 0 .14em var(--dark)}
@@ -100,16 +107,16 @@ details{border-top:2px solid var(--deep)}aside{gap:14px!important}summary{font:4
 <h1>Бой за клетку</h1>
 <div id="wallet"><b id="coins"></b><div class="row"><button class="btn main" id="opencamp">Кампания</button><button class="btn" id="opennet">По сети</button><button class="btn" id="opencab">Кабинет</button></div></div>
 <div class="row" id="tools">
-<label>Соперник<select id="mode"><option value="ai">Компьютер</option><option value="two">Вдвоём</option></select></label>
-<label>Сложность<select id="lvl"><option value="0">Лёгкая</option><option value="1">Обычная</option><option value="2">Высокая</option></select></label>
-<label>Партия<select id="fmt"><option value="full">Полная</option><option value="short">Короткая</option></select></label>
+<label>Соперник<select id="mode" autocomplete="off"><option value="ai">Компьютер</option><option value="two">Вдвоём</option></select></label>
+<label>Сложность<select id="lvl" autocomplete="off"><option value="0">Лёгкая</option><option value="1">Обычная</option><option value="2">Высокая</option></select></label>
+<label>Партия<select id="fmt" autocomplete="off"><option value="full">Полная</option><option value="short">Короткая</option></select></label>
 <button class="btn main" id="new">Новая партия</button><button class="btn" id="snd">Звук включён</button></div>
 <details><summary>Правила</summary><p>Фигуры ходят как в шахматах, но взятие решает бой. Проиграл атакующий — он снят с доски, а защитник остаётся. Шаха и мата нет: победа за тем, кто убьёт короля или удержит все четыре точки силы (c4, f4, c5, f5) до своего следующего хода. На точках раны заживают быстрее, а заклинания не действуют. Точки меняют цвет: днём помогают белым, ночью чёрным. На клетке своего цвета боец получает на 20% меньше урона. На лёгкой сложности вы получаете вдвое меньше урона, на обычной на четверть меньше. У каждой фигуры есть свой приём с перезарядкой. Арена зависит от клетки: 1 и 8 ряд замок, 2 и 7 лес, 3 и 6 лёд, клетки d4, e4, d5, e5 лава. Раны остаются и заживают понемногу каждый ход.</p></details>
 <details><summary>Управление в бою</summary><p id="keys"></p></details>
 <details><summary>Бойцы и приёмы</summary><div id="roster"></div></details>
 <details open><summary>Ход партии</summary><ul id="log"></ul></details>
 </aside></main>
-<main id="net" hidden><header><h1>Игра по сети</h1><button class="btn main" id="back3">К доске</button></header><p>Вдвоём на разных телефонах. Кто нападает, тот дерётся сам, а защитником управляет компьютер. Соперник потом видит запись боя. Прокачка не действует, силы равны.</p><div id="lobby"></div></main>
+<main id="net" hidden><header><h1>Игра по сети</h1><button class="btn main" id="back3">К доске</button></header><p>Вдвоём на разных телефонах. В бою каждый управляет своей фигурой. Если соперник не пришёл на бой, за него защищается компьютер. Прокачка не действует, силы равны.</p><div id="lobby"></div></main>
 <main id="camp" hidden><header><h1>Кампания</h1><button class="btn main" id="back2">К доске</button></header><p>Десять битв, три босса. Победа открывает следующую. Текущая партия на доске при запуске уровня заменится.</p><ol id="levels"></ol></main>
 <main id="cab" hidden><header><div><label for="nick">Имя игрока</label><input id="nick" maxlength="20" autocomplete="off"><p id="rank"></p><span class="bar"><b id="rankbar"></b></span></div>
 <div><p id="purse"></p><p>Монеты зарабатываются только игрой</p></div><button class="btn main" id="back">К доске</button></header>
@@ -120,6 +127,7 @@ details{border-top:2px solid var(--deep)}aside{gap:14px!important}summary{font:4
 <div class="row" id="foot"><button class="btn" id="refund">Сбросить прокачку</button><span id="where"></span></div></main>
 <script src="net-config.js"></script>
 <script src="net.js"></script>
+<script src="live.js"></script>
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- Баланс: всё, что стоит крутить, лежит здесь ----------
@@ -202,11 +210,12 @@ function think(b,c,lvl,ply=G.ply,ms=700){if(lvl==2)return deep(b,c,ply,ms);let b
 // ---------- Бой: чистая симуляция, без рисования ----------
 const W=600,RAD=25;
 let rnd=Math.random;const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pillars=n=>(n==2?[[300,190],[300,410]]:[[210,180],[390,420],[390,180],[210,420]]).map(([x,y])=>({x,y,r:30}));
 function newFight(a,d,sq,easy){const mine=p=>easy&&p.c==easy.c,up=(p,k)=>mine(p)&&easy.up?.[p.t]?.[k]||0,mk=(p,x)=>{const u=U[p.t],H=u.hp*(1+up(p,0)*.06)*(p.boss?1.5:1);return{sk:mine(p)&&easy.sk?.[p.t]?1:0,boss:p.boss,ix:0,iy:0,t:p.t,c:p.c,max:H,hp:H*p.h,x,y:300,cd:.5,dash:0,dcd:0,lun:0,scd:2,guard:0,rage:0,slow:0,air:0,vx:0,vy:0,hitT:0,swing:0,did:0,home:sqCol(sq)==p.c,arm:mine(p)?SKILL[easy.l].arm:1,pow:(1+up(p,1)*.05)*(p.boss?1.15:1),cdm:1-up(p,2)*.07,ai:{t:0,mx:0,my:0,s:1,w:0}}};
- const k=rnd()<.5?[[300,190],[300,410]]:[[210,180],[390,420],[390,180],[210,420]];
- return{f:[mk(a,90),mk(d,510)],sh:[],pil:k.map(([x,y])=>({x,y,r:30})),t:0,ev:[],win:-1,ar:arenaOf(sq),lava:arenaOf(sq)=='l'?[[300,300,50],[120,490,34],[480,140,34]]:[],bush:arenaOf(sq)=='f'?[[150,300,46],[450,300,46],[300,530,42],[300,110,42]]:[]}}
+ const pil=pillars(rnd()<.5?2:4);
+ return{f:[mk(a,90),mk(d,510)],sh:[],pil,t:0,ev:[],win:-1,ar:arenaOf(sq),lava:arenaOf(sq)=='l'?[[300,300,50],[120,490,34],[480,140,34]]:[],bush:arenaOf(sq)=='f'?[[150,300,46],[450,300,46],[300,530,42],[300,110,42]]:[]}}
 const skOf=e=>(e.sk?SK2:SK)[e.t],inside=(e,L)=>L.some(([x,y,r])=>Math.hypot(e.x-x,e.y+14-y)<r+6);
-function hurt(F,i,d){const e=F.f[i];if(e.dash>0||e.air>0||F.win>=0)return;if(e.guard>0){F.ev.push({k:'block',x:e.x,y:e.y});return}d*=F.f[1-i].pow;if(F.f[1-i].rage>0)d*=1.35;d*=.6+rnd()*.8;d*=(e.home?.8:1)*e.arm*(inside(e,F.bush)?.65:1);e.hp-=d;e.hitT=.18;F.ev.push({k:'hit',x:e.x,y:e.y,d})}
+function hurt(F,i,d){const e=F.f[i];if(e.dash>0||e.air>0||F.win>=0)return;if(e.guard>0){F.ev.push({k:'block',x:e.x,y:e.y});return}d*=F.f[1-i].pow;if(F.f[1-i].rage>0)d*=1.35;d*=.6+rnd()*.8;d*=(e.home?.8:1)*e.arm*(inside(e,F.bush)?.65:1);e.hp-=d;e.hitT=.18;F.ev.push({k:'hit',i,x:e.x,y:e.y,d})}
 function step(F,ins,dt){F.t+=dt;
  F.f.forEach((e,i)=>{const n=ins[i],u=U[e.t],o=F.f[1-i],was=e.air;for(const k of['cd','dash','dcd','lun','hitT','swing','scd','guard','rage','slow','air'])e[k]=Math.max(0,e[k]-dt);
   let l=Math.hypot(n.mx,n.my),mx=l>1?n.mx/l:n.mx,my=l>1?n.my/l:n.my;const dx=o.x-e.x,dy=o.y-e.y,D=Math.hypot(dx,dy)||1,ux=dx/D,uy=dy/D;
@@ -320,7 +329,7 @@ $('levels').onclick=e=>{const i=e.target.closest('[data-l]')?.dataset.l;if(i!=nu
 let sure=0;$('refund').onclick=()=>{if(!sure){$('refund').textContent='Точно сбросить? Монеты вернутся';sure=setTimeout(()=>{sure=0;$('refund').textContent='Сбросить прокачку'},4000);return}clearTimeout(sure);sure=0;$('refund').textContent='Сбросить прокачку';
  for(const t in P.up)P.up[t].forEach((l,k)=>{for(let i=0;i<l;i++)P.coins+=cost(t,i);P.up[t][k]=0});keep()};
 $('nick').onchange=()=>{P.name=$('nick').value.trim().slice(0,20)||'Игрок';$('nick').value=P.name;keep()};
-const route=()=>{const h=location.hash,c=h=='#cabinet'||h=='#campaign'||h=='#net';$('net').hidden=h!='#net';if(h=='#net')lobby();$('cab').hidden=h!='#cabinet';$('camp').hidden=h!='#campaign';$('game').hidden=c;if(c&&F)paused=true;scrollTo(0,0)};addEventListener('hashchange',route);
+const route=()=>{const h=location.hash,c=h=='#cabinet'||h=='#campaign'||h=='#net';$('net').hidden=h!='#net';if(h=='#net')lobby();$('cab').hidden=h!='#cabinet';$('camp').hidden=h!='#campaign';$('game').hidden=c;if(c&&F&&!F.live&&!F.view)paused=true;scrollTo(0,0)};addEventListener('hashchange',route);
 $('opencab').onclick=()=>{location.hash='cabinet';route()};$('opencamp').onclick=()=>{location.hash='campaign';route()};$('opennet').onclick=()=>{location.hash='net';route()};$('back').onclick=$('back2').onclick=$('back3').onclick=()=>{location.hash='game';route()};
 // ---------- Состояние партии ----------
 let G,train=null,spell='',from=-1,sel=-1,F=null,busy=false,paused=false,sound=2,timer=0,ac,parts=[];
@@ -366,13 +375,13 @@ function cpu(){clearTimeout(timer);if(net())return Net.tick();if(G.over||human(G
  if(G.lvl>1&&g.i&&G.ply>10&&Math.random()<.12){const i=best('i');if(i!=null&&U[G.b[i].t].v>4)return cast('i',i)}
  const m=think(G.b,c,G.lvl);if(m)play(...m)},350)}
 function play(f,t){const a=G.b[f],d=G.b[t];sel=-1;G.last=[f,t];if(!d){note(`${U[a.t].n} ${sqName(f)} → ${sqName(t)}`);G.b=apply(G.b,f,t);if(solo()&&human(a.c)&&PT.includes(t))prog('point');if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t});next();return slide(f,t)}
- busy=true;G.pend=[f,t];draw();let pr=winPct(a,d,t);if(solo()&&!human(a.c))pr=100-pr;pr0=pr;
+ busy=true;G.pend=[f,t];draw();if(net())Live.challenge(f,t);let pr=winPct(a,d,t);if(solo()&&!human(a.c))pr=100-pr;pr0=pr;
  const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${p.boss?'Босс: ':''}${U[p.t].n}</span>`;
  card(human(a.c)&&one()?'Вы нападаете':solo()?'На вас напали':'Бой за '+sqName(t),pic(a)+'<span>против</span>'+pic(d),
   `${one()?'Ваши шансы, если играть уверенно':'Шансы нападающего при равных игроках'}: около ${pr}%. Клетка помогает ${sqCol(t)=='w'?'белым':'чёрным'}. Арена: ${ARN[arenaOf(t)].join(', ')}.${solo()?(m=>` Приём: ${(P.sk[m.t]?SK2:SK)[m.t][0].toLowerCase()}.`)(human(a.c)?a:d):''}`,
-  [['В бой',()=>fight(a,d,t),1],['Решить без меня',()=>settle(sim(a,d,t),true)]])}
+  [['В бой',()=>net()?Live.attack():fight(a,d,t),1],['Решить без меня',()=>settle(sim(a,d,t),true)]])}
 function card(t,duel,p,bs){$('ct').textContent=t;$('duel').innerHTML=duel;$('cp').textContent=p;$('cb').innerHTML='';
- bs.forEach(([n,fn,m])=>{const b=document.createElement('button');b.className='btn'+(m?' main':'');b.textContent=n;b.onclick=()=>{$('card').hidden=true;fn()};$('cb').append(b)});$('card').hidden=false;$('cb').firstChild.focus({preventScroll:true})}
+ bs.forEach(([n,fn,m])=>{const b=document.createElement('button');b.className='btn'+(m?' main':'');b.textContent=n;b.onclick=()=>{$('card').hidden=true;fn()};$('cb').append(b)});$('card').hidden=false;$('cb').firstChild?.focus({preventScroll:true})}
 function settle(R,auto){const[f,t]=G.pend,a=G.b[f],d=G.b[t],w=R.f[R.win],mi=a.c=='w'?0:1,h=Math.round(Math.max(.08,Math.min(1,w.hp/w.max))*1000)/1000;if(net()&&human(a.c)&&!Net.quiet)Net.send({f,t,w:R.win,h,s:R.seed??0,...(R.rec?{r:R.rec.map(x=>x.n+','+x.k).join(';')}:{})});
  if(R.win==0){G.b=apply(G.b,f,t);G.b[t].h=h;note(`${U[a.t].n} ${sqName(f)} берёт ${sqName(t)}: ${U[d.t].n.toLowerCase()} повержен${'pr'.includes(d.t)?'а':''}`)}
  else{G.b=G.b.slice();G.b[f]=null;G.b[t]={...d,h};note(`${U[d.t].n} ${sqName(t)} отбивает атаку: ${U[a.t].n.toLowerCase()} повержен${'pr'.includes(a.t)?'а':''}`)}
@@ -392,8 +401,8 @@ $('mode').onchange=()=>{if(!going()&&G.camp==null)return reset();toast('Сопе
 const SND=['Звук выключен','Звук без музыки','Звук и музыка'],showSnd=()=>$('snd').textContent=SND[sound];$('fmt').disabled=false;$('snd').onclick=()=>{sound=(sound+2)%3;showSnd();try{localStorage.setItem('kletka-sound',sound)}catch{}if(F)music(true)};
 // ---------- Ввод ----------
 const K={},tap={mx:0,my:0,atk:0,dash:0,skill:0};
-addEventListener('keydown',e=>{if(!F||$('game').hidden)return;if(e.code=='KeyP'&&!e.repeat){paused=!paused;return}K[e.code]=1;if(/Arrow|Space|Enter|Shift|Slash|Key[WASDFGEHQ]/.test(e.code)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
-addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0;if(F)paused=true});
+addEventListener('keydown',e=>{if(!F||$('game').hidden)return;if(e.code=='KeyP'&&!e.repeat){if(!F.live&&!F.view)paused=!paused;return}K[e.code]=1;if(/Arrow|Space|Enter|Shift|Slash|Key[WASDFGEHQ]/.test(e.code)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
+addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0;if(F&&!F.live&&!F.view)paused=true});
 const ax=(a,b)=>(K[b]?1:0)-(K[a]?1:0);
 function input(c){const wasd={mx:ax('KeyA','KeyD'),my:ax('KeyW','KeyS'),atk:K.KeyF,dash:K.KeyG,skill:K.KeyH},arr={mx:ax('ArrowLeft','ArrowRight'),my:ax('ArrowUp','ArrowDown'),atk:K.Enter,dash:K.ShiftRight,skill:K.Slash};
  if(!one())return c=='w'?wasd:arr;return{mx:wasd.mx+arr.mx+tap.mx,my:wasd.my+arr.my+tap.my,atk:wasd.atk||arr.atk||K.Space||tap.atk,dash:wasd.dash||arr.dash||K.ShiftLeft||tap.dash,skill:wasd.skill||arr.skill||K.KeyE||K.KeyQ||tap.skill}}
@@ -401,7 +410,7 @@ const st=$('stick');const mv=e=>{const r=st.getBoundingClientRect();let x=(e.cli
 st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e)};st.onpointermove=e=>{if(st.hasPointerCapture(e.pointerId))mv(e)};
 st.onpointerup=st.onpointercancel=()=>{tap.mx=tap.my=0;$('knob').style.transform=''};
 for(const[id,k]of[['ba','atk'],['bd','dash'],['bs','skill']]){$(id).onpointerdown=e=>{e.preventDefault();tap[k]=1};$(id).onpointerup=$(id).onpointercancel=$(id).onpointerleave=()=>tap[k]=0}
-$('pad').oncontextmenu=e=>e.preventDefault();$('arena').onclick=()=>paused=false;
+$('pad').oncontextmenu=e=>e.preventDefault();$('arena').onclick=()=>paused=false;addEventListener('resize',()=>{if(F&&$('pad').classList.contains('on'))$('stage').scrollIntoView({block:'start'})});
 // ---------- Показ боя ----------
 function beep(f,d,ty='square',v=.05,sl=.4){if(!sound)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*sl,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
 // Музыка боя: бас и мелодия по минорному ладу, у каждой арены своя тональность
@@ -411,15 +420,17 @@ let mus=0;function music(on){clearInterval(mus);mus=0;if(!on||sound<2)return;let
 const pack=(F,n)=>{const q={mx:Math.round(Math.max(-1,Math.min(1,n.mx))*4),my:Math.round(Math.max(-1,Math.min(1,n.my))*4),b:(n.atk?1:0)|(n.dash?2:0)|(n.skill?4:0)},k=[q.mx,q.my,q.b].join(),l=F.rec.at(-1);if(l&&l.k==k)l.n++;else F.rec.push({k,n:1});return unpack(k)};
 const unpack=k=>{const[x,y,b]=k.split(',').map(Number);return{mx:x/4||0,my:y/4||0,atk:b&1,dash:b&2,skill:b&4}};
 const replay=F=>{const p=F.play;while(p[0]&&!p[0].n)p.shift();if(!p[0])return unpack('0,0,0');p[0].n--;return unpack(p[0].k)};
-function fight(a,d,sq,rep){const seed=rep?rep.s:Math.random()*2**31|0;if(net())rnd=seeded(seed);F=newFight(a,d,sq,easy());F.seed=seed;F.rec=[];if(rep)F.play=rep.r.split(';').filter(Boolean).slice(0,4000).map(x=>{const m=x.match(/^(\d+),(.*)$/);return{n:+m?.[1]||0,k:m?.[2]||'0,0,0'}});F.sq=sq;F.wait=.8;F.end=0;parts=[];paused=false;for(const k in K)K[k]=0;Object.assign(tap,{mx:0,my:0,atk:0,dash:0,skill:0});
- document.activeElement?.blur();$('arena').hidden=false;if(one()&&!rep)$('pad').classList.add('on');($('pad').offsetParent?$('stage'):$('play')).scrollIntoView({block:$('pad').offsetParent?'start':'nearest'});let old=performance.now(),acc=0;const me=F;for(const e of F.f)e.v={x:e.x,y:e.y,px:e.x,py:e.y,face:0,walk:0,lean:0,sq:0,rx:0,ry:0};F.stop=F.shake=0;document.body.classList.add('fight');if(one())$('bs').textContent=skOf(F.f.find(e=>human(e.c)))[0];music(true);
+function fight(a,d,sq,rep){const seed=rep?rep.s:Math.random()*2**31|0;if(net())rnd=seeded(seed);F=newFight(a,d,sq,easy());F.seed=seed;F.rec=[];if(rep?.view)F.view=true;else if(rep)F.play=rep.r.split(';').filter(Boolean).slice(0,4000).map(x=>{const m=x.match(/^(\d+),(.*)$/);return{n:+m?.[1]||0,k:m?.[2]||'0,0,0'}});F.sq=sq;F.wait=.8;F.end=0;parts=[];paused=false;for(const k in K)K[k]=0;Object.assign(tap,{mx:0,my:0,atk:0,dash:0,skill:0});
+ document.activeElement?.blur();$('arena').hidden=false;if(one()&&(!rep||rep.view))$('pad').classList.add('on');($('pad').offsetParent?$('stage'):$('play')).scrollIntoView({block:$('pad').offsetParent?'start':'nearest'});let old=performance.now(),acc=0;const me=F;for(const e of F.f)e.v={x:e.x,y:e.y,px:e.x,py:e.y,face:0,walk:0,lean:0,sq:0,rx:0,ry:0};F.stop=F.shake=0;document.body.classList.add('fight');if(one())$('bs').textContent=skOf(F.f.find(e=>human(e.c)))[0];music(true);
  requestAnimationFrame(function loop(now){if(F!==me)return;let dt=Math.min(.05,Math.max(0,(now-old)/1000));old=now;if(!paused){
-  if(F.wait>0)F.wait-=dt;else if(F.win<0){if(F.stop>0)F.stop-=dt;else acc+=dt;while(acc>=1/60&&F.win<0){for(const e of F.f){e.v.px=e.x;e.v.py=e.y}step(F,F.f.map((e,i)=>rep&&!i?replay(F):net()&&!i?pack(F,input(e.c)):!net()&&human(e.c)?input(e.c):bot(F,i,G.lvl,1/60)),1/60);acc-=1/60}}
-  else if((F.end+=dt)>1.15){rnd=Math.random;return train?endPractice(F.win==0):rep?rep.end():settle(F)}
-  animate(dt,F.win<0&&F.wait<=0?acc*60:1);
+  if(F.view){Live.view(F,dt);if(F.win>=0)F.end+=dt;if(Live.done(F))return}
+  else if(F.wait>0)F.wait-=dt;else if(F.win<0){if(F.stop>0)F.stop-=dt;else acc+=dt;while(acc>=1/60&&F.win<0){for(const e of F.f){e.v.px=e.x;e.v.py=e.y}step(F,F.f.map((e,i)=>rep&&!i?replay(F):net()&&!i?(q=>F.live?Live.mine(q):q)(pack(F,input(e.c))):i&&F.live?Live.remote(F,1/60):!net()&&human(e.c)?input(e.c):bot(F,i,G.lvl,1/60)),1/60);acc-=1/60}}
+  else if((F.end+=dt)>1.15){rnd=Math.random;if(F.live||F.took)F.rec=null;return train?endPractice(F.win==0):rep?rep.end():settle(F)}
+  if(F.live)Live.shot(F);
+  animate(dt,!F.view&&F.win<0&&F.wait<=0?acc*60:1);
   for(const e of F.f)if(e.burn&&!calm&&Math.random()<.3)parts.push({x:e.x+Math.random()*30-15,y:e.y+20,vx:0,vy:-90,l:.4,c:'#ff9a2e'});
   for(const v of F.ev){if(v.k=='hit'){beep(180,.15,'sawtooth',.07);for(let i=0;i<(calm?3:12);i++){const A=Math.random()*7,s=60+Math.random()*180;parts.push({x:v.x,y:v.y,vx:Math.cos(A)*s,vy:Math.sin(A)*s,l:.4,c:'#d3311a'})}parts.push({x:v.x,y:v.y-34,vx:0,vy:-50,l:.7,s:'−'+Math.round(v.d)})}
-   if(v.k=='hit'){const i=Math.hypot(F.f[0].x-v.x,F.f[0].y-v.y)<1?0:1,e=F.f[i],o=F.f[1-i],q=Math.hypot(e.x-o.x,e.y-o.y)||1,k=Math.min(18,6+v.d*.6);e.v.rx=(e.x-o.x)/q*k;e.v.ry=(e.y-o.y)/q*k;e.v.sq=-.22;if(one()&&human(e.c))try{navigator.vibrate?.(25)}catch{}if(!calm){F.shake=Math.min(8,v.d*.35);if(v.d>12)F.stop=.045}}
+   if(v.k=='hit'){const i=v.i,e=F.f[i],o=F.f[1-i],q=Math.hypot(e.x-o.x,e.y-o.y)||1,k=Math.min(18,6+v.d*.6);e.v.rx=(e.x-o.x)/q*k;e.v.ry=(e.y-o.y)/q*k;e.v.sq=-.22;if(one()&&human(e.c))try{navigator.vibrate?.(25)}catch{}if(!calm){F.shake=Math.min(8,v.d*.35);if(v.d>12)F.stop=.045}}
    if(v.k=='atk'||v.k=='skill'||v.k=='land'){const e=F.f.find(e=>Math.hypot(e.x-v.x,e.y-v.y)<60&&(!v.t||e.t==v.t));if(e)e.v.sq=v.k=='land'?-.35:.2}
    if(v.k=='land'){ring(v,95,'#d3311a');beep(110,.25,'sawtooth',.08);if(!calm)F.shake=9}
    if(v.k=='skill'){if(solo()&&!train&&human(F.f[v.i].c))prog('skill');ring(v,60,{b:'#a9e6ff',k:'#ffc933',p:'#fff8e8'}[v.t]||'#d3311a');beep(520,.3,'triangle',.08);parts.push({x:v.x,y:v.y-95,vx:0,vy:-36,l:.9,s:skOf(F.f[v.i])[0]})}
@@ -464,7 +475,7 @@ function paint(now){const x=$('arena').getContext('2d');const q=F.shake>.3?F.sha
   x.fillStyle=e.dcd?'#7d1a10':'#6fd0c6';x.fillRect(X,45,w*(1-e.dcd/1.3)*.48,5);x.fillStyle=e.scd?'#8d6a78':'#fff8e8';x.fillRect(X+w*.52,45,w*(1-e.scd/(skOf(e)[1]*e.cdm))*.48,5);if(one()&&human(e.c))$('bs').classList.toggle('off',e.scd>0)});
  x.textAlign='center';x.fillStyle=F.t>30?'#ff6a45':'#fff4df';x.font='700 24px Rubik,sans-serif';x.fillText(Math.max(0,30-R(F.t)),300,35);
  if(train&&F.t<9&&F.win<0){const h=matchMedia('(pointer:coarse)').matches?'Джойстик: движение. Держите «Удар»':'WASD: движение, пробел: удар, Shift: рывок, E: приём';x.font='500 19px Rubik,sans-serif';x.fillStyle='#24131cd9';x.fillRect(0,552,W,48);x.fillStyle='#fff4df';x.fillText(h,300,582)}
- const big=paused?'Пауза':F.wait>0?'К бою!':F.win>=0?U[F.f[F.win].t].n+' побеждает':'';if(big){x.font='44px "Dela Gothic One",Rubik,sans-serif';x.lineWidth=12;x.lineJoin='round';const by=F.win>=0&&!paused?125:310;x.strokeStyle='#24131c';x.strokeText(big,300,by);x.fillStyle='#fff4df';x.fillText(big,300,by);if(paused){x.font='500 20px Rubik,sans-serif';x.lineWidth=8;x.strokeText('Нажмите P или на арену',300,350);x.fillText('Нажмите P или на арену',300,350)}}}
+ const big=paused?'Пауза':F.lagging?'Ждём связь…':F.wait>0?'К бою!':F.win>=0?U[F.f[F.win].t].n+' побеждает':'';if(big){x.font='44px "Dela Gothic One",Rubik,sans-serif';x.lineWidth=12;x.lineJoin='round';const by=F.win>=0&&!paused?125:310;x.strokeStyle='#24131c';x.strokeText(big,300,by);x.fillStyle='#fff4df';x.fillText(big,300,by);if(paused){x.font='500 20px Rubik,sans-serif';x.lineWidth=8;x.strokeText('Нажмите P или на арену',300,350);x.fillText('Нажмите P или на арену',300,350)}}}
 // ---------- Запуск ----------
 function roster(){$('roster').innerHTML=Object.entries(U).map(([t,u])=>`<div><img alt="" src="${PIC[t+'w']}"><span><b>${u.n}</b>: ${u.w}. <b>${SK[t][0]}</b>: ${SK[t][2]}</span><u title="Здоровье: ${u.hp}"><b style="width:${u.hp/1.2}%"></b></u></div>`).join('')}
 function boot(d){let s=d&&d.b?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kletka1'))}catch{}
