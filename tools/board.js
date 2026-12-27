@@ -14,10 +14,10 @@ ok('шансы видны до хода и совпадают с карточк�
 ok('ночь меняет цвет точек',await p.evaluate(()=>{const a=sqCol(26);G.ply=7;next();const c=sqCol(26);return a=='w'&&c=='b'&&night}));
 ok('победа по точкам',await p.evaluate(()=>{reset();for(const i of PT)G.b[i]={t:'n',c:'w',h:1,m:1};next();const early=G.over;next();return!early&&G.over.includes('точки силы')&&G.over.startsWith('Белые')}));
 await p.evaluate(()=>{$('card').hidden=true;$('mode').value='ai';reset()});
-ok('задания: три, стабильны, платят один раз',await p.evaluate(()=>{const k=Object.keys(quests());const q=k[0],c=P.coins;prog(q,99);prog(q,99);return k.length==3&&P.coins==c+QS[q][2]&&Object.keys(dayQuests(today()).n).join()==k.join()}));
+ok('задания: три, стабильны, платят один раз',await p.evaluate(()=>{const k=Object.keys(quests());P.qw={day:monday(),n:{}};P.qm={day:month(),n:{}};const q=k[0],c=P.coins;prog(q,99);prog(q,99);return k.length==3&&P.coins==c+QS[q][2]&&Object.keys(dayQuests(today()).n).join()==k.join()}));
 ok('задания пережили сохранение',await p.evaluate(()=>JSON.stringify(norm(JSON.parse(localStorage['kletka-profile'])).q)==JSON.stringify(P.q)));
 await p.evaluate(()=>location.hash='cabinet');await p.waitForTimeout(150);const before=await p.evaluate(()=>JSON.stringify([G.b,P.coins,P.st]));
-await p.screenshot({path:out+'cab2.png'});await p.click('[data-t=k]');await p.waitForFunction(()=>F&&F.wait<=0);await p.evaluate(()=>{F.f[1].hp=0;F.win=0});await p.waitForFunction(()=>!F);
-await p.click('#cb button:nth-child(2)');ok('тренировка не трогает партию и монеты',before==await p.evaluate(()=>JSON.stringify([G.b,P.coins,P.st]))&&await p.evaluate(()=>!busy&&!train));
+await p.screenshot({path:out+'cab2.png'});await p.click('[data-tab="2"]');await p.click('[data-t=k]');await p.waitForFunction(()=>F&&F.wait<=0);await p.evaluate(()=>{F.f[1].hp=0;F.win=0});await p.waitForFunction(()=>!F);
+await p.click('#cb button:last-child');ok('тренировка не трогает партию и монеты',before==await p.evaluate(()=>JSON.stringify([G.b,P.coins,P.st]))&&await p.evaluate(()=>!busy&&!train));
 const q=await(await b.newContext(devices['iPhone SE'])).newPage();await q.goto(url,{waitUntil:'domcontentloaded'});for(const h of['game','cabinet']){await q.evaluate(h=>location.hash=h,h);await q.waitForTimeout(200);ok('телефон без прокрутки вбок: '+h,await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}await q.screenshot({path:out+'cabm2.png'});
 await b.close()})()

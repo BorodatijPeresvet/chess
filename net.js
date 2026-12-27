@@ -69,9 +69,9 @@ Net.tellBack=()=>tell({back:1});
 function rematch(){T.re=true;netOver();tell({re:1}).then(()=>T.want&&deal()).catch(()=>{T.re=false;netOver();toast('Нет связи, попробуйте ещё раз')})}
 const leave=()=>{if(Net.code)tell({bye:1}).catch(()=>{});Net.score={me:0,foe:0};Net.close();reset();location.hash='net';route()};
 window.netOver=()=>{store('kletka-room',null);if(!T.scored){T.scored=true;if(G.over.startsWith(side(Net.me)))Net.score.me++;else if(G.over.startsWith(side(Net.me=='w'?'b':'w')))Net.score.foe++}
- const s=`Счёт встреч: вы ${Net.score.me}, соперник ${Net.score.foe}.`,out=['Новая комната',leave],see=['Посмотреть доску',()=>$('card').hidden=true];
- if(T.bye)return card(G.over,'',s+' Соперник вышел.',[[...out,1],see]);if(T.re)return card(T.want?'Начинаем реванш':'Ждём ответа',"",s+' Цвета поменяются.',[out]);
- card(G.over,'',s+(T.want?' Соперник хочет реванш!':' В реванше вы поменяетесь цветами.'),[[T.want?'Принять реванш':'Реванш',rematch,1],out,see])};
+ const s=`Счёт встреч: вы ${Net.score.me}, соперник ${Net.score.foe}.`,out=['Новая комната',leave],see=['Посмотреть доску',()=>{$('card').hidden=true;draw()}],won=G.over.startsWith(side(Net.me))?1:G.over.startsWith(side(Net.me=='w'?'b':'w'))?0:null,end=(t,bs)=>finale(won,won?'Победа!':won===0?'Поражение':G.over.split(':')[0],why(),[[Math.ceil(G.ply/2),'ходов'],[`${Net.score.me} : ${Net.score.foe}`,'счёт встреч']],t,bs);
+ if(T.bye)return end('Соперник вышел.',[[...out,1],see]);if(T.re)return card(T.want?'Начинаем реванш':'Ждём ответа',"",s+' Цвета поменяются.',[out]);
+ end(T.want?'Соперник хочет реванш!':'В реванше вы поменяетесь цветами.',[[T.want?'Принять реванш':'Реванш',rematch,1],out,see])};
 Net.resign=()=>{Net.put('quit',Net.me).catch(()=>{});F=null;rnd=Math.random;busy=false;Live.clear();$('arena').hidden=true;$('pad').classList.remove('on');G.over=`${side(Net.me=='w'?'b':'w')} победили: вы сдались`;draw();netOver()};
 Net.ui=()=>{$('emo').innerHTML=EMO.map((e,i)=>`<button class="btn" data-e="${i}" aria-label="Реакция ${e}">${e}</button>`).join('');$('emo').onclick=e=>{const k=e.target.closest('button')?.dataset.e;if(k)Net.react(+k)}};
 // Экран не гаснет, пока идёт сетевая партия
