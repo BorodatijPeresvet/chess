@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Бой за клетку",
+  "short_name": "Бой за клетку",
+  "description": "Шахматы, где фигуры дерутся за клетку на арене.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ab2a18",
+  "theme_color": "#ab2a18",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

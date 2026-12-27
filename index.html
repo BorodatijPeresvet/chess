@@ -2,6 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Бой за клетку</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="theme-color" content="#ab2a18">
 <meta name="claude:search" content="Играбельный черновик боевых шахмат на русском: ходы как в шахматах, но при взятии фигуры дерутся на арене в реальном времени, и защитник может отбиться. У каждой фигуры есть свой приём: щит, прыжок, лёд, залп, скачок или гнев. Игра против компьютера или вдвоём на одной клавиатуре. Красный плакатный фон, бирюзовая доска, нарисованные фигуры-персонажи. За бои дают игровые монеты, в личном кабинете на них прокачивают фигуры; можно играть вдвоём по сети по коду комнаты; есть кампания из десяти битв с боссами, четыре арены, облики, точки силы, смена дня и ночи, заклинания и задания дня. Жанр: battle chess, похоже на Archon, Checkmate Showdown и FPS Chess.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -110,7 +111,7 @@ details{border-top:2px solid var(--deep)}aside{gap:14px!important}summary{font:4
 <label>Соперник<select id="mode" autocomplete="off"><option value="ai">Компьютер</option><option value="two">Вдвоём</option></select></label>
 <label>Сложность<select id="lvl" autocomplete="off"><option value="0">Лёгкая</option><option value="1">Обычная</option><option value="2">Высокая</option></select></label>
 <label>Партия<select id="fmt" autocomplete="off"><option value="full">Полная</option><option value="short">Короткая</option></select></label>
-<button class="btn main" id="new">Новая партия</button><button class="btn" id="snd">Звук включён</button></div>
+<button class="btn main" id="new">Новая партия</button><button class="btn" id="snd">Звук включён</button><button class="btn" id="inst" hidden>Установить на телефон</button></div>
 <details><summary>Правила</summary><p>Фигуры ходят как в шахматах, но взятие решает бой. Проиграл атакующий — он снят с доски, а защитник остаётся. Шаха и мата нет: победа за тем, кто убьёт короля или удержит все четыре точки силы (c4, f4, c5, f5) до своего следующего хода. На точках раны заживают быстрее, а заклинания не действуют. Точки меняют цвет: днём помогают белым, ночью чёрным. На клетке своего цвета боец получает на 20% меньше урона. На лёгкой сложности вы получаете вдвое меньше урона, на обычной на четверть меньше. У каждой фигуры есть свой приём с перезарядкой. Арена зависит от клетки: 1 и 8 ряд замок, 2 и 7 лес, 3 и 6 лёд, клетки d4, e4, d5, e5 лава. Раны остаются и заживают понемногу каждый ход.</p></details>
 <details><summary>Управление в бою</summary><p id="keys"></p></details>
 <details><summary>Бойцы и приёмы</summary><div id="roster"></div></details>
@@ -483,5 +484,10 @@ function boot(d){let s=d&&d.b?d:null;if(!s)try{s=JSON.parse(localStorage.getItem
  let seen=P.ts||s;try{seen=seen||localStorage.getItem('kletka-seen');localStorage.setItem('kletka-seen','1')}catch{}
  if(!seen&&location.hash!='#cabinet')card('Фигуры дерутся за клетку',Object.keys(U).slice(0,3).map(t=>`<span><img alt="" src="${PIC[t+'w']}"></span>`).join(''),'Ходите как в шахматах. Когда одна фигура берёт другую, начинается бой, и защитник может отбиться.',[['Пробный бой',()=>practice('p'),1],['Сразу играть',()=>{}]])}
 try{const v=localStorage.getItem('kletka-sound');if(v!=null)sound=Math.min(2,+v||0)}catch{}showSnd();showP();route();link();setTimeout(()=>Net.resume());
+// Установка: Chrome сам сообщает, что игру можно поставить; на iPhone это делается вручную
+{let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);$('inst').hidden=app||!ios;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{ask=null;$('inst').hidden=true;toast('Игра установлена')});
+$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;$('inst').hidden=true;a.prompt();return}if(ios)toast('Нажмите «Поделиться», затем «На экран „Домой“»')};
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>G);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 </script></body></html>
