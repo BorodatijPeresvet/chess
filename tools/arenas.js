@@ -1,6 +1,6 @@
 // Болото и ветер: где лежат, как действуют, честность, боты не застревают
 const {chromium}=require('playwright');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
-(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>ok(e.stack,false));await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>ok(e.stack,false));await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'domcontentloaded'});
 const r=await p.evaluate(()=>{const P=(t,c)=>({t,c,h:1}),o={map:[...Array(64)].map((_,i)=>arenaOf(i)).join('')};
  const run=(sq,x,y,mx,my,n)=>{const F=newFight(P('p','w'),P('p','b'),sq);F.pil=[];F.itT=99;const e=F.f[0];e.x=x;e.y=y;for(let i=0;i<n;i++)step(F,[{mx,my},{mx:0,my:0}],1/60);return[e.x-x,e.y-y]};
  o.mud=run(16,300,280,1,0,12)[0]/run(0,300,280,1,0,12)[0];

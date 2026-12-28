@@ -73,6 +73,7 @@ const RUN={p:[1.1,.55],n:[.6,.5],b:[.42,.35],r:[.42,.3],q:[.5,.12],k:[.7,.22]};
 const limbs=(o,e,v,i,now,win,dead)=>{const t=now/1000+i*1.7,m=v.mv||0,[f,A]=RUN[e.t],q=sin(v.walk*f),big=e.t=='p'||e.t=='q',s=v.at<.34?v.at/.34:1,hurt=v.ht<.32?sin(v.ht/.32*PI):0;
  let a=sin(t*1.8)*.07*(1-m)-q*A*m-(v.w||0)*(e.t=='k'?.35:.6),b=sin(t*1.8+1)*.06*(1-m)+q*A*m+(v.w||0)*.25,tail=sin(t*2.1)*.12+m*(.3+q*.22),trunk=sin(t*1.3)*.09+q*.1*m,ear=(sin(t*1.7)>.8?abs(sin(t*9))*.16:0)+abs(q)*.14*m,fast=14;
  if(s<1){a=s<.35?-.9+s*4.6:.71*(1-(s-.35)/.65);if(e.t=='p')a*=.45;if(e.t=='q')a*=.75;b+=.45*sin(s*PI);trunk-=.35*sin(s*PI);fast=45}
+ if(e.t=='b'&&v.at<.55&&v.sk>.5){trunk=.55+sin(t*17)*.1;fast=40}
  if(v.sk<.5){const k=sin(v.sk/.5*PI);a-=1.05*k*(e.t=='k'?.7:1);b+=1.1*k;trunk-=.5*k;ear+=.3*k;tail+=.5*k;fast=30}
  if(hurt){a+=.55*hurt;b+=.8*hurt;trunk-=.3*hurt;ear+=.25*hurt;tail-=.4*hurt;fast=30}
  if(win){a=-.95+sin(t*9)*.22;b=1.15-sin(t*9)*.2;trunk=-.45+sin(t*8)*.12;tail=.5+sin(t*7)*.25;ear=abs(sin(t*8))*.2}

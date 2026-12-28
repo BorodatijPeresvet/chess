@@ -1,6 +1,6 @@
 // Предметы на арене: появление, честность места, действие каждого, повторяемость, интерес бота
 const {chromium}=require('playwright');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
-(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>ok(e.stack,false));await p.goto('file://'+require('path').resolve(__dirname,'../index.html'),{waitUntil:'domcontentloaded'});
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>ok(e.stack,false));await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'domcontentloaded'});
 const r=await p.evaluate(()=>{const P=(t,c)=>({t,c,h:1}),still=[{mx:0,my:0},{mx:0,my:0}],o={};
  {const F=newFight(P('q','w'),P('q','b'),0);let first=0;while(!F.it&&F.t<9){step(F,still,1/60);first=F.t}o.first=first}
  // место: не в колонне и не в лаве, разница расстояний небольшая

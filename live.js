@@ -22,7 +22,7 @@ Live.remote=(F,dt)=>{const R=Live.rin,gone=now()-lastIn;if(gone>6000){F.live=fal
  if(!R||gone>1500)return{mx:0,my:0};for(const k of['d','s']){if(R[k]>used[k]){used[k]=R[k];pend[k]=.25}else pend[k]=Math.max(0,pend[k]-dt)}
  const e=F.f[1],q={mx:R.x/4,my:R.y/4,atk:R.b,dash:pend.d>0,skill:pend.s>0};if(q.dash&&!e.dcd)pend.d=0;if(q.skill&&!e.scd)pend.s=0;return q};
 Live.shot=F=>{for(const v of F.ev)evs.push([++evId,{...v,x:r1(v.x),y:r1(v.y),...(v.d?{d:r1(v.d)}:{})}]);evs=evs.slice(-14);
- pump(()=>({n:G.ply,i:pid,z:++seq,q:Live.rin?.q||0,t:r2(F.t),w:r2(F.wait),win:F.win,p:F.pil.length,f:F.f.map(e=>[r1(e.x),r1(e.y),r1(e.hp),r2(e.ang||0),r1(e.tx||0),r1(e.ty||0),...T.map(k=>r2(e[k]||0))]),s:F.sh.map(s=>[r1(s.x),r1(s.y),r1(s.vx),r1(s.vy),s.r,s.o,s.ice?1:0]),e:evs,wy:r1(F.wy),it:F.it?[r1(F.it.x),r1(F.it.y),F.it.k]:0,bf:F.f.map(e=>[r2(e.fast),r2(e.fury)])}))};
+ pump(()=>({n:G.ply,i:pid,z:++seq,q:Live.rin?.q||0,t:r2(F.t),w:r2(F.wait),win:F.win,p:F.pil.length,f:F.f.map(e=>[r1(e.x),r1(e.y),r1(e.hp),r2(e.ang||0),r1(e.tx||0),r1(e.ty||0),...T.map(k=>r2(e[k]||0))]),s:F.sh.map(s=>[r1(s.x),r1(s.y),r1(s.vx),r1(s.vy),s.r,s.o,s.ice?1:s.jet?2:0]),e:evs,wy:r1(F.wy),it:F.it?[r1(F.it.x),r1(F.it.y),F.it.k]:0,bf:F.f.map(e=>[r2(e.fast),r2(e.fury)])}))};
 // --- Защитник
 Live.defend=du=>{const n=G.ply,p=G.b[du.f],d=G.b[du.t];Live.def={n,y:du.r=='y'};G.pend=[du.f,du.t];G.last=[du.f,du.t];sel=-1;busy=true;fresh0();draw();
  const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${U[p.t].n}</span>`,duel=pic(p)+'<span>против</span>'+pic(d);
@@ -33,7 +33,7 @@ Live.view=(F,dt)=>{const A=Live.auth,me=F.f[1],foe=F.f[0],i=input(G.me),x=Math.r
  if(i.dash&&!cnt.pd)cnt.d++;cnt.pd=i.dash?1:0;if(i.skill&&!cnt.ps)cnt.s++;cnt.ps=i.skill?1:0;seq++;sentAt.set(seq,now());if(sentAt.size>300)sentAt.delete(sentAt.keys().next().value);
  pump(()=>({n:G.ply,i:pid,q:seq,x,y,b:i.atk?1:0,d:cnt.d,s:cnt.s,l:Math.round(rtt)}));
  if(A&&A.z!==F.z){F.z=A.z;F.t=A.t;F.wait=A.w;if(A.win<0)F.end=0;F.win=A.win;if(A.p!=F.pil.length)F.pil=pillars(A.p);
-  A.f.forEach((a,k)=>{const e=F.f[k];[e.ax,e.ay,e.hp,e.ang,e.tx,e.ty]=a;T.forEach((n,j)=>e[n]=a[6+j])});A.bf?.forEach((b,k)=>[F.f[k].fast,F.f[k].fury]=b);F.wy=A.wy;F.it=A.it?{x:A.it[0],y:A.it[1],k:A.it[2]}:null;F.sh=A.s.map(([x,y,vx,vy,r,o,ice])=>({x,y,vx,vy,r,o,ice}));
+  A.f.forEach((a,k)=>{const e=F.f[k];[e.ax,e.ay,e.hp,e.ang,e.tx,e.ty]=a;T.forEach((n,j)=>e[n]=a[6+j])});A.bf?.forEach((b,k)=>[F.f[k].fast,F.f[k].fury]=b);F.wy=A.wy;F.it=A.it?{x:A.it[0],y:A.it[1],k:A.it[2]}:null;F.sh=A.s.map(([x,y,vx,vy,r,o,k])=>({x,y,vx,vy,r,o,ice:k==1,jet:k==2}));
   for(const[id,v]of A.e)if(id>seen){seen=id;F.ev.push(v)}hist=hist.filter(h=>h.q>A.q);const s=sentAt.get(A.q);if(s)rtt+=(Math.min(400,now()-s)-rtt)*.1}
  else{for(const e of F.f)for(const n of[...T,'fast','fury'])e[n]=Math.max(0,e[n]-dt);for(const s of F.sh){s.x+=s.vx*dt;s.y+=s.vy*dt}}
  if(me.ax==null)return;const fixed=me.dash||me.lun||me.air,go=F.wait<=0&&F.win<0&&!fixed&&F.ar!='i';let l=Math.max(4,Math.hypot(x,y)),v=go?U[me.t].sp*(me.rage?1.35:1)*(me.fast?1.4:1)*(inside(me,F.mud)?.5:1)*(me.slow?.5:1)*dt/l:0;
@@ -57,7 +57,7 @@ let last2=0;function pump(make){const t=now(),d=Wire.ready();if(t-last<(d?45:80)
 Live.get=raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.n!==G?.ply||G.mode!='net')return;const num=(...v)=>v.every(Number.isFinite);
  if(Live.def?.y&&Array.isArray(m.f)){if(m.f.length!=2||!m.f.every(a=>Array.isArray(a)&&a.length==6+T.length&&num(...a))||!Array.isArray(m.s)||m.s.length>80||!m.s.every(a=>Array.isArray(a)&&num(...a))||!Array.isArray(m.e)||!num(m.t,m.w,m.z,m.win,m.p))return;
   if(!num(m.wy)||Math.abs(m.wy)>200)m.wy=0;if(!(Array.isArray(m.it)&&num(m.it[0],m.it[1])&&'hsgd'.includes(m.it[2])&&m.it[2]?.length==1))m.it=0;if(!(Array.isArray(m.bf)&&m.bf.length==2&&m.bf.every(b=>Array.isArray(b)&&num(b[0],b[1]))))m.bf=null;
-  if(Live.auth&&m.i!=Live.auth.i)seen=0;else if(Live.auth&&m.z<=Live.auth.z)return;m.e=m.e.filter(x=>Array.isArray(x)&&num(x[0],x[1]?.x,x[1]?.y)&&['hit','atk','skill','land','warp','block','dash','puff','drop','item'].includes(x[1].k)&&(x[1].i==null||x[1].i===0||x[1].i===1)&&(!x[1].t||U[x[1].t])&&(x[1].k!='hit'||num(x[1].d,x[1].i))&&(x[1].k!='skill'||num(x[1].i))&&(x[1].k!='item'||['h','s','g','d'].includes(x[1].w)));
+  if(Live.auth&&m.i!=Live.auth.i)seen=0;else if(Live.auth&&m.z<=Live.auth.z)return;m.e=m.e.filter(x=>Array.isArray(x)&&num(x[0],x[1]?.x,x[1]?.y)&&['hit','atk','skill','land','warp','block','dash','puff','boom','drop','item'].includes(x[1].k)&&(x[1].i==null||x[1].i===0||x[1].i===1)&&(!x[1].t||U[x[1].t])&&(x[1].k!='hit'||num(x[1].d,x[1].i))&&(x[1].k!='skill'||num(x[1].i))&&(x[1].k!='item'||['h','s','g','d'].includes(x[1].w)));
   Live.auth=m;lastState=now();if(!F){$('card').hidden=true;fight(...pair(),{view:1,s:0,r:''})}}
  else if(F?.live&&num(m.q,m.x,m.y,m.b,m.d,m.s,m.l)&&!(Live.rin&&m.i==Live.rin.i&&m.q<=Live.rin.q)){if(Live.rin&&m.i!=Live.rin.i)used={d:0,s:0};m.x=Math.max(-4,Math.min(4,m.x));m.y=Math.max(-4,Math.min(4,m.y));Live.rin=m;lastIn=now()}};
 // Служебная строка sig/<цвет>: в ней ходы, сделанные за опоздавшего. Связь могла пропасть именно сейчас, поэтому повторяем, пока не дойдёт

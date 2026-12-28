@@ -1,5 +1,5 @@
 // Картинки для страницы в Google Play: node tools/store.js → store/
-const {chromium}=require('playwright'),path=require('path'),out=path.resolve(__dirname,'../store')+'/',url='file://'+path.resolve(__dirname,'../index.html');
+const {chromium}=require('playwright'),path=require('path'),out=path.resolve(__dirname,'../store')+'/',url='file://'+path.resolve(__dirname,'../index.html')+'#game';
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:360,height:640},deviceScaleFactor:3,hasTouch:true,isMobile:true}),p=await c.newPage();await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto(url);
 const ev=(f,a)=>p.evaluate(f,a),shot=async(n,ms=300)=>{await ev(()=>$('toast').hidden=true);await p.waitForTimeout(ms);await p.screenshot({path:out+n+'.png'})};
 await ev(()=>{clearTimeout(timer);cpu=()=>{};Object.assign(P,{coins:1240,earned:2100,wall:'c'});P.st.fw=37;P.box={w:2,i:1,g:1};for(const m in Gear.M)for(const r of[0,1,2,3])P.inv[m+r]=1;

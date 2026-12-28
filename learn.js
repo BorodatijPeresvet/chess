@@ -46,4 +46,4 @@ Learn.tick=dt=>{const me=F.f[0],foe=F.f[1],p=Learn.phase;F.itT=1e9;if(p==5){me.h
 Learn.fought=()=>{$('tip').hidden=true;aim('')};
 Learn.ui=()=>{$('tipx').onclick=()=>Learn.end();$('learn').onclick=()=>{$('menu').close();if(Learn.on)Learn.end();else Learn.start()};
 // Из меню во время урока можно выбрать что угодно: сначала возвращаем отложенную партию
-const out=e=>{if(Learn.on&&e.target.closest('#new,#opencamp,#opennet,#opencab,#mode,#lvl,#fmt'))Learn.end()};$('menu').addEventListener('click',e=>e.target.closest('select')||out(e),true);$('menu').addEventListener('change',out,true)}}
+const out=e=>{if(Learn.on&&e.target.closest('#new,#opencamp,#opennet,#opencab,#mode,#lvl,#fmt'))Learn.end()};for(const m of['menu','home'])$(m).addEventListener('click',e=>e.target.closest('select')||out(e),true);$('menu').addEventListener('change',out,true)}}
