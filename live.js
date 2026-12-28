@@ -11,24 +11,24 @@ Live.close=()=>{Live.clear();Live.ok=true};
 const fresh0=()=>{last=0;evs=[];seen=0;hist=[];queue=[];cnt={d:0,s:0,pd:0,ps:0};used={d:0,s:0};pend={d:0,s:0};lastIn=lastState=now();rtt=0;sentAt.clear();Live.rin=Live.auth=null};
 // --- Нападающий
 Live.challenge=async(f,t)=>{if(Net.take?.on)return;const n=G.ply;Live.atk={n,f,t,wait:false};if(!Live.ok||Net.room.duel?.[n])return;try{const r=await Net.put(node(),{f,t});if(!r.ok&&r.status!=0&&!(await Net.get(node())).data)Live.ok=false}catch{}if(Live.atk?.n==n){if(!Live.ok&&Live.atk.wait&&!F)return startBot();Net.tick()}};
-Live.attack=()=>{const A=Live.atk;if(!A||!Live.ok||Net.take?.on)return startBot();A.wait=true;A.at=now();card('Ждём соперника','','Он управляет защитником. Если не хотите ждать, вместо него сыграет компьютер.',[['Не ждать',()=>startBot(),1]]);Net.tick()};
+Live.attack=()=>{const A=Live.atk;if(!A||!Live.ok||Net.take?.on)return startBot();A.wait=true;A.at=now();card(tl('Ждём соперника'),'',tl('Он управляет защитником. Если не хотите ждать, вместо него сыграет компьютер.'),[[tl('Не ждать'),()=>startBot(),1]]);Net.tick()};
 function pair(){const[f,t]=G.pend;return[G.b[f],G.b[t],t]}
 function startBot(){if(Live.atk)Live.atk.wait=false;const weak=!!Net.take?.on;if(Live.ok&&!weak)Net.put(node('g'),'bot').catch(()=>{});$('card').hidden=true;fight(...pair());if(weak)F.weak=F.took=true}
 Live.nowait=startBot;
 function startLive(){Live.atk.wait=false;$('card').hidden=true;Net.put(node('g'),'live').catch(()=>{});fresh0();fight(...pair());F.live=true;F.wait=1.6}
 // Свой ввод слегка задерживаем на половину пути сигнала, чтобы силы были равны
 Live.mine=i=>{queue.push(i);const lag=Math.min(6,Math.round((Live.rin?.l||0)/2/16.7));while(queue.length>lag+1)queue.shift();return queue[0]};
-Live.remote=(F,dt)=>{const R=Live.rin,gone=now()-lastIn;if(gone>6000){F.live=false;F.took=true;toast('Соперник пропал: защищает компьютер')}
+Live.remote=(F,dt)=>{const R=Live.rin,gone=now()-lastIn;if(gone>6000){F.live=false;F.took=true;toast(tl('Соперник пропал: защищает компьютер'))}
  if(!R||gone>1500)return{mx:0,my:0};for(const k of['d','s']){if(R[k]>used[k]){used[k]=R[k];pend[k]=.25}else pend[k]=Math.max(0,pend[k]-dt)}
  const e=F.f[1],q={mx:R.x/4,my:R.y/4,atk:R.b,dash:pend.d>0,skill:pend.s>0};if(q.dash&&!e.dcd)pend.d=0;if(q.skill&&!e.scd)pend.s=0;return q};
 Live.shot=F=>{for(const v of F.ev)evs.push([++evId,{...v,x:r1(v.x),y:r1(v.y),...(v.d?{d:r1(v.d)}:{})}]);evs=evs.slice(-14);
  pump(()=>({n:G.ply,i:pid,z:++seq,q:Live.rin?.q||0,t:r2(F.t),w:r2(F.wait),win:F.win,p:F.pil.length,f:F.f.map(e=>[r1(e.x),r1(e.y),r1(e.hp),r2(e.ang||0),r1(e.tx||0),r1(e.ty||0),...T.map(k=>r2(e[k]||0))]),s:F.sh.map(s=>[r1(s.x),r1(s.y),r1(s.vx),r1(s.vy),s.r,s.o,s.ice?1:s.jet?2:0]),e:evs,wy:r1(F.wy),it:F.it?[r1(F.it.x),r1(F.it.y),F.it.k]:0,bf:F.f.map(e=>[r2(e.fast),r2(e.fury)])}))};
 // --- Защитник
 Live.defend=du=>{const n=G.ply,p=G.b[du.f],d=G.b[du.t];Live.def={n,y:du.r=='y'};G.pend=[du.f,du.t];G.last=[du.f,du.t];sel=-1;busy=true;fresh0();draw();
- const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${U[p.t].n}</span>`,duel=pic(p)+'<span>против</span>'+pic(d);
- const ready=()=>card('Готовимся к бою',duel,'Бой начнётся, когда соперник будет готов.',[]);if(Live.def.y)return ready();
+ const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${U[p.t].n}</span>`,duel=pic(p)+`<span>${tl`против`}</span>`+pic(d);
+ const ready=()=>card(tl('Готовимся к бою'),duel,tl('Бой начнётся, когда соперник будет готов.'),[]);if(Live.def.y)return ready();
  const say=(v,then)=>()=>{Net.put(node('r'),v).then(()=>Net.pull()).catch(()=>{});Live.def.y=v=='y';then()};
- card('На вас напали!',duel,`Клетка ${sqName(du.t)} помогает ${sqCol(du.t)=='w'?'белым':'чёрным'}. Арена: ${ARN[arenaOf(du.t)].join(', ')}. Приём: ${SK[d.t][0].toLowerCase()}.`,[['Защищаться',say('y',ready),1],['Пусть решит компьютер',say('n',()=>card('Защищает компьютер',duel,'Ждём, чем закончится бой.',[]))]]);beep(440,.3,'triangle',.1,1.4)};
+ card(tl('На вас напали!'),duel,tl`Клетка ${sqName(du.t)} помогает ${sqCol(du.t)=='w'?tl('белым'):tl('чёрным')}. Арена: ${ARN[arenaOf(du.t)].join(', ')}. Приём: ${low(SK[d.t][0])}.`,[[tl('Защищаться'),say('y',ready),1],[tl('Пусть решит компьютер'),say('n',()=>card(tl('Защищает компьютер'),duel,tl('Ждём, чем закончится бой.'),[]))]]);beep(440,.3,'triangle',.1,1.4)};
 Live.view=(F,dt)=>{const A=Live.auth,me=F.f[1],foe=F.f[0],i=input(G.me),x=Math.round(Math.max(-1,Math.min(1,i.mx))*4),y=Math.round(Math.max(-1,Math.min(1,i.my))*4);
  if(i.dash&&!cnt.pd)cnt.d++;cnt.pd=i.dash?1:0;if(i.skill&&!cnt.ps)cnt.s++;cnt.ps=i.skill?1:0;seq++;sentAt.set(seq,now());if(sentAt.size>300)sentAt.delete(sentAt.keys().next().value);
  pump(()=>({n:G.ply,i:pid,q:seq,x,y,b:i.atk?1:0,d:cnt.d,s:cnt.s,l:Math.round(rtt)}));
@@ -47,7 +47,7 @@ Live.done=F=>{const stale=now()-lastState>1500,a=Net.act(G.ply);if(F.win>=0||sta
 // --- Сверка с комнатой; true: дальше обрабатывать не надо
 Live.tick=r=>{const n=G.ply,a=Net.act(n),du=r.duel?.[n],A=Live.atk,D=Live.def;if(A&&A.n!=n)Live.atk=null;if(D&&D.n!=n)Live.def=null;
  if(Live.atk?.wait&&!F){if(du?.r=='y')startLive();else if(du?.r=='n')startBot();return true}
- if(Live.def){if(F)return true;if(a){Live.def=null;busy=false;$('card').hidden=true;return false}if(du?.g=='bot'&&!Live.def.bot){Live.def.bot=1;card('Защищает компьютер','','Соперник начал бой без вас. Ждём итог.',[])}return true}
+ if(Live.def){if(F)return true;if(a){Live.def=null;busy=false;$('card').hidden=true;return false}if(du?.g=='bot'&&!Live.def.bot){Live.def.bot=1;card(tl('Защищает компьютер'),'',tl('Соперник начал бой без вас. Ждём итог.'),[])}return true}
  if(F||busy||a||!du)return false;const p=G.b[du.f],q=G.b[du.t];if(p?.c!=G.turn||!q||!moves(G.b,du.f).includes(du.t))return false;
  if(G.turn==Net.me)play(du.f,du.t);else Live.defend(du);return true};
 // --- Связь

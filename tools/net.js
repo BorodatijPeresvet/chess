@@ -1,5 +1,5 @@
 // Сетевая игра на эмуляторе Firebase: npx firebase-tools@13 emulators:exec --project demo-chess --only auth,database "node tools/net.js"
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',path=require('path'),fs=require('fs');
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-',path=require('path'),fs=require('fs');
 // Нужен настоящий веб-сервер: у file:// Chromium при частых перезагрузках иногда читает пустой localStorage
 const root=path.resolve(__dirname,'..'),web=require('http').createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.writeHead(404).end();r.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});let url=process.env.SITE;
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};

@@ -1,5 +1,5 @@
 // Телефон на боку: всё помещается, джойстик работает, поворот посреди боя ничего не ломает
-const {chromium,devices}=require('playwright');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();for(const d of['iPhone SE landscape','iPhone 13 landscape','Pixel 7 landscape']){const p=await(await b.newContext(devices[d])).newPage();p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'domcontentloaded'});
 const fits=(...s)=>p.evaluate(s=>document.documentElement.scrollWidth<=innerWidth&&s.every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.width>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}),s);
 ok(d+': доска целиком',await fits('#board'));await p.evaluate(()=>{G.b[36]={t:'q',c:'w',h:1,m:1};G.b[27]={t:'b',c:'b',h:1,m:1};play(36,27)});ok(d+': карточка целиком',await fits('#ct','#cb button','#cb button:last-child'));

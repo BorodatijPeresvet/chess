@@ -1,5 +1,5 @@
 // Установка на телефон: манифест, иконки, запуск без сети, приход обновлений, кнопка
-const {chromium,devices}=require('playwright'),fs=require('fs'),path=require('path');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),fs=require('fs'),path=require('path');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 const root=path.resolve(__dirname,'..');let extra='',down=false;const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const web=require('http').createServer((q,r)=>{if(down)return q.socket.destroy();let n=path.normalize(decodeURIComponent(q.url.split('?')[0]));if(!n.startsWith('/chess/'))return r.writeHead(404).end();n=n.slice(6);if(n=='/')n='/index.html';const f=path.join(root,n);if(!fs.existsSync(f))return r.writeHead(404).end();let b=fs.readFileSync(f);if(n=='/index.html')b=b+extra;r.writeHead(200,{'Content-Type':T[path.extname(f)]||'text/plain'});r.end(b)});
 (async()=>{let url=process.env.SITE;if(!url){await new Promise(d=>web.listen(0,'127.0.0.1',d));url=`http://127.0.0.1:${web.address().port}/chess/`}

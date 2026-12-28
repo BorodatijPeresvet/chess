@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Lucha por la casilla",
+  "short_name": "Lucha por la casilla",
+  "description": "Ajedrez donde las piezas luchan por la casilla en una arena.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ab2a18",
+  "theme_color": "#ab2a18",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

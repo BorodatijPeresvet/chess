@@ -1,5 +1,5 @@
 // Наряды: коробки, шансы, шкаф, доска и арена
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-g-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-g-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),p=await(await b.newContext(devices['iPhone 13'])).newPage();p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto(url,{waitUntil:'load'});
 const ev=(f,a)=>p.evaluate(f,a);
 // Кто есть кто

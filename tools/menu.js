@@ -1,5 +1,5 @@
 // Главное меню, экран помощи и причины, по которым кнопка недоступна. Отдельно: струя слона и ядро ладьи
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-m-',url='file://'+require('path').resolve(__dirname,'../index.html');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-m-',url='file://'+require('path').resolve(__dirname,'../index.html');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 await Promise.all([['маленький телефон',320,568],['iPhone 13',390,664],['Pixel 7',412,839],['на боку',568,320],['большой на боку',844,390],['ноутбук',1366,700]].map(async([n,w,h])=>{const p=await(await b.newContext({viewport:{width:w,height:h},hasTouch:w<1000,isMobile:w<1000,deviceScaleFactor:2})).newPage();p.on('pageerror',e=>ok(n+' '+e.stack,false));await p.goto(url,{waitUntil:'load'});
 const free=()=>p.evaluate(()=>[document.documentElement.scrollHeight-innerHeight,document.documentElement.scrollWidth-innerWidth]);let f=await free();await p.screenshot({path:out+w+'.png'});

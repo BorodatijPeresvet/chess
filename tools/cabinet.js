@@ -1,5 +1,5 @@
 // Кабинет: награда за бой, покупка, сброс, сохранение в браузере и облаке (облако подменено)
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
 const open=async(o,stub)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ok(e.stack,false));if(stub!==undefined)await p.addInitScript(s=>{window.store=s;window.sets=0;window.claude={use:async n=>n=='user'?{id:async()=>'u1'}:{doc:()=>({get:async()=>({exists:!!s,data:()=>s,metadata:{fromCache:false}}),set:async d=>{window.store=d;window.sets++}})}}},stub);await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);return p};

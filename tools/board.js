@@ -1,5 +1,5 @@
 // Точки силы, день и ночь, заклинания, задания дня, тренировка
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>ok(e.stack,false));await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);
 ok('новичку предлагают обучение',(await p.textContent('#cb')).includes('Обучение'));await p.click('#cb button:last-child');await p.evaluate(()=>practice('p'));await p.waitForFunction(()=>F&&train=='p');ok('пробный бой запускается',true);await p.evaluate(()=>{$('mode').value='ai';reset()});

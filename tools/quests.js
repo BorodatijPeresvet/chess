@@ -1,5 +1,5 @@
 // Задания недели и месяца, коллекции, доски и значки фигур
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-q-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-q-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),p=await(await b.newContext(devices['iPhone 13'])).newPage();p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto(url,{waitUntil:'load'});
 ok('по три задания на день, неделю и месяц',await p.evaluate(()=>['d','w','m'].every(k=>Object.keys(quests(k)).length==3)&&document.querySelectorAll('#quest li').length==9));
 ok('за год каждое задание недели выпадает хоть раз',await p.evaluate(()=>{const s=new Set;for(let i=0;i<53;i++)for(const k in dayQuests('w2026-'+(1+i%12)+'-'+(1+i*7%28)+(i>30?'0':''),QW).n)s.add(k);return s.size==Object.keys(QW).length}));

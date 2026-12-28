@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');const S=require('os').tmpdir()+'/chess-';(async()=>{const b=await chromium.launch();
+const {chromium,devices}=require('./ru');const S=require('os').tmpdir()+'/chess-';(async()=>{const b=await chromium.launch();
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 const go=async(o)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>{console.log('FAIL',e.stack);process.exitCode=1});await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'domcontentloaded'});await p.waitForTimeout(500);return p};
 const sq=(p,n)=>p.click(`#board button[data-i="${(8-n[1])*8+'abcdefgh'.indexOf(n[0])}"]`);

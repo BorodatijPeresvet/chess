@@ -1,5 +1,5 @@
 // Движения фигур: на доске и на арене, картинка не ломается и бой не меняется
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-p-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-p-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),open=async o=>{const p=await(await b.newContext({...devices['iPhone 13'],...o})).newPage();p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto(url,{waitUntil:'load'});return p};
 const p=await open(),ev=(f,a)=>p.evaluate(f,a);
 // Все позы за весь бой: числа конечные, тело не улетает

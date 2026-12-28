@@ -1,5 +1,5 @@
 // Каждый уровень кампании проходим: средний боец против бота уровня. Печатает долю побед
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let bad=0;
+const {chromium}=require('./ru');(async()=>{const b=await chromium.launch();let bad=0;
 const part=async ids=>{const p=await b.newPage();p.on('pageerror',e=>{console.log('FAIL',e.message);bad=1});await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'domcontentloaded'});await p.waitForTimeout(300);
 for(const i of ids){const r=await p.evaluate(i=>{SKILL[4]={r:.26,d:.25,n:.5,s:.4,w:.08,sp:1,arm:1};const L=CAMP[i],z={c:'w',l:L.l,up:i<8?null:Object.fromEntries(Object.keys(U).map(t=>[t,i==9?[5,5,5]:[3,3,3]]))};let w=0,g=0,ply=0;const t0=performance.now();arenaAll=L.ar||'';lockNight=!!L.nl;
 for(;g<8&&performance.now()-t0<(i==9?22000:8000);g++){let b=fen(L.f,L.boss),c='w',win=null,n=0;for(;n<200&&!win;n++){night=isNight(n);const m=think(b,c,c=='w'?2:L.l,n,12);if(!m)break;const[f,t]=m,a=b[f],d=b[t];if(d){const R=autoFight(a,d,t,a.c=='w'?4:L.l,d.c=='w'?4:L.l,z),h=Math.max(.08,R.f[R.win].hp/R.f[R.win].max);if(R.win==0){b=apply(b,f,t);b[t].h=h}else{b=b.slice();b[f]=null;b[t]={...d,h}}}else b=apply(b,f,t);c=other(c);if(held(b,c)==4)win=c;for(const k of'wb')if(!b.some(q=>q&&q.t=='k'&&q.c==k))win=other(k)}w+=win=='w';ply+=n}

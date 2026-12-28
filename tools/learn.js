@@ -1,5 +1,5 @@
 // Обучение: проходим целиком настоящими нажатиями на телефоне стоя, на боку и на компьютере. Своя партия должна вернуться
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-learn';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-learn';const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';await Promise.all([['телефон',devices['iPhone SE'],1],['на боку',devices['Pixel 7 landscape'],1],['компьютер',{viewport:{width:1200,height:800}},0]].map(async([n,o,tap],di)=>{let p;try{
 p=await(await b.newContext(o)).newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>ok(n+' '+e.stack,false));await p.goto(url,{waitUntil:'load'});
 const hit=s=>tap?p.tap(s):p.click(s),sq=i=>hit(`#board button[data-i="${i}"]`),step=s=>p.waitForFunction(s=>Learn.step==s&&!busy&&!F,s),shot=k=>di<2?p.screenshot({path:`${out}${di}-${k}.png`}):0;

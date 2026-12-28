@@ -23,15 +23,15 @@ Net.auto=begin=>{const T=Net.taken,mine=G.turn==Net.me;
 function move(){if(F||busy||think1)return;think1=setTimeout(()=>{think1=0;if(!Net.on||G.mode!='net'||G.over||F||busy||!Net.take?.on||G.turn==Net.me||Net.act(G.ply))return;const m=think(G.b,G.turn,0);if(!m)return;const[f,t]=m,a=G.b[f],d=G.b[t];
  if(!d){Net.log({f,t});return play(f,t)}
  busy=true;G.pend=[f,t];G.last=[f,t];sel=-1;draw();const pic=p=>`<span><img alt="" src="${PIC[p.t+p.c]}">${U[p.t].n}</span>`;
- card('На вас нападает компьютер',pic(a)+'<span>против</span>'+pic(d),`Он играет за соперника. Арена: ${ARN[arenaOf(t)].join(', ')}.`,[['Защищаться',()=>{fight(a,d,t);F.mine=true},1],['Решить без меня',()=>settle(sim(a,d,t))]])},900)}
-async function takeOver(){if(busyTake)return;busyTake=true;const k=key;try{await Net.pull();if(k!=key||!Net.on||Net.lost||G.over||Net.act(G.ply)||Net.taken?.on)return;Net.take={on:true,a:Net.take?.a||{}};drop();push();toast('Время соперника вышло: за него играет компьютер');draw();Net.tick()}finally{busyTake=false}}
-Net.release=()=>{if(!Net.take?.on)return;Net.take.on=false;key='';push();toast('Соперник вернулся в игру');draw()};
-Net.back=()=>{if(Net.late&&!Net.taken?.on){Net.late=false;key='';draw();return}Net.tellBack().then(()=>toast('Возвращаемся в игру…')).catch(()=>toast('Нет связи, попробуйте ещё раз'))};
+ card(tl('На вас нападает компьютер'),pic(a)+`<span>${tl`против`}</span>`+pic(d),tl`Он играет за соперника. Арена: ${ARN[arenaOf(t)].join(', ')}.`,[[tl('Защищаться'),()=>{fight(a,d,t);F.mine=true},1],[tl('Решить без меня'),()=>settle(sim(a,d,t))]])},900)}
+async function takeOver(){if(busyTake)return;busyTake=true;const k=key;try{await Net.pull();if(k!=key||!Net.on||Net.lost||G.over||Net.act(G.ply)||Net.taken?.on)return;Net.take={on:true,a:Net.take?.a||{}};drop();push();toast(tl('Время соперника вышло: за него играет компьютер'));draw();Net.tick()}finally{busyTake=false}}
+Net.release=()=>{if(!Net.take?.on)return;Net.take.on=false;key='';push();toast(tl('Соперник вернулся в игру'));draw()};
+Net.back=()=>{if(Net.late&&!Net.taken?.on){Net.late=false;key='';draw();return}Net.tellBack().then(()=>toast(tl('Возвращаемся в игру…'))).catch(()=>toast(tl('Нет связи, попробуйте ещё раз')))};
 Net.sec=()=>{const c=$('clock');let s='';if(Net.on&&G.mode=='net'&&!G.over&&!F&&!Net.idle()&&!Net.take?.on){const n=Math.max(0,Math.ceil(Net.limit-(now()-t0)/1000));s=`${n/60|0}:${String(n%60).padStart(2,'0')}`;c.className=n<=10?'hot':''}if(s!=shown)c.textContent=shown=s};
 setInterval(()=>{if(document.readyState=='loading')return;if(!Net.on||G.mode!='net'||G.over||Net.quiet)return Net.sec();const du=Net.room?.duel?.[G.ply],mine=G.turn==Net.me,k=[Net.code,G.ply,!!du,du?.g].join();if(k!=key){key=k;t0=now();warned=false;if(Net.late&&!Net.taken?.on){Net.late=false;draw()}}
  // Бой в счёт не идёт, пока он виден
  if(F&&!F.lagging)t0=now();const el=(now()-t0)/1000,L=Net.limit,A=Live.atk;
  if(A?.wait&&now()-A.at>20000){Live.nowait();return}
- if(mine){if(Net.taken?.on||F||A?.wait)return Net.sec();if(el>L-10&&L>20&&!warned){warned=true;toast('Осталось 10 секунд');beep(700,.2,'triangle',.08,.8);try{navigator.vibrate?.(80)}catch{}}
+ if(mine){if(Net.taken?.on||F||A?.wait)return Net.sec();if(el>L-10&&L>20&&!warned){warned=true;toast(tl('Осталось 10 секунд'));beep(700,.2,'triangle',.08,.8);try{navigator.vibrate?.(80)}catch{}}
   if(el>L&&!Net.late&&!Net.lost){Net.late=true;drop();draw();Net.pull()}else if(el>L+12&&Net.late){Net.late=false;key='';draw()}}
  else if(!Net.take?.on&&!Net.lost&&el>(F?.lagging?10:du?.g?L+30:L+2))takeOver();Net.sec()},300)}

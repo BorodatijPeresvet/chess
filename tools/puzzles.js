@@ -1,5 +1,5 @@
 // Задачи кампании: решение единственное (перебор), проходятся нажатиями, звёзды за ошибки и подсказки, итоговый бой посилен. Плюс кнопки-переключатели
-const {chromium,devices}=require('playwright'),out=require('os').tmpdir()+'/chess-p-',url='file://'+require('path').resolve(__dirname,'../index.html');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-p-',url='file://'+require('path').resolve(__dirname,'../index.html');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),mk=async d=>{const p=await(await b.newContext(devices[d])).newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto(url,{waitUntil:'load'});return p};
 await Promise.all([(async()=>{const p=await mk('iPhone 13');
 const r=await p.evaluate(()=>{const legal=(b,c)=>all(b,c).filter(([f,t])=>{const n=apply(b,f,t),k=n.findIndex(p=>p?.t=='k'&&p.c==c);return b[t]?.t!='k'&&!hits(n,k,other(c))}),chk=(b,c)=>hits(b,b.findIndex(p=>p?.t=='k'&&p.c==c),other(c)),mate=b=>chk(b,'b')&&!legal(b,'b').length;

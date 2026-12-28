@@ -1,5 +1,5 @@
 // Звуки: слышны, без перегруза и щелчка в конце, все разные. Эффекты: рисуются у каждой пары фигур, частицы не копятся
-const {chromium}=require('playwright');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1},out=require('os').tmpdir()+'/chess-fx-';
+const {chromium}=require('./ru');const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1},out=require('os').tmpdir()+'/chess-fx-';
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:700,height:900}});p.on('pageerror',e=>ok(e.stack,false));await p.addInitScript(()=>localStorage.setItem('kletka-seen','1'));await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#game',{waitUntil:'load'});
 // phone: самая громкая 60-миллисекундная часть после среза ниже 350 Гц, примерно как у динамика телефона
 const measure=()=>p.evaluate(async()=>{const o={};for(const n in FX.sounds){const go=async hp=>{const C=new OfflineAudioContext(1,44100,44100);let d=C.destination;if(hp){const z=C.createBiquadFilter();z.type='highpass';z.frequency.value=350;z.connect(d);d=z}FX.render(C,d,0,n);return(await C.startRendering()).getChannelData(0)};
