@@ -18,5 +18,5 @@ const one=async l=>{const p=await(await b.newContext({...devices['iPhone SE'],lo
  ok(l+': на экранах нет русского, всё помещается',!bad.length,'\n   '+bad.join('\n   '));
  // Смена языка в настройках: партия на месте, ничего не стёрто
  if(l=='de'){await ev(()=>{Learn.end();$('card').hidden=true;reset();G.ply=6;save();go('game')});await p.click('#mopen');await Promise.all([p.waitForEvent('load'),p.click('#lang button:nth-child(3)')]);ok('язык меняется, партия на месте',await ev(()=>lang=='sv'&&G.ply==6))}await p.context().close()};
-for(const L of[['en','sv','de'],['es','fr']])await Promise.all(L.map(one));
+for(const L of[['en','sv','de'],['es','fr','lv']])await Promise.all(L.map(one));
 const c=await b.newContext({locale:'en-US'}),p=await c.newPage();await p.addInitScript(()=>localStorage.setItem('kletka-profile','{}'));await p.goto(url);ok('кто играл раньше, остаётся на русском',await p.evaluate(()=>lang)=='ru');await b.close()})()
