@@ -11,7 +11,7 @@ const STEP=[null,
  {from:61,to:37,a:'Клетки с кольцами: точки силы. Три уже ваши. Нажмите на ладью.',b:'Займите четвёртую точку.'}];
 const setup=(b,ply=0)=>{G={...fresh(),b,mode:'ai',lvl:0,fmt:'full',ar:'s',ply,turn:'w'};sel=from=-1;spell='';busy=false;sync();draw()};
 Learn.start=()=>{if(Learn.on)return;if(F||busy)return toast('Сначала закончите бой');if(net()&&!G.over)return toast('Сначала закончите сетевую партию');if(net())Net.quit();clearTimeout(timer);Object.assign(Learn,{on:true,keep:G,step:1,phase:0,hard:false});$('card').hidden=true;location.hash='game';route();setup(fen('4k3/8/8/3p4/8/8/4P3/4K3'))};
-Learn.end=()=>{if(!Learn.on)return;clearTimeout(wait);Learn.on=false;F=null;rnd=Math.random;music(false);paused=busy=false;sel=from=-1;spell='';$('arena').hidden=$('card').hidden=$('tip').hidden=true;$('pad').classList.remove('on');aim('');G=Learn.keep.mode=='net'?fresh():Learn.keep;Learn.keep=null;sync();draw();cpu()};
+Learn.end=()=>{if(!Learn.on)return;clearTimeout(wait);Learn.on=false;F=null;rnd=Math.random;music(false);paused=busy=false;sel=from=-1;spell='';$('arena').hidden=$('card').hidden=$('tip').hidden=true;$('pad').classList.remove('on');aim('');G=Learn.keep.mode=='net'?stored(false)||fresh():Learn.keep;Learn.keep=null;sync();draw();cpu()};
 const cur=()=>STEP[Learn.step]||{},second=()=>sel>=0||!!spell;
 Learn.aim=i=>Learn.on&&!busy&&!F&&(Learn.step==4?second()&&i==27:i==(second()?cur().to:cur().from));
 Learn.key=k=>Learn.step==4&&k=='h'&&!spell;
@@ -44,6 +44,4 @@ Learn.tick=dt=>{const me=F.f[0],foe=F.f[1],p=Learn.phase;F.itT=1e9;if(p==5){me.h
  const done=p==0?moved>90&&Math.hypot(me.x-foe.x,me.y-foe.y)<230:p==1?hits>1:p==2?me.dash>0:p==3?cast:had&&!F.it;
  if(done){gap=.8;$('tipt').textContent='Отлично!';aim('');beep(784,.2,'triangle',.07,1.2)}};
 Learn.fought=()=>{$('tip').hidden=true;aim('')};
-Learn.ui=()=>{$('tipx').onclick=()=>Learn.end();$('learn').onclick=()=>{$('menu').close();if(Learn.on)Learn.end();else Learn.start()};
-// Из меню во время урока можно выбрать что угодно: сначала возвращаем отложенную партию
-const out=e=>{if(Learn.on&&e.target.closest('#new,#opencamp,#opennet,#opencab,#mode,#lvl,#fmt'))Learn.end()};for(const m of['menu','home'])$(m).addEventListener('click',e=>e.target.closest('select')||out(e),true);$('menu').addEventListener('change',out,true)}}
+Learn.ui=()=>{$('tipx').onclick=()=>Learn.end();$('learn').onclick=()=>{$('menu').close();if(Learn.on)go('game');else Learn.start()}}}

@@ -6,7 +6,7 @@ let p=await go({viewport:{width:1200,height:800}});
 ok('все 12 фигур загрузились',await p.evaluate(()=>Object.values(IMG).filter(i=>i.naturalWidth).length==12));await sq(p,'e2');await p.screenshot({path:S+'1.png'});await sq(p,'e4');await p.waitForTimeout(1500);
 ok('компьютер отвечает на ход',await p.evaluate(()=>G.log.length>=2&&(G.turn=='w'||busy)));await p.evaluate(()=>reset());
 // real capture through UI, with live keyboard input
-await p.click('#mopen');await p.selectOption('#mode','two');await p.click('#mclose');await sq(p,'e2');await sq(p,'e4');await sq(p,'d7');await sq(p,'d5');await sq(p,'e4');await sq(p,'d5');
+await p.click('#mopen');await p.click('#tohome');await p.click('#openquick');await p.selectOption('#mode','two');await p.click('#new');await sq(p,'e2');await sq(p,'e4');await sq(p,'d7');await sq(p,'d5');await sq(p,'e4');await sq(p,'d5');
 await p.screenshot({path:S+'2.png'});await p.click('#cb button');await p.waitForTimeout(1300);
 const x0=await p.evaluate(()=>F.f[0].x);await p.keyboard.down('d');await p.keyboard.down('f');await p.waitForTimeout(500);ok('боец двигается с клавиатуры',await p.evaluate(()=>F.f[0].x)>x0+30);
 await p.waitForTimeout(900);await p.screenshot({path:S+'3.png'});

@@ -70,7 +70,7 @@ Net.hear=raw=>{if(typeof raw!='string'||raw.length>300)return;let c;try{c=JSON.p
 async function deal(){if(Net.me!='b'||T.busy)return;T.busy=true;const old=Net.code;for(let k=0;k<5&&Net.code==old;k++){try{const c=T.next||=await newRoom();if(c){await tell({next:c});if(Net.code==old)open(c,'w');return}}catch{}await new Promise(d=>setTimeout(d,1500))}T.busy=false;T.re=false;if(Net.code==old){netOver();toast('Нет связи, попробуйте ещё раз')}}
 Net.tellBack=()=>tell({back:1});
 function rematch(){T.re=true;netOver();tell({re:1}).then(()=>T.want&&deal()).catch(()=>{T.re=false;netOver();toast('Нет связи, попробуйте ещё раз')})}
-const leave=()=>{if(Net.code)tell({bye:1}).catch(()=>{});Net.score={me:0,foe:0};Net.close();reset();location.hash='net';route()};
+const leave=()=>{if(Net.code)tell({bye:1}).catch(()=>{});Net.score={me:0,foe:0};Net.close();reset(null,true);{const g=stored(false);if(g){put(g);sync();draw();cpu()}}location.hash='net';route()};
 window.netOver=()=>{store('kletka-room',null);if(!T.scored){T.scored=true;if(G.over.startsWith(side(Net.me)))Net.score.me++;else if(G.over.startsWith(side(Net.me=='w'?'b':'w')))Net.score.foe++}
  const s=`Счёт встреч: вы ${Net.score.me}, соперник ${Net.score.foe}.`,out=['Новая комната',leave],see=['Посмотреть доску',()=>{$('card').hidden=true;draw()}],won=G.over.startsWith(side(Net.me))?1:G.over.startsWith(side(Net.me=='w'?'b':'w'))?0:null,end=(t,bs)=>finale(won,won?'Победа!':won===0?'Поражение':G.over.split(':')[0],why(),[[Math.ceil(G.ply/2),'ходов'],[`${Net.score.me} : ${Net.score.foe}`,'счёт встреч']],t,bs);
  if(T.bye)return end('Соперник вышел.',[[...out,1],see]);if(T.re)return card(T.want?'Начинаем реванш':'Ждём ответа',"",s+' Цвета поменяются.',[out]);
