@@ -1,8 +1,8 @@
 // Кабинет: награда за бой, покупка, сброс, сохранение в браузере и облаке (облако подменено)
-const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-',url='file://'+require('path').resolve(__dirname,'../index.html')+'#game';
+const {chromium,devices}=require('./ru'),out=require('os').tmpdir()+'/chess-',web=require('./web')();
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
-const open=async(o,stub)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ok(e.stack,false));if(stub!==undefined)await p.addInitScript(s=>{window.store=s;window.sets=0;window.claude={use:async n=>n=='user'?{id:async()=>'u1'}:{doc:()=>({get:async()=>({exists:!!s,data:()=>s,metadata:{fromCache:false}}),set:async d=>{window.store=d;window.sets++}})}}},stub);await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);return p};
+const open=async(o,stub)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ok(e.stack,false));if(stub!==undefined)await p.addInitScript(s=>{window.store=s;window.sets=0;window.claude={use:async n=>n=='user'?{id:async()=>'u1'}:{doc:()=>({get:async()=>({exists:!!s,data:()=>s,metadata:{fromCache:false}}),set:async d=>{window.store=d;window.sets++}})}}},stub);await p.goto(await web+'#game',{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);return p};
 let p=await open({viewport:{width:1200,height:850}},null);
 await p.evaluate(()=>{P.q={day:today(),n:{}};P.qw={day:monday(),n:{}};P.qm={day:month(),n:{}};G.b[36]={t:'q',c:'w',h:1,m:1};G.b[27]={t:'b',c:'b',h:1,m:1};play(36,27)});await p.click('#cb button');await p.waitForFunction(()=>F&&F.wait<=0);await p.evaluate(()=>{F.f[1].hp=0;F.win=0});await p.waitForFunction(()=>!F);
 ok('бой оплачен: 10 монет',await p.evaluate(()=>P.coins==10&&P.st.fw==1&&G.fights==1));
