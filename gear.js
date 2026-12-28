@@ -92,4 +92,4 @@ Gear.ui=()=>{$('boxes').onclick=e=>{const o=e.target.closest('[data-open]')?.dat
  $('pname').onchange=()=>{P.names[cur]=$('pname').value.trim().slice(0,14);keep()};
  // Покупка напрямую в два нажатия, чтобы не потратить монеты случайно
  $('store').onclick=e=>{const id=e.target.closest('[data-get]')?.dataset.get;if(!id||P.inv[id]||P.coins<RAR[id[1]][2])return;clearTimeout(sureT);if(sureId!=id){sureId=id;sureT=setTimeout(()=>{sureId='';Gear.show()},4000);return Gear.show()}sureId='';P.coins-=RAR[id[1]][2];P.inv[id]=1;toast(tl('Куплено: ')+M[id[0]][0]);keep()}};
-Gear.M=M;Gear.BOX=BOX;Gear.RAR=RAR;Gear.NONE=NONE;Gear.fits=fits}
+Gear.icon=icon;Gear.esc=esc;Gear.BACK=BACK;Gear.M=M;Gear.BOX=BOX;Gear.RAR=RAR;Gear.NONE=NONE;Gear.fits=fits}
