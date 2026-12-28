@@ -1,7 +1,7 @@
 // Языки игры. Русский текст в коде служит ключом, переводы лежат в lang/<код>.js. Нет перевода: показываем русский.
 // tl('текст') или tl`текст ${число}`: в словаре вместо вставок стоят {0}, {1}. Хвост после «|» различает одинаковые слова с разным смыслом.
 // Новый язык: строка в LANGS, файл lang/<код>.js, manifest.<код>.webmanifest, строка в sw.js. Проверка: node tools/lang.js
-const LANGS={ru:'Русский',en:'English',sv:'Svenska',de:'Deutsch',es:'Español',fr:'Français',lv:'Latviešu'};
+const LANGS={ru:'Русский',en:'English',sv:'Svenska',de:'Deutsch',es:'Español',fr:'Français',lv:'Latviešu',pt:'Português',pl:'Polski',uk:'Українська',tr:'Türkçe'};
 let lang='',DICT={};
 // Выбор игрока; кто уже играл до появления языков, остаётся на русском; новичку язык телефона
 try{lang=localStorage.getItem('kletka-lang')||'';if(!LANGS[lang]&&['kletka-profile','kletka-seen','kletka1'].some(k=>localStorage.getItem(k)))localStorage.setItem('kletka-lang',lang='ru')}catch{}

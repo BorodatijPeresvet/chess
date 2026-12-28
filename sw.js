@@ -1,7 +1,7 @@
 // Игра без интернета. Код берём из сети, чтобы обновления приходили сразу, а без сети из запаса.
 // Картинки и шрифты сначала из запаса. Запросы к Firebase не трогаем.
 // Если меняются сами картинки, увеличьте номер.
-const V='kletka-4',CODE=['./','i18n.js','net.js','wire.js','live.js','clock.js','fx.js','learn.js','save.js','gear.js','pose.js','puzzles.js','net-config.js','manifest.webmanifest'],LANGS=['en','sv','de','es','fr','lv'],PICS=['walls/crowns.webp','icons/icon-192.png','icons/icon-512.png'];
+const V='kletka-4',CODE=['./','i18n.js','net.js','wire.js','live.js','clock.js','fx.js','learn.js','save.js','gear.js','pose.js','puzzles.js','net-config.js','manifest.webmanifest'],LANGS=['en','sv','de','es','fr','lv','pt','pl','uk','tr'],PICS=['walls/crowns.webp','icons/icon-192.png','icons/icon-512.png'];
 for(const l of LANGS)CODE.push(`lang/${l}.js`,`manifest.${l}.webmanifest`);
 for(const c of'wbgij')for(const t of'pnbrqk')PICS.push(`pieces/${c}${t}.webp`);
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll([...CODE,...PICS].map(u=>new Request(u,{cache:'reload'})))))});
