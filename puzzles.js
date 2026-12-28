@@ -26,7 +26,7 @@ const PUZ=[
 // G.puz: s сколько ходов сделано, e ошибки, h подсказки, t что подсвечено (1 фигура, 2 ещё и клетка), m мат уже стоит
 const Puz={};
 {const at=u=>[0,2].map(k=>'abcdefgh'.indexOf(u[k])+8*(8-u[k+1])),line=()=>CAMP[G.camp].line,want=()=>at(line()[G.puz.s]);
-Puz.levels=()=>PUZ.map(([,n,r,f,m,p],i)=>{const L=m.split(' '),k=L.length>>1;return{n,d:`Мат в ${k} ${k>1?'хода':'ход'}`,f,l:i<10?0:1,p,line:L.slice(1),last:at(L[0]),mate:k}});
+Puz.levels=()=>PUZ.map(([,n,r,f,m,p],i)=>{const L=m.split(' '),k=L.length>>1;return{n,d:`Мат в ${k} ${k>1?'хода':'ход'}`,f,l:i<10||p=='n'?0:1,p,line:L.slice(1),last:at(L[0]),mate:k}});
 Puz.start=L=>{G.puz={s:0,e:0,h:0,t:0};G.last=L.last;G.b=G.b.map(p=>p&&{...p,m:1})};
 Puz.left=()=>line().length-G.puz.s+1>>1;
 Puz.aim=i=>!!G.puz&&!G.puz.m&&!busy&&!G.over&&want().slice(0,G.puz.t).includes(i);
