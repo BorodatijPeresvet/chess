@@ -4,7 +4,7 @@ const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>ok(e.stack,false));await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);
 ok('новичку предлагают обучение',(await p.textContent('#cb')).includes('Обучение'));await p.click('#cb button:last-child');await p.evaluate(()=>practice('p'));await p.waitForFunction(()=>F&&train=='p');ok('пробный бой запускается',true);await p.evaluate(()=>{$('mode').value='ai';reset()});
 const sq=i=>p.click(`#board button[data-i="${i}"]`);
-await p.click('#mopen');await p.click('#tohome');await p.click('#openquick');await p.selectOption('#mode','two');await p.click('#new');
+await p.click('#mopen');await p.click('#tohome');await p.click('#openquick');await p.click('[data-for=mode] button:nth-child(2)');await p.click('#new');
 await p.click('[data-k=t]');await sq(57);await sq(40);ok('перенос коня b1 → a3',await p.evaluate(()=>G.b[40]?.t=='n'&&!G.b[57]&&G.turn=='b'&&!G.mag.w.t&&G.mag.b.t==1));
 await p.click('[data-k=i]');await sq(59);ok('оковы: ферзь белых не ходит',await p.evaluate(()=>G.b[59].fz==2&&!moves(G.b,59).length&&G.turn=='w'));
 await p.screenshot({path:out+'board.png'});
