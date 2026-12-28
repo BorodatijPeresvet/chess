@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Continue:",
 "Пройдено {0} из {1}":"{0} of {1} completed",
 "{0} битв и {1} шахматных задач":"{0} battles and {1} chess puzzles",
-"Против компьютера":"Against the computer",
 "Вернуться к партии,":"Return to the game,",
 "С другом на двух телефонах":"With a friend on two phones",
 "Закрытых коробок:":"Unopened boxes:",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Black",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Try again: you keep the coins from the fights you won.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"The game reward is paid if you fought at least {0} fights yourself.",
-"Монеты:":"Coins:"
-});
+"Монеты:":"Coins:",
+"Сначала закончите бой в партии":"Finish the fight in your game first",
+"Побед подряд: {0}":"Wins in a row: {0}",
+"Новый круг, соперники сильнее.":"New round, the opponents are stronger.",
+"Новый круг, у соперников больше здоровья.":"New round, the opponents have more health.",
+"Вы подлечились, здоровье {0}%.":"You healed a little, health {0}%.",
+"Закончить":"Finish",
+"Новый рекорд!":"New record!",
+"Выживание закончено":"Survival is over",
+"Рекорд: {0}":"Record: {0}",
+"Монеты: +{0}":"Coins: +{0}",
+"Рекорда нет":"No record",
+"Партия или выживание":"A game or survival",
+"Выживание, бой {0}":"Survival, fight {0}",
+"Выживание":"Survival",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Fight after fight with one piece. After a win it heals a little, and the opponents get stronger. 10 coins for every opponent beyond your record.",
+"Вернуться в бой":"Back to the fight"
+})

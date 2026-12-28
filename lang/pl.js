@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Kontynuuj:",
 "Пройдено {0} из {1}":"Ukończono {0} z {1}",
 "{0} битв и {1} шахматных задач":"{0} bitew i {1} zadań szachowych",
-"Против компьютера":"Przeciw komputerowi",
 "Вернуться к партии,":"Wróć do partii,",
 "С другом на двух телефонах":"Ze znajomym na dwóch telefonach",
 "Закрытых коробок:":"Zamknięte skrzynie:",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Czarne",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Spróbuj jeszcze raz: monety za wygrane walki zostają u ciebie.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"Nagroda za partię należy się, po stoczeniu osobiście co najmniej {0} walki.",
-"Монеты:":"Monety:"
-});
+"Монеты:":"Monety:",
+"Сначала закончите бой в партии":"Najpierw dokończ walkę w swojej partii",
+"Побед подряд: {0}":"Wygrane z rzędu: {0}",
+"Новый круг, соперники сильнее.":"Nowa runda, przeciwnicy są silniejsi.",
+"Новый круг, у соперников больше здоровья.":"Nowa runda, przeciwnicy mają więcej zdrowia.",
+"Вы подлечились, здоровье {0}%.":"Trochę odzyskujesz siły, zdrowie {0}%.",
+"Закончить":"Zakończ",
+"Новый рекорд!":"Nowy rekord!",
+"Выживание закончено":"Koniec przetrwania",
+"Рекорд: {0}":"Rekord: {0}",
+"Монеты: +{0}":"Monety: +{0}",
+"Рекорда нет":"Brak rekordu",
+"Партия или выживание":"Partia albo przetrwanie",
+"Выживание, бой {0}":"Przetrwanie, walka {0}",
+"Выживание":"Przetrwanie",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Walka za walką jedną figurą. Po wygranej figura trochę się leczy, a przeciwnicy są coraz silniejsi. 10 monet za każdego przeciwnika ponad rekord.",
+"Вернуться в бой":"Wróć do walki"
+})

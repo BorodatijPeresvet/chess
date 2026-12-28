@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Devam:",
 "Пройдено {0} из {1}":"{1} bölümden {0} tamam",
 "{0} битв и {1} шахматных задач":"{0} savaş ve {1} satranç problemi",
-"Против компьютера":"Bilgisayara karşı",
 "Вернуться к партии,":"Oyuna dön,",
 "С другом на двух телефонах":"Bir arkadaşla iki telefonda",
 "Закрытых коробок:":"Kapalı sandıklar:",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Siyah",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Yeniden dene: kazandığın dövüşlerin altınları sende kalır.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"Oyun ödülü, en az {0} dövüşü kendin yaptıysan verilir.",
-"Монеты:":"Altın:"
-});
+"Монеты:":"Altın:",
+"Сначала закончите бой в партии":"Önce oyundaki dövüşü bitir",
+"Побед подряд: {0}":"Üst üste galibiyet: {0}",
+"Новый круг, соперники сильнее.":"Yeni tur, rakipler daha güçlü.",
+"Новый круг, у соперников больше здоровья.":"Yeni tur, rakiplerin sağlığı daha yüksek.",
+"Вы подлечились, здоровье {0}%.":"Biraz iyileştin, sağlık %{0}.",
+"Закончить":"Bitir",
+"Новый рекорд!":"Yeni rekor!",
+"Выживание закончено":"Hayatta kalma bitti",
+"Рекорд: {0}":"Rekor: {0}",
+"Монеты: +{0}":"Altın: +{0}",
+"Рекорда нет":"Rekor yok",
+"Партия или выживание":"Oyun ya da hayatta kalma",
+"Выживание, бой {0}":"Hayatta kalma, dövüş {0}",
+"Выживание":"Hayatta kalma",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Tek taşla üst üste dövüşler. Kazanınca taşın biraz iyileşir, rakipler ise güçlenir. Rekorunu aştığın her rakip için 10 altın.",
+"Вернуться в бой":"Dövüşe dön"
+})

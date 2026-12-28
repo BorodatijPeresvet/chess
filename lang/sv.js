@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Fortsätt:",
 "Пройдено {0} из {1}":"{0} av {1} klarade",
 "{0} битв и {1} шахматных задач":"{0} strider och {1} schackproblem",
-"Против компьютера":"Mot datorn",
 "Вернуться к партии,":"Tillbaka till partiet,",
 "С другом на двух телефонах":"Med en vän på två mobiler",
 "Закрытых коробок:":"Oöppnade lådor:",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Svart",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Försök igen: du behåller mynten från striderna du vann.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"Belöningen för partiet betalas ut om du själv har spelat minst {0} strider.",
-"Монеты:":"Mynt:"
-});
+"Монеты:":"Mynt:",
+"Сначала закончите бой в партии":"Avsluta striden i partiet först",
+"Побед подряд: {0}":"Segrar i rad: {0}",
+"Новый круг, соперники сильнее.":"Ny runda, starkare motståndare.",
+"Новый круг, у соперников больше здоровья.":"Ny runda, motståndarna har mer hälsa.",
+"Вы подлечились, здоровье {0}%.":"Du läkte lite, hälsa {0} %.",
+"Закончить":"Avsluta",
+"Новый рекорд!":"Nytt rekord!",
+"Выживание закончено":"Överlevnaden är slut",
+"Рекорд: {0}":"Rekord: {0}",
+"Монеты: +{0}":"Mynt: +{0}",
+"Рекорда нет":"Inget rekord",
+"Партия или выживание":"Parti eller överlevnad",
+"Выживание, бой {0}":"Överlevnad, strid {0}",
+"Выживание":"Överlevnad",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Strid efter strid med en och samma pjäs. Efter en seger läker den lite, och motståndarna blir starkare. 10 mynt för varje motståndare utöver rekordet.",
+"Вернуться в бой":"Tillbaka till striden"
+})

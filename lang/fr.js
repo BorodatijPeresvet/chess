@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Continuer :",
 "Пройдено {0} из {1}":"{0} réussis sur {1}",
 "{0} битв и {1} шахматных задач":"{0} batailles et {1} problèmes d’échecs",
-"Против компьютера":"Contre l’ordinateur",
 "Вернуться к партии,":"Revenir à la partie,",
 "С другом на двух телефонах":"Avec un ami sur deux téléphones",
 "Закрытых коробок:":"Coffres fermés :",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Noirs",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Réessaie : tu gardes l’or des combats gagnés.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"La récompense de la partie est versée si tu as mené toi-même au moins {0} combats.",
-"Монеты:":"Or :"
-});
+"Монеты:":"Or :",
+"Сначала закончите бой в партии":"Terminez d’abord le combat de votre partie",
+"Побед подряд: {0}":"Victoires d’affilée : {0}",
+"Новый круг, соперники сильнее.":"Nouveau tour, les adversaires sont plus forts.",
+"Новый круг, у соперников больше здоровья.":"Nouveau tour, les adversaires ont plus de santé.",
+"Вы подлечились, здоровье {0}%.":"Vous avez récupéré un peu, santé {0} %.",
+"Закончить":"Terminer",
+"Новый рекорд!":"Nouveau record !",
+"Выживание закончено":"Survie terminée",
+"Рекорд: {0}":"Record : {0}",
+"Монеты: +{0}":"Or : +{0}",
+"Рекорда нет":"Pas de record",
+"Партия или выживание":"Partie ou survie",
+"Выживание, бой {0}":"Survie, combat {0}",
+"Выживание":"Survie",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Des combats à la suite avec une seule pièce. Après une victoire, elle récupère un peu et les adversaires deviennent plus forts. 10 pièces d’or pour chaque adversaire au-delà de votre record.",
+"Вернуться в бой":"Revenir au combat"
+})

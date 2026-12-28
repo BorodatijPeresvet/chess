@@ -10,7 +10,7 @@ const STEP=[null,
  {to:27,a:tl('Пешка ранена: полоска под ней почти пустая. Нажмите «Лечение».'),b:tl('Теперь нажмите на раненую пешку.')},
  {from:61,to:37,a:tl('Клетки с кольцами: точки силы. Три уже ваши. Нажмите на ладью.'),b:tl('Займите четвёртую точку.')}];
 const setup=(b,ply=0)=>{G={...fresh(),b,mode:'ai',lvl:0,fmt:'full',ar:'s',ply,turn:'w'};sel=from=-1;spell='';busy=false;sync();draw()};
-Learn.start=()=>{if(Learn.on)return;if(F||busy)return toast(tl('Сначала закончите бой'));if(net()&&!G.over)return toast(tl('Сначала закончите сетевую партию'));if(net())Net.quit();clearTimeout(timer);Object.assign(Learn,{on:true,keep:G,step:1,phase:0,hard:false});$('card').hidden=true;location.hash='game';route();setup(fen('4k3/8/8/3p4/8/8/4P3/4K3'))};
+Learn.start=()=>{if(Learn.on)return;Run.drop();if(F||busy)return toast(tl('Сначала закончите бой'));if(net()&&!G.over)return toast(tl('Сначала закончите сетевую партию'));if(net())Net.quit();clearTimeout(timer);Object.assign(Learn,{on:true,keep:G,step:1,phase:0,hard:false});$('card').hidden=true;location.hash='game';route();setup(fen('4k3/8/8/3p4/8/8/4P3/4K3'))};
 Learn.end=()=>{if(!Learn.on)return;clearTimeout(wait);Learn.on=false;F=null;rnd=Math.random;music(false);paused=busy=false;sel=from=-1;spell='';$('arena').hidden=$('card').hidden=$('tip').hidden=true;$('pad').classList.remove('on');aim('');G=Learn.keep.mode=='net'?stored(false)||fresh():Learn.keep;Learn.keep=null;sync();draw();cpu()};
 const cur=()=>STEP[Learn.step]||{},second=()=>sel>=0||!!spell;
 Learn.aim=i=>Learn.on&&!busy&&!F&&(Learn.step==4?second()&&i==27:i==(second()?cur().to:cur().from));

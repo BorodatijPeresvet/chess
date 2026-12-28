@@ -374,7 +374,6 @@ LANG({
 "Продолжить:":"Turpināt:",
 "Пройдено {0} из {1}":"Pabeigti {0} no {1}",
 "{0} битв и {1} шахматных задач":"{0} kaujas un {1} šaha uzdevumi",
-"Против компьютера":"Pret datoru",
 "Вернуться к партии,":"Atgriezties partijā,",
 "С другом на двух телефонах":"Ar draugu divos tālruņos",
 "Закрытых коробок:":"Neatvērtas kastes:",
@@ -773,5 +772,21 @@ LANG({
 "Чёрные":"Melnie",
 "Попробуйте ещё раз: монеты за выигранные бои остаются у вас.":"Mēģini vēlreiz: monētas par uzvarētajām cīņām paliek tev.",
 "Награда за партию начисляется, если вы сами провели хотя бы {0} боя.":"Atlīdzību par partiju saņem, ja pats esi izcīnījis vismaz {0} cīņas.",
-"Монеты:":"Monētas:"
-});
+"Монеты:":"Monētas:",
+"Сначала закончите бой в партии":"Vispirms pabeidziet cīņu partijā",
+"Побед подряд: {0}":"Uzvaras pēc kārtas: {0}",
+"Новый круг, соперники сильнее.":"Jauns aplis, pretinieki ir stiprāki.",
+"Новый круг, у соперников больше здоровья.":"Jauns aplis, pretiniekiem ir vairāk veselības.",
+"Вы подлечились, здоровье {0}%.":"Jūs mazliet atguvāties, veselība {0}%.",
+"Закончить":"Pabeigt",
+"Новый рекорд!":"Jauns rekords!",
+"Выживание закончено":"Izdzīvošana beigusies",
+"Рекорд: {0}":"Rekords: {0}",
+"Монеты: +{0}":"Monētas: +{0}",
+"Рекорда нет":"Nav rekorda",
+"Партия или выживание":"Partija vai izdzīvošana",
+"Выживание, бой {0}":"Izdzīvošana, cīņa {0}",
+"Выживание":"Izdzīvošana",
+"Бои подряд одной фигурой. После победы она немного лечится, а соперники становятся сильнее. За каждого соперника сверх рекорда 10 монет.":"Cīņas pēc kārtas ar vienu figūru. Pēc uzvaras tā mazliet atgūstas, bet pretinieki kļūst stiprāki. 10 monētas par katru pretinieku virs rekorda.",
+"Вернуться в бой":"Atgriezties cīņā"
+})
